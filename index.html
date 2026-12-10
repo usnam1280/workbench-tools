@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30초 숫자 점검 · 프리랜서 3.3% 세금 환급 계산기 &amp; 예비창업패키지 자가진단 | 실무 도구함</title>
+<meta name="description" content="연 수입과 경비 두 숫자로 5월 예상 환급·추가납부를 10초에 계산하고, 예비창업패키지 10쪽 사업계획서 준비도를 30초에 진단합니다. 회원가입 없이 무료.">
+<meta name="theme-color" content="#1A2A4A">
+<meta property="og:title" content="30초 숫자 점검 — 3.3% 세금 환급 계산기 · 사업계획서 자가진단">
+<meta property="og:description" content="프리랜서는 5월 환급액을, 예비창업자는 서류 준비도를. 가입 없이 30초.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --navy:#1A2A4A;
+    --navy-2:#12203A;
+    --navy-3:#243A63;
+    --gold:#D9A441;
+    --gold-deep:#B8842A;
+    --gold-soft:#FBF1DA;
+    --green:#1E9E63;
+    --green-deep:#157A4B;
+    --green-soft:#E8F6EF;
+    --red:#C2410C;
+    --red-soft:#FDEEE6;
+    --ink:#182033;
+    --ink-2:#3C465C;
+    --muted:#6B7488;
+    --line:#E3E8F1;
+    --line-2:#EDF1F7;
+    --bg:#F4F6FA;
+    --card:#FFFFFF;
+    --radius:20px;
+    --shadow:0 12px 34px rgba(19,34,62,.09);
+    --shadow-sm:0 2px 10px rgba(19,34,62,.06);
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+    font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 82% -10%,rgba(217,164,65,.22),transparent 62%),
+      radial-gradient(720px 380px at 4% 110%,rgba(46,110,196,.35),transparent 60%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    padding:34px 0 58px;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:46px 46px;mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 78%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;letter-spacing:.02em;color:#E9EEF8}
+  .brand-mark{
+    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--gold),#EFC372);color:#2B1D02;
+    font-size:11.5px;font-weight:900;letter-spacing:0;
+  }
+  .free-badge{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+    color:#FFE7B8;background:rgba(217,164,65,.14);border:1px solid rgba(217,164,65,.42);
+    padding:5px 11px;border-radius:999px;
+  }
+  .free-badge i{width:6px;height:6px;border-radius:50%;background:#F2C877;display:block}
+  .hero h1{
+    margin:26px 0 10px;font-size:clamp(28px,4.6vw,44px);line-height:1.24;letter-spacing:-.025em;font-weight:900;
+  }
+  .hero h1 b{color:#F3CD86;font-weight:900}
+  .lede{margin:0;color:#C7D2E6;font-size:clamp(14.5px,1.7vw,17px);max-width:44em}
+  .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
+  .trust li{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#DCE5F3;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+    padding:6px 11px;border-radius:999px;
+  }
+  .trust li::before{content:"✓";color:#8FD9B4;font-weight:800;font-size:11px}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:12px;margin-top:-30px;position:relative;z-index:3}
+  .tab{
+    flex:1 1 0;min-width:0;display:flex;gap:12px;align-items:flex-start;text-align:left;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;box-shadow:var(--shadow-sm);color:var(--ink);
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .tab:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(19,34,62,.1)}
+  .tab[aria-selected="true"]{border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,42,74,.1),0 10px 26px rgba(19,34,62,.12)}
+  .tab[aria-selected="true"] .tab-num{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab-num{
+    flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    border:1px solid var(--line);background:#F7F9FC;color:var(--muted);
+    font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  }
+  .tab-txt{min-width:0}
+  .tab-txt strong{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .tab-txt span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  @media (max-width:720px){
+    .tabs{gap:8px}
+    .tab{padding:11px 10px;gap:8px;border-radius:14px}
+    .tab-num{width:24px;height:24px;font-size:11px;border-radius:7px}
+    .tab-txt strong{font-size:12.5px;line-height:1.32}
+    .tab-txt span{display:none}
+  }
+
+  main{padding:26px 0 12px}
+  section[hidden]{display:none}
+
+  .board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:20px;align-items:stretch}
+  .board > .card-pad{display:flex;flex-direction:column}
+  @media (max-width:960px){.board{grid-template-columns:1fr;gap:16px}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+  .card-pad{padding:24px}
+  @media (max-width:560px){.card-pad{padding:18px}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);
+  }
+  .eyebrow::before{content:"";width:14px;height:2px;background:var(--gold);display:block}
+  h2.sec{margin:9px 0 6px;font-size:clamp(19px,2.4vw,23px);line-height:1.34;letter-spacing:-.02em;font-weight:800}
+  .sec-sub{margin:0;color:var(--muted);font-size:13.5px}
+
+  /* ---------- fields ---------- */
+  .fields{margin-top:20px;display:grid;gap:16px}
+  .field label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;margin-bottom:7px}
+  .field label .hint{font-weight:500;color:var(--muted);font-size:12px}
+  .inputbox{
+    display:flex;align-items:center;background:#F8FAFD;border:1.5px solid var(--line);
+    border-radius:13px;padding:0 14px;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .inputbox:focus-within{border-color:var(--navy-3);background:#fff;box-shadow:0 0 0 4px rgba(36,58,99,.09)}
+  .inputbox input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-family:inherit;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+    padding:13px 0;text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .inputbox .unit{flex:none;margin-left:8px;font-size:13.5px;font-weight:700;color:var(--muted)}
+  .chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+    padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;transition:.14s ease;
+  }
+  .chip:hover{border-color:#C3CCDD;background:#F7F9FC}
+  .chip[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+
+  details.adv{margin-top:4px;border-top:1px dashed var(--line);padding-top:14px}
+  details.adv summary{
+    cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2);list-style:none;
+    display:flex;align-items:center;gap:7px;
+  }
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::before{content:"＋";color:var(--gold-deep);font-weight:800}
+  details.adv[open] summary::before{content:"－"}
+  details.adv .adv-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media (max-width:420px){details.adv .adv-body{grid-template-columns:1fr}}
+  .mini label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+  .mini .inputbox{padding:0 11px}
+  .mini .inputbox input{font-size:16px;padding:9px 0}
+  .fineprint{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+
+  /* 수입 구간별 전환점 표 */
+  .ref{margin:20px 0 22px;border-top:1px dashed var(--line);padding-top:16px}
+  .ref-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:var(--ink-2)}
+  .ref-head span{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .ref table{width:100%;border-collapse:collapse;margin-top:9px;font-variant-numeric:tabular-nums}
+  .ref th{font-size:11px;font-weight:700;color:var(--muted);text-align:right;padding:0 8px 6px;border-bottom:1px solid var(--line-2)}
+  .ref th:first-child{text-align:left}
+  .ref td{font-size:12.5px;font-weight:700;text-align:right;padding:8px;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+  .ref td:first-child{text-align:left;color:var(--ink)}
+  .ref tbody tr{cursor:pointer;transition:background .14s ease}
+  .ref tbody tr:hover{background:#F6F9FE}
+  .ref tbody tr.active{background:var(--gold-soft)}
+  .ref tbody tr.active td{color:#4A3A15}
+  .ref .ratio{display:inline-block;font-size:11px;font-weight:800;color:var(--gold-deep);background:#FBF3E1;border-radius:6px;padding:1px 7px}
+  .ref tbody tr.active .ratio{background:#fff;color:var(--gold-deep)}
+
+  /* 다른 도구로 건너가기 */
+  .cross{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;
+    background:#F4F7FC;border:1px solid #E1E8F4;border-radius:14px;padding:13px 15px}
+  .cross .k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--gold-deep);margin-bottom:3px}
+  .cross strong{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .cross p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+  .cross button{flex:none;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;
+    padding:9px 13px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.15s ease}
+  .cross button:hover{background:var(--navy-3)}
+  @media (max-width:480px){.cross{flex-direction:column;align-items:flex-start;gap:10px}.cross button{width:100%}}
+
+  /* ---------- result ---------- */
+  .resultcard{
+    background:linear-gradient(180deg,#FFFFFF 0%,#F7F9FD 100%);
+    border:1px solid #DFE6F2;border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:24px;position:relative;overflow:hidden;
+  }
+  @media (max-width:560px){.resultcard{padding:18px}}
+  .resultcard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--navy),var(--navy-3) 55%,var(--gold))}
+  .res-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--ink-2)}
+  .res-label .tag{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#EEF2F9;color:var(--navy)}
+  .res-flag{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.01em}
+  .res-flag.extra{background:var(--red-soft);color:var(--red)}
+  .res-flag.refund{background:var(--green-soft);color:var(--green-deep)}
+  .res-flag.zero{background:#EEF2F9;color:var(--navy)}
+  .res-amount{
+    margin:8px 0 2px;font-size:clamp(34px,6vw,44px);font-weight:900;letter-spacing:-.035em;line-height:1.12;
+    font-variant-numeric:tabular-nums;
+  }
+  .res-amount.extra{color:var(--red)}
+  .res-amount.refund{color:var(--green-deep)}
+  .res-amount.zero{color:var(--navy)}
+  .res-exact{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .res-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}
+  @media (max-width:560px){
+    .tiles{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}
+    .tile{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border:0;border-radius:0;padding:9px 12px;border-bottom:1px solid var(--line-2)}
+    .tile:last-child{border-bottom:0}
+    .tile dd{margin:0;font-size:14.5px}
+  }
+  .tile{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+  .tile dt{font-size:11.5px;color:var(--muted);font-weight:700;margin:0}
+  .tile dd{margin:3px 0 0;font-size:15px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+  .breakeven{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .be-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .be-head b{font-size:14.5px;font-variant-numeric:tabular-nums}
+  .be-head b.short{color:var(--red)}
+  .be-head b.ok{color:var(--green-deep)}
+  .bar{position:relative;height:9px;border-radius:999px;background:#EDF1F8;margin:13px 0 8px;overflow:visible}
+  .bar-fill{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#E0B05A,#D9A441);transition:width .3s ease}
+  .bar-fill.ok{background:linear-gradient(90deg,#57C292,#1E9E63)}
+  .bar-mark{position:absolute;top:-5px;width:2px;height:19px;background:var(--navy);border-radius:2px;transition:left .3s ease}
+  .bar-mark::after{
+    content:"환급 전환";position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+    font-size:9.5px;font-weight:800;color:var(--navy);white-space:nowrap;
+  }
+  .be-legend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .advice{
+    margin-top:16px;background:var(--gold-soft);border:1px solid #F0DDB0;border-left:4px solid var(--gold);
+    border-radius:12px;padding:13px 14px;font-size:13.5px;line-height:1.62;color:#4A3A15;
+  }
+  .advice strong{color:#2A2109}
+  .advice .lbl{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold-deep);margin-bottom:4px}
+
+  /* ---------- CTA ---------- */
+  .cta{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}
+  .cta-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .cta h3{margin:0;font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+  .price{flex:none;font-size:12.5px;font-weight:800;color:#3A2A05;background:var(--gold-soft);border:1px solid #EFD9A8;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .cta p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    margin-top:12px;padding:14px 16px;border-radius:12px;border:0;cursor:pointer;
+    background:var(--navy);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    text-decoration:none;transition:background .15s ease,transform .15s ease;
+  }
+  .btn:hover{background:var(--navy-3);transform:translateY(-1px)}
+  .btn .arrow{font-size:13px;opacity:.85}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);margin-top:9px;font-weight:700}
+  .btn.ghost:hover{background:#F7F9FC;border-color:#C9D3E4;transform:none}
+  .fallback-note{margin:8px 0 0;font-size:11.5px;color:var(--muted);text-align:center}
+  .cta-alt{display:inline-block;margin:9px auto 0;font-size:12px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .cta-sub{text-align:center}
+
+  /* ---------- breakdown ---------- */
+  .breakdown{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .breakdown summary{
+    cursor:pointer;list-style:none;padding:14px 16px;font-size:13.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink-2);
+  }
+  .breakdown summary::-webkit-details-marker{display:none}
+  .breakdown summary span{font-weight:600;color:var(--muted);font-size:12px}
+  .bd-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  .bd-table th,.bd-table td{padding:9px 16px;border-top:1px solid var(--line-2);text-align:left}
+  .bd-table th{font-weight:600;color:var(--ink-2)}
+  .bd-table td{text-align:right;font-weight:700}
+  .bd-table tr.sum td,.bd-table tr.sum th{background:#F7F9FD;color:var(--navy);font-weight:800}
+  .bd-table tr.final th,.bd-table tr.final td{font-weight:800}
+  .bd-caveat{padding:11px 16px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--muted);line-height:1.6}
+
+  /* ---------- tab2 ---------- */
+  .board2{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:20px;align-items:start}
+  @media (max-width:960px){.board2{grid-template-columns:1fr}}
+  .checks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
+  .check{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;
+    background:#FBFCFE;border:1px solid var(--line);border-radius:13px;padding:12px 13px;transition:.16s ease}
+  .check:hover{border-color:#CBD5E5;background:#fff}
+  .check.on{background:var(--green-soft);border-color:#BFE3D1}
+  .check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink)}
+  .check .sw{grid-column:2;grid-row:1}
+  .check .meta{grid-column:1;grid-row:2;display:flex;gap:6px;margin:0 0 0 36px;flex-wrap:wrap}
+  .check .axis{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--navy-3);background:#EBF0F9;border-radius:6px;padding:2px 7px}
+  .check .pt{font-size:10.5px;font-weight:800;color:var(--gold-deep);background:var(--gold-soft);border-radius:6px;padding:2px 7px}
+  .check.on .pt{color:var(--green-deep);background:#D8F0E4}
+  .sw{
+    appearance:none;-webkit-appearance:none;flex:none;width:42px;height:24px;border-radius:999px;
+    background:#D7DEEB;border:0;cursor:pointer;position:relative;transition:background .18s ease;margin-top:1px;
+  }
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,30,50,.25);transition:transform .18s ease}
+  .sw:checked{background:var(--green)}
+  .sw:checked::after{transform:translateX(18px)}
+  .sw:focus-visible{outline:3px solid rgba(30,158,99,.28);outline-offset:2px}
+  .check .num{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line);color:var(--muted)}
+  .check.on .num{background:var(--green);border-color:var(--green);color:#fff}
+  .check .txt{min-width:0}
+  @media (max-width:560px){.check{padding:11px 11px 11px 12px;gap:5px 10px}.check .meta{margin-left:0}.check label{font-size:13px;gap:8px}}
+
+  /* score */
+  .scorecard{position:relative;background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px;box-shadow:0 16px 40px rgba(18,32,58,.28);overflow:hidden}
+  .scorecard::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-110px;background:radial-gradient(circle,rgba(217,164,65,.28),transparent 68%)}
+  .score-top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+  .ring{flex:none;position:relative;width:104px;height:104px}
+  .ring svg{transform:rotate(-90deg);display:block}
+  .ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:27px;font-weight:900;letter-spacing:-.03em}
+  .ring .val small{font-size:11px;font-weight:700;color:#9FB0CC;margin-left:1px}
+  .score-meta{min-width:0}
+  .score-meta .cap{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#F0C987}
+  .grade{font-size:19px;font-weight:900;line-height:1.3;margin:4px 0 4px;letter-spacing:-.02em}
+  .score-meta p{margin:0;font-size:12.5px;color:#B9C6DC;line-height:1.5}
+  .score-body{margin-top:16px;position:relative;z-index:1}
+  .weak{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:13px 14px}
+  .weak .top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#F0C987}
+  .weak .top .pt{color:#2B1D02;background:#F0C987;border-radius:6px;padding:2px 7px;letter-spacing:0}
+  .weak h3{margin:7px 0 5px;font-size:14.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+  .weak p{margin:0;font-size:12.5px;color:#C4D0E3;line-height:1.6}
+  .weak p.fix{margin-top:7px;color:#EBD9B4}
+  .weak-empty h3{margin:8px 0 4px;font-size:14.5px}
+  .next{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+  .next li{display:flex;gap:8px;font-size:12.5px;color:#C4D0E3;line-height:1.5}
+  .next li b{color:#fff;font-weight:700}
+  .next .idx{flex:none;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:10.5px;font-weight:800;color:#DCE5F3;margin-top:1px}
+  .scorecard .btn{background:var(--gold);color:#241802;margin-top:16px}
+  .scorecard .btn:hover{background:#E7B85C}
+  .scorecard .btn.ghost{background:transparent;color:#DCE5F3;border-color:rgba(255,255,255,.24)}
+  .scorecard .btn.ghost:hover{background:rgba(255,255,255,.08)}
+  .scorecard .fallback-note{color:#93A3BF}
+
+  /* ---------- share ---------- */
+  .share{display:flex;justify-content:center;margin:18px 0 0}
+  .share button{
+    display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  }
+  .share button:hover{border-color:#C9D3E4;background:#F9FBFE}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:34px;background:#fff;border-top:1px solid var(--line);padding:30px 0 38px}
+  .foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .foot-brand{max-width:34em}
+  .foot-brand .brand{color:var(--navy);font-size:13.5px}
+  .foot-brand p{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .foot-links{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+  .foot-links a{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:#FBFCFE;
+  }
+  .foot-links a:hover{border-color:#C9D3E4;background:#F4F7FC}
+  .disclaimer{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line-2);font-size:11.5px;line-height:1.75;color:var(--muted)}
+
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  @media print{
+    .hero::after,.scorecard::after{display:none}
+    body{background:#fff}
+    .tab,.share,footer .foot-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="brand"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</div>
+      <span class="free-badge"><i></i>무료 도구 01 · 가입 없이 바로</span>
+    </div>
+    <h1>숫자 두 개 넣고, <b>30초</b>.<br>내 세금과 내 사업계획서, 지금 어디쯤인지.</h1>
+    <p class="lede">프리랜서는 5월에 돌려받을 돈을, 예비창업자는 서류 통과 준비도를 확인합니다. 계산은 브라우저 안에서 끝나고, 아무것도 저장되지 않습니다.</p>
+    <ul class="trust">
+      <li>회원가입 없음</li>
+      <li>입력값 서버 전송 없음</li>
+      <li>결과 즉시 · 무료</li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="도구 선택">
+    <button class="tab" id="tab1" role="tab" aria-selected="true" aria-controls="panel1" tabindex="0">
+      <span class="tab-num">01</span>
+      <span class="tab-txt"><strong>3.3% 세금 환급 계산기</strong><span>프리랜서 · 1인 사업자 · 10초</span></span>
+    </button>
+    <button class="tab" id="tab2" role="tab" aria-selected="false" aria-controls="panel2" tabindex="-1">
+      <span class="tab-num">02</span>
+      <span class="tab-txt"><strong>사업계획서 자가진단</strong><span>예비창업패키지 10쪽 · 30초</span></span>
+    </button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= TAB 1 ================= -->
+  <section id="panel1" role="tabpanel" aria-labelledby="tab1">
+    <div class="board">
+
+      <!-- inputs -->
+      <div class="card card-pad">
+        <span class="eyebrow">Tab 01 · Tax</span>
+        <h2 class="sec">5월에 돌려받을까, 더 낼까?</h2>
+        <p class="sec-sub">3.3%로 떼인 돈과 실제 부담세액의 차이를 계산합니다. 연 수입과 모은 경비, 두 칸이면 끝.</p>
+
+        <div class="fields">
+          <div class="field">
+            <label for="rev">연 수입 <span class="hint">작년 1~12월 지급액 합계</span></label>
+            <div class="inputbox">
+              <input id="rev" type="text" inputmode="numeric" autocomplete="off" maxlength="9" value="4800" aria-describedby="rev-help">
+              <span class="unit">만원</span>
+            </div>
+            <div class="chips" id="rev-presets" role="group" aria-label="연 수입 예시">
+              <button type="button" class="chip" data-rev="2400">2,400만</button>
+              <button type="button" class="chip" data-rev="4800">4,800만</button>
+              <button type="button" class="chip" data-rev="7500">7,500만</button>
+              <button type="button" class="chip" data-rev="10000">1억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="exp">현재 모은 경비 <span class="hint">카드·현금영수증·세금계산서 합계</span></label>
+            <div class="inputbox">
+              <input id="exp" type="text" inputmode="numeric" autocomplete="off" maxlength="9" value="1920">
+              <span class="unit">만원</span>
+            </div>
+            <div class="chips" id="exp-presets" role="group" aria-label="경비율 예시">
+              <button type="button" class="chip" data-ratio="10">수입의 10%</button>
+              <button type="button" class="chip" data-ratio="40">40%</button>
+              <button type="button" class="chip" data-ratio="60">60%</button>
+            </div>
+            <p class="fineprint" id="rev-help">경비는 “쓴 돈”이 아니라 <strong>증빙이 남은 사업 경비</strong>입니다. 카드·현금영수증·세금계산서가 없으면 인정되지 않습니다.</p>
+          </div>
+
+          <details class="adv">
+            <summary>공제 조건 바꾸기 (기본값 그대로 두셔도 됩니다)</summary>
+            <div class="adv-body">
+              <div class="mini">
+                <label for="dedIncome">기본공제</label>
+                <div class="inputbox"><input id="dedIncome" type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="150"><span class="unit">만원</span></div>
+              </div>
+              <div class="mini">
+                <label for="dedTax">세액공제(표준)</label>
+                <div class="inputbox"><input id="dedTax" type="text" inputmode="numeric" autocomplete="off" maxlength="7" value="7"><span class="unit">만원</span></div>
+              </div>
+            </div>
+            <p class="fineprint">부양가족 공제·연금보험료 공제·노란우산공제는 반영하지 않은 값입니다. 실제 신고액은 이보다 환급이 크거나 추가납부가 작을 수 있습니다.</p>
+          </details>
+        </div>
+
+        <div class="ref">
+          <div class="ref-head">수입 구간별 <b>환급 전환 경비</b> <span>눌러서 내 수입에 적용</span></div>
+          <table>
+            <caption class="sr">연 수입 구간별 환급으로 바뀌는 경비와 경비율</caption>
+            <thead><tr><th scope="col">연 수입</th><th scope="col">필요 경비</th><th scope="col">경비율</th></tr></thead>
+            <tbody id="ref-rows"></tbody>
+          </table>
+          <p class="fineprint">지금 공제 조건(기본공제·세액공제)으로 계산한 값입니다. 이 경비만큼 증빙이 남으면 5월에 환급으로 바뀝니다.</p>
+        </div>
+
+        <div class="cross">
+          <div>
+            <span class="k">다른 무료 도구</span>
+            <strong>예비창업패키지 사업계획서 30초 자가진단</strong>
+            <p>8개 항목으로 준비도 100점과 보완 1순위를 알려 드립니다.</p>
+          </div>
+          <button type="button" data-goto="1">진단하기 →</button>
+        </div>
+      </div>
+
+      <!-- result -->
+      <div class="resultcard" aria-live="polite">
+        <div class="res-label">
+          <span>5월 종합소득세 정산</span>
+          <span class="res-flag extra" id="res-flag">추가납부</span>
+        </div>
+        <div class="res-amount extra" id="res-amount">145.8만 원</div>
+        <div class="res-exact" id="res-exact">1,457,500원을 더 내야 합니다</div>
+
+        <dl class="tiles">
+          <div class="tile"><dt>3.3% 기납부세액</dt><dd id="tile-withholding">1,584,000원</dd></div>
+          <div class="tile"><dt>예상 총부담세액</dt><dd id="tile-total">3,041,500원</dd></div>
+          <div class="tile"><dt>과세표준</dt><dd id="tile-base">2,730만 원</dd></div>
+        </dl>
+
+        <div class="breakeven">
+          <div class="be-head">
+            <span>환급으로 바뀌는 경비</span>
+            <b class="short" id="be-amount">883.3만 원 더</b>
+          </div>
+          <div class="bar"><div class="bar-fill" id="bar-fill" style="width:40%"></div><div class="bar-mark" id="bar-mark" style="left:58.4%"></div></div>
+          <div class="be-legend"><span id="be-now">지금 경비율 40.0%</span><span id="be-target">전환점 58.4% · 2,803만 원</span></div>
+        </div>
+
+        <div class="advice" id="advice">
+          <span class="lbl">한 줄 조언</span>
+          <span id="advice-text">경비를 <strong>883만 원</strong> 더 챙기면 추가납부가 사라지고 환급으로 바뀝니다. 카드·현금영수증이 남는 항목부터 12분류로 채우세요.</span>
+        </div>
+
+        <div class="cta">
+          <div class="cta-top">
+            <h3>경비 12분류 체크표 &amp; 엑셀 자동계산 원장</h3>
+            <span class="price">12,000원</span>
+          </div>
+          <p>방금 계산한 숫자를 5월 신고서까지 그대로 끌고 가는 도구 — PDF 25쪽 + 엑셀 4시트(대시보드·수입·경비장부·구독 점검).</p>
+          <a class="btn" id="cta-kmong3" data-link="kmong3" href="#" target="_blank" rel="noopener">크몽에서 자세히 보기 <span class="arrow">→</span></a>
+          <a class="btn ghost" id="cta-cafe1" data-link="cafe" href="#" target="_blank" rel="noopener">카페에서 무료 체크표 먼저 받기</a>
+          <div class="cta-sub"><a class="cta-alt" data-link="store3" data-optional href="#" target="_blank" rel="noopener">스마트스토어에서도 구매 (카드·네이버페이)</a></div>
+          <p class="fallback-note" data-fallback-note>크몽 승인 전이라 지금은 카페 자료실로 연결됩니다.</p>
+        </div>
+
+        <details class="breakdown">
+          <summary>계산 과정 보기 <span>어디서 얼마가 빠졌는지</span></summary>
+          <table class="bd-table">
+            <caption class="sr">세금 계산 내역</caption>
+            <tbody>
+              <tr><th scope="row">연 수입</th><td id="bd-rev">48,000,000원</td></tr>
+              <tr><th scope="row">인정 경비</th><td id="bd-exp">19,200,000원</td></tr>
+              <tr><th scope="row">소득금액</th><td id="bd-income">28,800,000원</td></tr>
+              <tr><th scope="row">기본공제</th><td id="bd-ded">1,500,000원</td></tr>
+              <tr class="sum"><th scope="row">과세표준</th><td id="bd-base">27,300,000원</td></tr>
+              <tr><th scope="row">산출세액 (누진세율)</th><td id="bd-gross">2,835,000원</td></tr>
+              <tr><th scope="row">세액공제</th><td id="bd-taxcredit">-70,000원</td></tr>
+              <tr><th scope="row">결정세액 (소득세)</th><td id="bd-tax">2,765,000원</td></tr>
+              <tr><th scope="row">지방소득세 (10%)</th><td id="bd-local">276,500원</td></tr>
+              <tr class="sum"><th scope="row">총부담세액</th><td id="bd-total">3,041,500원</td></tr>
+              <tr><th scope="row">3.3% 기납부세액</th><td id="bd-withholding">-1,584,000원</td></tr>
+              <tr class="final"><th scope="row">정산 결과</th><td id="bd-final">추가납부 1,457,500원</td></tr>
+            </tbody>
+          </table>
+          <p class="bd-caveat">인적용역 사업소득 · 3.3%(소득세 3% + 지방소득세 0.3%) 원천징수 · 기본공제 150만 원 · 표준세액공제 7만 원 · 지방소득세 10% 가정. 부가세·4대보험은 포함되지 않습니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="share">
+      <button type="button" id="share1">🔗 이 도구 링크 복사</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section id="panel2" role="tabpanel" aria-labelledby="tab2" hidden>
+    <div class="board2">
+
+      <div class="card card-pad">
+        <span class="eyebrow">Tab 02 · Plan</span>
+        <h2 class="sec">내 사업계획서, 100점 중 몇 점일까?</h2>
+        <p class="sec-sub">심사위원이 10분에 보는 순서(문제 → 해결 → 숫자 → 나머지)대로 8개만 확인합니다. 해당하는 항목을 켜세요.</p>
+
+        <ul class="checks" id="checks"><!-- JS --></ul>
+        <p class="fineprint">점수는 배점이 큰 항목에 가중치를 둔 자체 기준입니다. 공고·평가위원마다 배점은 다르지만, 감점이 나오는 자리는 같습니다.</p>
+      </div>
+
+      <div class="scorecard">
+        <div class="score-top">
+          <div class="ring" aria-hidden="true">
+            <svg width="104" height="104" viewBox="0 0 104 104">
+              <circle cx="52" cy="52" r="45" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"></circle>
+              <circle id="ring-val" cx="52" cy="52" r="45" fill="none" stroke="#D9A441" stroke-width="9"
+                      stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"></circle>
+            </svg>
+            <div class="val"><span id="score-value">0</span><small>점</small></div>
+          </div>
+          <div class="score-meta">
+            <div class="cap">준비도 점수</div>
+            <div class="grade" id="grade">아직 0점</div>
+            <p id="grade-sub">켜 본 항목만 점수에 들어갑니다.</p>
+          </div>
+        </div>
+
+        <div class="score-body">
+          <div class="weak" id="weak-box">
+            <div class="top"><span>가장 먼저 보완할 1곳</span><span class="pt" id="weak-pt">—</span></div>
+            <h3 id="weak-title">왼쪽에서 해당 항목을 켜 보세요</h3>
+            <p id="weak-why">8개를 모두 켜면, 지금 문서에서 가장 크게 감점되는 자리 한 곳을 알려 드립니다.</p>
+            <p class="fix" id="weak-fix"></p>
+          </div>
+
+          <ul class="next" id="next-list"></ul>
+
+          <div class="cta" style="background:transparent;border:0;padding:0;margin-top:14px">
+            <div class="cta-top">
+              <h3 style="color:#fff;font-size:14px">PSST 문장 40개 + 점검 32항목 설계도</h3>
+              <span class="price">10,000원</span>
+            </div>
+            <p style="color:#A9B8D2">3쪽 설계 공식 · 3년 재무 검산 8공식 · 제출 전 점검 32항목 — A4 22쪽 PDF.</p>
+            <a class="btn" id="cta-kmong2" data-link="kmong2" href="#" target="_blank" rel="noopener">크몽에서 자세히 보기 <span class="arrow">→</span></a>
+            <a class="btn ghost" data-link="cafe" href="#" target="_blank" rel="noopener">카페에서 무료 점검표 받기</a>
+            <div class="cta-sub"><a class="cta-alt" data-link="store2" data-optional href="#" target="_blank" rel="noopener">스마트스토어에서도 구매</a></div>
+            <p class="fallback-note" data-fallback-note>크몽 승인 전이라 지금은 카페 자료실로 연결됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="share">
+      <button type="button" id="share2">🔗 이 도구 링크 복사</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</div>
+        <p>1인 사업자의 서류와 숫자를, 매일 쓰는 도구로 만듭니다. 블로그·카페·쇼츠에서 무료 도구를 계속 올립니다.</p>
+      </div>
+      <div class="foot-links">
+        <a data-link="blog" href="#" target="_blank" rel="noopener">블로그</a>
+        <a data-link="cafe" href="#" target="_blank" rel="noopener">카페 자료실</a>
+        <a data-link="youtube" href="#" target="_blank" rel="noopener">유튜브 쇼츠</a>
+        <a data-link="kmong3" href="#" target="_blank" rel="noopener">세금·고정비 원장</a>
+        <a data-link="kmong2" href="#" target="_blank" rel="noopener">사업계획서 설계도</a>
+      </div>
+    </div>
+    <p class="disclaimer">
+      이 페이지의 계산은 참고용 시뮬레이션입니다. 세금 계산기는 3.3% 원천징수, 기본공제 150만 원, 표준세액공제 7만 원, 지방소득세 10%만 반영하며 부가세·4대보험·부양가족 공제·노란우산공제 등은 포함하지 않습니다. 세무 신고를 대행하지 않으며, 신고 전에는 홈택스 모의계산 또는 세무 전문가 확인을 권합니다. 사업계획서 점수는 공고 배점과 무관한 자체 진단 기준입니다.
+    </p>
+  </div>
+</footer>
+
+<noscript><p style="padding:20px;text-align:center">이 도구는 자바스크립트로 계산합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+/* =====================================================================
+   실무 도구함 · 무료 도구 01
+   - 외부 요청 없음(폰트·스크립트 모두 로컬). 입력값은 어디로도 전송되지 않음.
+   - [배포 전 수정] LINKS 의 빈 값을 실제 주소로 채우면 CTA·푸터가 그 주소로 연결됩니다.
+   ===================================================================== */
+const LINKS = {
+  kmong3:  "",   // 크몽 3호(세금·고정비 원장) 승인 후 상품 URL
+  kmong2:  "",   // 크몽 2호(사업계획서 설계도) 승인 후 상품 URL
+  store3:  "",   // 스마트스토어 3호
+  store2:  "",   // 스마트스토어 2호
+  cafe:    "https://cafe.naver.com/techheallabs",
+  blog:    "https://blog.naver.com/techheallabs",
+  youtube: ""    // 유튜브 채널(‘AI 실무 도구함’) URL
+};
+
+/* ---------------- 세금 모델 (work/kmong_product3_20261210/model_p3.py 와 동일) ---------------- */
+const BRACKETS = [
+  [14000000, 0.06, 0],
+  [50000000, 0.15, 1260000],
+  [88000000, 0.24, 5760000],
+  [150000000, 0.35, 15440000],
+  [300000000, 0.38, 19940000],
+  [500000000, 0.40, 25940000],
+  [1000000000, 0.42, 35940000],
+  [Infinity, 0.45, 65940000]
+];
+const RATE = 0.033;
+
+/* Python 3의 round()와 같은 동작(0.5는 짝수로) — model_p3.py와 1원 차이도 만들지 않기 위함 */
+function pyRound(x){
+  const sign = x < 0 ? -1 : 1;
+  const a = Math.abs(x);
+  const f = Math.floor(a);
+  const d = a - f;
+  let r;
+  if (d > 0.5) r = f + 1;
+  else if (d < 0.5) r = f;
+  else r = (f % 2 === 0) ? f : f + 1;
+  return sign * r;
+}
+
+function incomeTax(base){
+  base = Math.max(0, base);
+  for (const [cap, rate, prog] of BRACKETS){
+    if (base <= cap) return Math.max(0, pyRound(base * rate - prog));
+  }
+  return 0;
+}
+
+function simulate(revenue, expense, dedIncome, dedTax){
+  revenue = Math.max(0, Math.round(revenue));
+  expense = Math.max(0, Math.round(expense));
+  const withholding = pyRound(revenue * RATE);
+  const income = Math.max(0, revenue - expense);
+  const base = Math.max(0, income - dedIncome);
+  const gross = incomeTax(base);
+  const tax = Math.max(0, gross - dedTax);
+  const local = pyRound(tax * 0.1);
+  const total = tax + local;
+  const diff = total - withholding;
+  return {
+    revenue, expense,
+    rate: revenue > 0 ? expense / revenue : 0,
+    withholding, income, base, gross, tax, local, total, diff,
+    refund: Math.max(0, -diff), extra: Math.max(0, diff)
+  };
+}
+
+/* 총부담 = 기납부가 되는 최소 경비(원 단위) — 환급 전환점 */
+function breakevenExpense(revenue, dedIncome, dedTax){
+  revenue = Math.max(0, Math.round(revenue));
+  if (revenue <= 0) return 0;
+  const target = pyRound(revenue * RATE);
+  if (simulate(revenue, 0, dedIncome, dedTax).total <= target) return 0;
+  let lo = 0, hi = revenue;
+  while (lo < hi){
+    const mid = Math.floor((lo + hi) / 2);
+    if (simulate(revenue, mid, dedIncome, dedTax).total <= target) hi = mid;
+    else lo = mid + 1;
+  }
+  return lo;
+}
+
+/* ---------------- 숫자 표기 ---------------- */
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+function manWon(n){
+  n = Math.round(n);
+  const abs = Math.abs(n);
+  if (abs < 100000000){                       // 1억 미만 → 만 원(소수 1자리)
+    const v = n / 10000;
+    const s = (Math.round(v * 10) / 10).toLocaleString('ko-KR', {maximumFractionDigits:1});
+    return s + '만 원';
+  }
+  const eok = Math.floor(abs / 100000000);
+  const restMan = Math.round((abs - eok * 100000000) / 10000);
+  return (n < 0 ? '-' : '') + eok.toLocaleString('ko-KR') + '억' + (restMan ? ' ' + restMan.toLocaleString('ko-KR') + '만' : '') + ' 원';
+}
+const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+
+/* ---------------- 링크 ---------------- */
+function applyLinks(){
+  let anyFallback = false;
+  document.querySelectorAll('[data-link]').forEach(a => {
+    const key = a.dataset.link;
+    const url = (LINKS[key] || '').trim();
+    a.href = url || LINKS.cafe;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    if (!url){
+      anyFallback = true;
+      a.dataset.fallback = '1';
+    }
+  });
+  document.querySelectorAll('[data-fallback-note]').forEach(n => { n.hidden = !anyFallback; });
+  /* 스마트스토어 등 나중에 열릴 링크: 주소가 없으면 숨김 */
+  document.querySelectorAll('[data-optional]').forEach(el => {
+    el.hidden = !(LINKS[el.dataset.link] || '').trim();
+  });
+}
+
+/* ---------------- 탭 ---------------- */
+const tabs = [document.getElementById('tab1'), document.getElementById('tab2')];
+const panels = [document.getElementById('panel1'), document.getElementById('panel2')];
+function selectTab(i, focus){
+  tabs.forEach((t, k) => {
+    const on = k === i;
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+    panels[k].hidden = !on;
+  });
+  if (focus) tabs[i].focus();
+}
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+  const i = Number(b.dataset.goto);
+  selectTab(i);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(i));
+  t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      selectTab(next, true);
+    }
+    if (e.key === 'Home'){ e.preventDefault(); selectTab(0, true); }
+    if (e.key === 'End'){ e.preventDefault(); selectTab(tabs.length - 1, true); }
+  });
+});
+
+/* ---------------- 탭1 렌더 ---------------- */
+const $ = id => document.getElementById(id);
+const revEl = $('rev'), expEl = $('exp'), dedIEl = $('dedIncome'), dedTEl = $('dedTax');
+const num = v => { const n = Number(String(v).replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
+
+function renderTax(){
+  const rev = num(revEl.value) * 10000;
+  const exp = num(expEl.value) * 10000;
+  const dedI = num(dedIEl.value) * 10000;
+  const dedT = num(dedTEl.value) * 10000;
+  const s = simulate(rev, exp, dedI, dedT);
+
+  const flag = $('res-flag'), amount = $('res-amount'), exact = $('res-exact');
+  flag.className = 'res-flag';
+  amount.className = 'res-amount';
+
+  if (rev <= 0){
+    flag.classList.add('zero'); flag.textContent = '계산 전';
+    amount.classList.add('zero'); amount.textContent = '—';
+    exact.textContent = '연 수입을 입력하면 바로 계산됩니다';
+  } else if (s.diff > 0){
+    flag.classList.add('extra'); flag.textContent = '추가납부';
+    amount.classList.add('extra'); amount.textContent = manWon(s.extra);
+    exact.textContent = won(s.extra) + '을 더 내야 합니다';
+  } else if (s.diff < 0){
+    flag.classList.add('refund'); flag.textContent = '환급';
+    amount.classList.add('refund'); amount.textContent = manWon(s.refund);
+    exact.textContent = won(s.refund) + '을 돌려받습니다';
+  } else {
+    flag.classList.add('zero'); flag.textContent = '정산 없음';
+    amount.classList.add('zero'); amount.textContent = '0원';
+    exact.textContent = '추가납부도 환급도 없는 상태입니다';
+  }
+
+  $('tile-withholding').textContent = won(s.withholding);
+  $('tile-total').textContent = won(s.total);
+  $('tile-base').textContent = rev > 0 ? manWon(s.base) : '—';
+
+  /* 환급 전환점 */
+  const beExp = breakevenExpense(rev, dedI, dedT);
+  const beRatio = rev > 0 ? beExp / rev : 0;
+  const beAmount = $('be-amount'), barFill = $('bar-fill'), barMark = $('bar-mark');
+  if (rev > 0){
+    const short = Math.max(0, beExp - exp);
+    if (s.diff > 0 && short > 0){
+      beAmount.className = 'short';
+      beAmount.textContent = manWon(short) + ' 더';
+    } else {
+      beAmount.className = 'ok';
+      beAmount.textContent = exp - beExp > 0 ? manWon(exp - beExp) + ' 여유' : '이미 넘음';
+    }
+    const w = Math.min(100, Math.max(0, s.rate * 100));
+    const m = Math.min(100, Math.max(0, beRatio * 100));
+    barFill.style.width = w.toFixed(2) + '%';
+    barFill.classList.toggle('ok', s.diff <= 0);
+    barMark.style.left = m.toFixed(2) + '%';
+    $('be-now').textContent = '지금 경비율 ' + pct(s.rate);
+    $('be-target').textContent = '전환점 ' + pct(beRatio) + ' · ' + manWon(beExp);
+  } else {
+    beAmount.className = '';
+    beAmount.textContent = '—';
+    barFill.style.width = '0%';
+    barMark.style.left = '0%';
+    $('be-now').textContent = '지금 경비율 —';
+    $('be-target').textContent = '전환점 —';
+  }
+
+  /* 한 줄 조언 */
+  let advice;
+  if (rev <= 0){
+    advice = '연 수입을 넣어 주세요. 3.3%로 떼인 금액과 5월에 돌려받을 금액을 바로 계산합니다.';
+  } else if (exp > rev){
+    advice = '경비가 수입보다 큽니다. 실제 신고에서는 경비가 수입을 넘을 수 없으니 값을 확인해 주세요.';
+  } else if (s.diff > 0){
+    const short = Math.max(0, beExp - exp);
+    advice = '지금 경비율 <strong>' + pct(s.rate) + '</strong> — 환급 전환점은 <strong>' + pct(beRatio) +
+             '(' + manWon(beExp) + ')</strong>입니다. <strong>' + manWon(short) + '</strong>을 더 증빙하면 추가납부가 사라집니다. ' +
+             '큰 항목부터: 사무실·공과금 → 차량·이동 → 통신·구독 → 도서·교육.';
+  } else if (s.diff < 0){
+    advice = '이미 환급 구간입니다. 5월에 <strong>' + won(s.refund) + '</strong>을 돌려받습니다. ' +
+             '지금은 증빙만 잃지 않으면 되는 상태 — 1월 지급명세서와 카드 내역을 한 번만 맞춰 두세요.';
+  } else {
+    advice = '딱 맞았습니다. 추가납부도 환급도 없습니다. 증빙을 조금만 더 모으면 환급으로 넘어갑니다.';
+  }
+  $('advice-text').innerHTML = advice;
+
+  /* 계산 과정 */
+  $('bd-rev').textContent = won(rev);
+  $('bd-exp').textContent = won(exp);
+  $('bd-income').textContent = won(s.income);
+  $('bd-ded').textContent = '-' + won(dedI);
+  $('bd-base').textContent = won(s.base);
+  $('bd-gross').textContent = won(s.gross);
+  $('bd-taxcredit').textContent = '-' + won(dedT);
+  $('bd-tax').textContent = won(s.tax);
+  $('bd-local').textContent = won(s.local);
+  $('bd-total').textContent = won(s.total);
+  $('bd-withholding').textContent = '-' + won(s.withholding);
+  $('bd-final').textContent = s.diff > 0 ? '추가납부 ' + won(s.extra)
+                            : s.diff < 0 ? '환급 ' + won(s.refund) : '정산 없음';
+
+  /* 검수용 */
+  document.body.dataset.calc = JSON.stringify({
+    rev: s.revenue, exp: s.expense, withholding: s.withholding, total: s.total,
+    income: s.income, base: s.base, gross: s.gross, tax: s.tax, local: s.local,
+    diff: s.diff, refund: s.refund, extra: s.extra, beExp, dedI, dedT
+  });
+
+  renderRef();
+
+  /* 프리셋 활성 표시 */
+  document.querySelectorAll('#rev-presets .chip').forEach(c => {
+    c.setAttribute('aria-pressed', num(revEl.value) === Number(c.dataset.rev) ? 'true' : 'false');
+  });
+  const ratio = rev > 0 ? exp / rev : 0;
+  document.querySelectorAll('#exp-presets .chip').forEach(c => {
+    c.setAttribute('aria-pressed', rev > 0 && Math.abs(ratio - Number(c.dataset.ratio) / 100) < 0.0005 ? 'true' : 'false');
+  });
+}
+
+/* 수입 구간별 환급 전환 경비 */
+function renderRef(){
+  const dedI = num(dedIEl.value) * 10000;
+  const dedT = num(dedTEl.value) * 10000;
+  const now = num(revEl.value);
+  const rows = [2400, 4800, 7500].map(v => {
+    const be = breakevenExpense(v * 10000, dedI, dedT);
+    const ratio = (be / (v * 10000)) * 100;
+    return { v, be, ratio };
+  });
+  $('ref-rows').innerHTML = rows.map(r => `
+    <tr data-rev="${r.v}" class="${Math.abs(now - r.v) < 1 ? 'active' : ''}" title="연 수입 ${r.v.toLocaleString('ko-KR')}만 원으로 계산">
+      <td>${r.v.toLocaleString('ko-KR')}만 원</td>
+      <td>${manWon(r.be)}</td>
+      <td><span class="ratio">${r.ratio.toFixed(1)}%</span></td>
+    </tr>`).join('');
+}
+
+/* 입력 서식: 숫자만 남기고 천단위 쉼표 — 커서 위치 유지 */
+function formatInput(el){
+  const raw = el.value;
+  const caret = el.selectionStart == null ? raw.length : el.selectionStart;
+  const before = raw.slice(0, caret).replace(/[^\d]/g, '').length;
+  const digits = raw.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 6);
+  const fmt = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  if (fmt === raw) return;
+  el.value = fmt;
+  let pos = 0, seen = 0;
+  while (pos < fmt.length && seen < before){ if (/\d/.test(fmt[pos])) seen++; pos++; }
+  try { el.setSelectionRange(pos, pos); } catch (e) {}
+}
+
+const moneyInputs = [revEl, expEl, dedIEl, dedTEl];
+moneyInputs.forEach(el => el.addEventListener('input', () => { formatInput(el); renderTax(); }));
+$('ref-rows').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-rev]');
+  if (!tr) return;
+  revEl.value = tr.dataset.rev; formatInput(revEl); renderTax();
+});
+document.querySelectorAll('#rev-presets .chip').forEach(c => c.addEventListener('click', () => {
+  revEl.value = c.dataset.rev; formatInput(revEl); renderTax();
+}));
+document.querySelectorAll('#exp-presets .chip').forEach(c => c.addEventListener('click', () => {
+  const r = Number(c.dataset.ratio) / 100;
+  expEl.value = String(Math.round(num(revEl.value) * r));
+  formatInput(expEl); renderTax();
+}));
+
+/* ---------------- 탭2 데이터 ---------------- */
+const CHECKS = [
+  { id:'c1', n:1, axis:'문제인식', w:15,
+    title:'1쪽 문제에 근거 3종을 넣었다 — 공식 통계 · 인터뷰 · 자체 조사',
+    why:'근거가 하나면 “주장”이고, 셋이면 “사실”이 됩니다. 심사위원이 1~4분에 세는 것이 이 세 개입니다.',
+    fix:'통계 1개(기관·연도·모집단), 인터뷰 1줄(날짜·직함·원문), 자체 조사 1개(n·방법)를 각각 한 문장씩 붙이세요.' },
+  { id:'c2', n:2, axis:'문제인식', w:12,
+    title:'1쪽에 ‘누가 · 어떤 상황 · 얼마나 자주 · 얼마를 쓰는가’가 모두 있다',
+    why:'“많은 소상공인이 불편해합니다”는 근거가 아니라 인사말입니다. 빈도와 금액이 있어야 시장 크기로 이어집니다.',
+    fix:'목표고객을 업종·규모·지역까지 좁히고, 하루·주 단위 빈도와 그때 드는 시간·비용을 숫자로 쓰세요.' },
+  { id:'c3', n:3, axis:'3쪽 배치', w:13,
+    title:'앞 3쪽에 문제·해결·숫자를 몰아 배치하고, 목차에 그 순서가 보인다',
+    why:'10쪽을 고르게 쓰면 배점 30점 항목과 10점 항목에 같은 지면을 주는 셈입니다. 배점의 절반은 앞 3쪽에서 갈립니다.',
+    fix:'1쪽 문제 / 2쪽 해결·비교 / 3쪽 숫자로 고정하고, 목차 첫 세 줄을 그 세 제목으로 바꾸세요.' },
+  { id:'c4', n:4, axis:'실현가능성', w:12,
+    title:'2쪽 해결을 “○○은 ○○으로 ○○을 ○○에서 ○○로 줄입니다” 한 문장으로 썼다',
+    why:'PSST의 S는 설명이 아니라 한 문장이어야 합니다. 무엇을 얼마나 줄이는지가 첫 줄에 없으면 나머지가 읽히지 않습니다.',
+    fix:'2쪽 첫 줄을 그 형식으로 바꾸고, 뒤에는 그 문장의 근거(작동 3단계·측정 결과)만 붙이세요.' },
+  { id:'c5', n:5, axis:'실현가능성', w:10,
+    title:'기존 대안 3개를 5개 항목 비교표로 보여 주고, 지는 항목도 하나 넣었다',
+    why:'“경쟁이 없다”는 자랑은 “수요가 없다”로 읽힙니다. 다 이기는 표는 신뢰를 잃습니다.',
+    fix:'수기·엑셀·기존 앱을 열에 두고 가격·도입·정확도·유지비·확장으로 비교하세요. 한 칸은 솔직하게 지세요.' },
+  { id:'c6', n:6, axis:'성장·재무', w:14,
+    title:'3쪽에 매출식 한 줄과 3년 표가 있고, 숫자끼리·사람끼리·일정끼리 맞는다',
+    why:'매출 합계가 Σ(객단가×건수)와 다르거나, 3년 표 인원과 팀 소개 인원이 다르면 그 자리에서 신뢰가 무너집니다.',
+    fix:'매출식·영업이익 3줄·자금 사용 비목·인건비 인원을 나란히 놓고 다시 계산하세요. 가정은 각주로 내리세요.' },
+  { id:'c7', n:7, axis:'팀·일정', w:12,
+    title:'4~10쪽에 채널·일정(간트)·담당자가 있고 3년 매출과 연결된다',
+    why:'성장전략이 “열심히 하겠습니다”로 끝나면 매출표가 근거 없는 숫자가 됩니다. 누가 언제 무엇을 하는지가 있어야 합니다.',
+    fix:'3년 매출을 채널별 건수로 쪼개고, 간트에 담당자 이름을 넣으세요. 빈자리는 채용 계획으로 채웁니다.' },
+  { id:'c8', n:8, axis:'형식·감점', w:12,
+    title:'감점 표현을 지웠고, 단위·오탈자·PDF 글꼴까지 확인했다',
+    why:'‘혁신적·독보적·최고·유일’, 근거 없는 ‘~할 것입니다’, 섞인 단위는 내용과 무관하게 점수를 깎습니다.',
+    fix:'형용사는 지우고 그 자리에 숫자를 넣으세요. PDF로 변환한 뒤 표 잘림·글꼴 깨짐·페이지 번호를 첫 장부터 확인하세요.' }
+];
+const TOTAL_W = CHECKS.reduce((a, c) => a + c.w, 0);
+
+const checksEl = $('checks');
+checksEl.innerHTML = CHECKS.map(c => `
+  <li class="check" id="item-${c.id}">
+    <label for="${c.id}"><span class="num" aria-hidden="true">${c.n}</span><span class="txt">${c.title}</span></label>
+    <input class="sw" type="checkbox" id="${c.id}" data-w="${c.w}" aria-describedby="meta-${c.id}">
+    <div class="meta" id="meta-${c.id}"><span class="axis">${c.axis}</span><span class="pt">${c.w}점</span></div>
+  </li>`).join('');
+
+const RING_LEN = 2 * Math.PI * 45;
+
+function renderScore(){
+  const boxes = [...document.querySelectorAll('.sw')];
+  const done = boxes.filter(b => b.checked);
+  const score = done.reduce((a, b) => a + Number(b.dataset.w), 0);
+
+  $('score-value').textContent = score;
+  const ring = $('ring-val');
+  ring.setAttribute('stroke-dashoffset', (RING_LEN * (1 - score / 100)).toFixed(1));
+  ring.setAttribute('stroke', score >= 75 ? '#5FD3A0' : score >= 45 ? '#D9A441' : '#E8905E');
+
+  const grade = $('grade'), sub = $('grade-sub');
+  if (done.length === 0){ grade.textContent = '아직 0점'; sub.textContent = '켜 본 항목만 점수에 들어갑니다.'; }
+  else if (score >= 90){ grade.textContent = '상위권 형식 완성'; sub.textContent = '남은 것은 내용의 진실성 — 숫자의 출처를 한 번 더 확인하세요.'; }
+  else if (score >= 75){ grade.textContent = '보완 1~2곳'; sub.textContent = '형식은 서 있었습니다. 아래 한 곳만 고치면 순위가 달라집니다.'; }
+  else if (score >= 55){ grade.textContent = '배점 큰 곳부터'; sub.textContent = '고를 곳이 많습니다. 점수 큰 항목부터 순서대로.'; }
+  else if (score >= 35){ grade.textContent = '앞 3쪽부터 다시'; sub.textContent = '4쪽부터 고치면 1~3쪽과 어긋나 처음부터 다시 쓰게 됩니다.'; }
+  else { grade.textContent = '3쪽부터 시작'; sub.textContent = '10쪽을 고르게 쓰는 대신, 문제·해결·숫자 세 장에 집중하세요.'; }
+
+  const missing = CHECKS.filter(c => !document.getElementById(c.id).checked)
+                        .sort((a, b) => b.w - a.w || a.n - b.n);
+  const wTitle = $('weak-title'), wWhy = $('weak-why'), wFix = $('weak-fix'), wPt = $('weak-pt');
+  if (missing.length === 0){
+    wPt.textContent = '완료';
+    wTitle.textContent = '8개 모두 통과 — 형식은 끝났습니다';
+    wWhy.textContent = '이제 점수를 가르는 것은 숫자의 출처와 실행 근거입니다. 1쪽 근거 3종의 모집단·연도를 다시 확인하세요.';
+    wFix.textContent = '';
+  } else {
+    const top = missing[0];
+    wPt.textContent = top.w + '점 항목';
+    wTitle.textContent = top.title;
+    wWhy.textContent = top.why;
+    wFix.textContent = '지금 할 일 — ' + top.fix;
+  }
+
+  const next = $('next-list');
+  const rest = missing.slice(1, 3);
+  next.innerHTML = rest.length
+    ? '<li><span class="idx">2</span><span><b>' + rest[0].w + '점</b> · ' + rest[0].title + '</span></li>' +
+      (rest[1] ? '<li><span class="idx">3</span><span><b>' + rest[1].w + '점</b> · ' + rest[1].title + '</span></li>' : '')
+    : '';
+
+  document.querySelectorAll('.check').forEach(li => {
+    const box = li.querySelector('input');
+    li.classList.toggle('on', box.checked);
+  });
+}
+checksEl.addEventListener('change', e => { if (e.target.classList.contains('sw')) renderScore(); });
+
+/* ---------------- 공유 ---------------- */
+function bindShare(id){
+  const btn = $(id);
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      if (navigator.share){ await navigator.share({ title: document.title, url }); return; }
+      await navigator.clipboard.writeText(url);
+      btn.textContent = '✓ 링크를 복사했습니다';
+      setTimeout(() => btn.textContent = '🔗 이 도구 링크 복사', 2000);
+    } catch (e) {
+      window.prompt('아래 링크를 복사해 주세요', url);
+    }
+  });
+}
+
+/* ---------------- 시작 ---------------- */
+applyLinks();
+moneyInputs.forEach(formatInput);
+renderTax();
+renderScore();
+bindShare('share1');
+bindShare('share2');
+window.__tool = { simulate, breakevenExpense, CHECKS, TOTAL_W };
+</script>
+</body>
+</html>
