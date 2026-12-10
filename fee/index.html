@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>플랫폼 수수료 실수령 계산기 — 크몽·스마트스토어·부크크·탈잉·프리미엄콘텐츠·Gumroad | 실무 도구함</title>
+<meta name="description" content="같은 전자책 14,900원, 어디서 팔면 얼마가 남을까? 크몽·네이버 스마트스토어·부크크·탈잉·네이버 프리미엄콘텐츠·Gumroad의 공식 수수료로 실수령액과 월 300만 원에 필요한 판매 건수를 계산합니다. 가입 없이 무료.">
+<meta name="theme-color" content="#1A2A4A">
+<meta property="og:title" content="플랫폼 수수료 실수령 계산기 — 같은 값, 어디서 팔면 얼마 남나">
+<meta property="og:description" content="공식 요율로 채널별 실수령액과 월 300만 원 필요 판매량을 30초에 비교합니다.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://usnam1280.github.io/workbench-tools/fee/">
+<style>
+  :root{
+    --navy:#1A2A4A; --navy-2:#12203A; --navy-3:#243A63;
+    --gold:#D9A441; --gold-deep:#B8842A; --gold-soft:#FBF1DA;
+    --green:#1E9E63; --green-deep:#157A4B; --green-soft:#E8F6EF;
+    --red:#C2410C; --red-soft:#FDEEE6;
+    --ink:#182033; --ink-2:#3C465C; --muted:#6B7488;
+    --line:#E3E8F1; --line-2:#EDF1F7; --bg:#F4F6FA; --card:#fff;
+    --radius:20px; --shadow:0 12px 34px rgba(19,34,62,.09); --shadow-sm:0 2px 10px rgba(19,34,62,.06);
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.hero{position:relative;color:#fff;overflow:hidden;padding:28px 0 46px;
+    background:radial-gradient(900px 420px at 82% -10%,rgba(217,164,65,.22),transparent 62%),
+               radial-gradient(720px 380px at 4% 110%,rgba(46,110,196,.35),transparent 60%),
+               linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);}
+  .brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;color:#fff}
+  .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gold);color:#1A2A4A;font-weight:800;font-size:12px;letter-spacing:.5px}
+  .navlink{font-size:13.5px;color:#dfe7f5;text-decoration:none;border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px}
+  .navlink:hover{background:rgba(255,255,255,.12)}
+  .free-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#f6e6c3;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.12);padding:5px 11px;border-radius:999px}
+  .free-badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+  h1{font-size:clamp(25px,4.4vw,38px);line-height:1.28;margin:0 0 12px;letter-spacing:-.5px;font-weight:800}
+  h1 b{color:var(--gold)}
+  .lede{margin:0;color:#cfd9ea;font-size:clamp(14.5px,2vw,16.5px);max-width:640px}
+  main{padding:0 0 70px}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,30px);margin-top:-28px;position:relative;z-index:2}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+  .field .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
+  input[type=number],input[type=text],select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-size:15.5px;font-family:inherit;color:var(--ink);background:#FBFCFE}
+  input:focus,select:focus{outline:none;border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(36,58,99,.12)}
+  .rowline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;color:var(--ink-2)}
+  .chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .sub{margin-top:14px;padding:14px;border-radius:14px;background:#F8FAFD;border:1px dashed var(--line)}
+  .sub[hidden]{display:none}
+  h2{font-size:clamp(19px,2.6vw,23px);margin:44px 0 6px;letter-spacing:-.3px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--ink)}
+  p.note{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+  .result{margin-top:22px;border-top:1px solid var(--line-2);padding-top:20px}
+  .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .big .k{font-size:14px;color:var(--muted);font-weight:700}
+  .big .v{font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-1px;color:var(--green-deep)}
+  .big .v small{font-size:16px;font-weight:700;letter-spacing:0}
+  .split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  @media(max-width:720px){.split{grid-template-columns:1fr 1fr}}
+  .kv{background:#F8FAFD;border:1px solid var(--line-2);border-radius:14px;padding:12px 14px}
+  .kv .k{font-size:12.5px;color:var(--muted);font-weight:600}
+  .kv .v{font-size:18px;font-weight:800;margin-top:2px}
+  .kv .v.minus{color:var(--red)}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+  th,td{padding:10px 10px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{background:#F4F7FC;color:var(--ink-2);font-size:12.5px;border-bottom:1px solid var(--line)}
+  tbody tr.best td{background:var(--green-soft);font-weight:700}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold-deep);font-weight:700;margin-left:6px;vertical-align:middle}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--navy)}
+  details p,details li{font-size:14px;color:var(--ink-2)}
+  .cta{margin-top:34px;background:linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:var(--radius);padding:clamp(20px,3vw,30px)}
+  .cta h3{color:#fff;margin:0 0 8px;font-size:19px}
+  .cta p{color:#cfd9ea;margin:0 0 16px;font-size:14.5px}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--gold);color:#1A2A4A;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:12px;font-size:14.5px;border:none;cursor:pointer}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:700}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--ink-2);text-decoration:none;margin-right:14px}
+  .fineprint{font-size:12px;color:var(--muted);line-height:1.65}
+  .copy-ok{font-size:12.5px;color:var(--green-deep);margin-left:8px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="brand" href="../"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="navlink" href="../">1호 · 세금 환급 계산기</a>
+        <a class="navlink" href="../ir/">2호 · IR 런웨이 계산기</a>
+        <span class="free-badge"><i></i>무료 도구 03 · 가입 없이</span>
+      </div>
+    </div>
+    <h1>같은 14,900원, 어디서 팔면<br><b>얼마가 남을까</b>.</h1>
+    <p class="lede">크몽·스마트스토어·부크크·탈잉·프리미엄콘텐츠·Gumroad의 공식 요율로 실수령액을 계산합니다. 월 판매 건수를 넣으면 월 손에 남는 돈과, 월 300만 원에 필요한 판매량까지 나옵니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="grid">
+      <div class="field">
+        <label for="price">판매가 <span class="hint">원</span></label>
+        <input id="price" type="number" inputmode="numeric" value="14900" min="1000" step="100">
+        <div class="rowline">
+          <button class="chip" data-price="10000" type="button">1만</button>
+          <button class="chip" data-price="14900" type="button">14,900</button>
+          <button class="chip" data-price="250000" type="button">25만</button>
+          <button class="chip" data-price="500000" type="button">50만</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="qty">월 판매 건수 <span class="hint">선택 · 월 합계를 계산</span></label>
+        <input id="qty" type="number" inputmode="numeric" value="30" min="0" step="1">
+        <p class="note">월 30건이면 하루 1건입니다.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <div class="field">
+        <label for="inflow">스마트스토어 유입 경로</label>
+        <select id="inflow">
+          <option value="own">내 블로그·SNS 마케팅 링크 (판매수수료 1%)</option>
+          <option value="naver">네이버 검색·쇼핑 유입 (판매수수료 3%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="grade">스마트스토어 매출 등급 <span class="hint">Npay 주문관리수수료</span></label>
+        <select id="grade">
+          <option value="0.01947">영세 (연 3억 미만) · 1.947%</option>
+          <option value="0.02563">중소1 (3~5억) · 2.563%</option>
+          <option value="0.02728">중소2 (5~10억) · 2.728%</option>
+          <option value="0.03003">중소3 (10~30억) · 3.003%</option>
+          <option value="0.0363">일반 (30억 이상) · 3.63%</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big">
+        <span class="k">선택 채널</span>
+        <span class="v" id="pick-name">크몽</span>
+      </div>
+      <div class="split" style="margin-top:8px">
+        <div class="kv"><div class="k">판매가</div><div class="v" id="r-price">14,900원</div></div>
+        <div class="kv"><div class="k">플랫폼이 가져가는 돈</div><div class="v minus" id="r-fee">-</div></div>
+        <div class="kv"><div class="k">내 손에 남는 돈 (건당)</div><div class="v" id="r-net">-</div></div>
+      </div>
+      <div class="split" style="margin-top:12px">
+        <div class="kv"><div class="k">실효 수수료율</div><div class="v" id="r-rate">-</div></div>
+        <div class="kv"><div class="k">월 판매 <span id="r-qty-lbl">30</span>건일 때</div><div class="v" id="r-month">-</div></div>
+        <div class="kv"><div class="k">월 300만 원에 필요한 판매량</div><div class="v" id="r-target">-</div></div>
+      </div>
+      <p class="note" id="r-calc">계산식을 불러오는 중…</p>
+    </div>
+
+    <h2>한 번에 비교 — 같은 가격, 채널만 바꾸면</h2>
+    <p class="note">아래 표의 채널을 누르면 위 계산기가 그 채널로 바뀝니다. 초록 줄은 이 조건에서 가장 많이 남는 채널입니다.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>채널 (조건)</th><th>수수료</th><th>건당 실수령</th><th>실효율</th><th>월 <span class="tqty">30</span>건</th><th>월 300만 원</th></tr>
+        </thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+    <p class="fineprint" style="margin-top:12px">
+      요율은 각 플랫폼이 공개한 공식 안내를 2026-12-10에 확인한 값입니다(출처는 아래). 카테고리·계약·매출 등급·환율에 따라 달라질 수 있고, 세금(부가세·소득세)은 채널마다 계산 방식이 달라 100% 동일 조건 비교는 아닙니다. 정확한 금액은 각 플랫폼 정산 화면에서 확인하세요.
+    </p>
+  </section>
+
+  <h2>수수료보다 먼저 봐야 하는 것</h2>
+  <p>수수료 10%p 차이는 1만 원 상품에서 1,000원입니다. 그런데 <strong>방문자가 0명이면 수수료가 0%여도 매출은 0원</strong>입니다. 채널을 고를 때 순서는 늘 이렇습니다.</p>
+  <h3>1. 손님이 이미 있는 채널인가</h3>
+  <p>크몽은 구매 의도가 있는 사람이 검색으로 들어옵니다. 수수료 21.67%는 그 손님값입니다. 스마트스토어는 수수료가 5% 안팎이지만, 내 링크로 데려오는 일을 내가 해야 합니다. <strong>수수료가 낮은 곳은 손님도 내가 데려와야 합니다.</strong></p>
+  <h3>2. 정산까지 며칠 걸리는가</h3>
+  <p>부크크 전자책은 인세 70%로 비율은 좋지만, 외부 서점 유통분은 익익월 정산입니다. 클래스101 같은 곳은 수업 시작 90일 뒤 정산 확정입니다. 현금이 급하면 비율보다 <strong>돈이 들어오는 날</strong>이 중요합니다.</p>
+  <h3>3. 원천징수와 부가세는 누가 떼는가</h3>
+  <p>탈잉·부크크는 정산할 때 3.3%를 원천징수합니다(연말에 정산되는 세금입니다). 프리미엄콘텐츠는 개인 판매회원 수익을 원천징수하지 않아 직접 종합소득세 신고를 해야 합니다. 크몽은 수수료를 포함한 <strong>전체 판매 금액</strong>이 매출로 신고됩니다.</p>
+
+  <details>
+    <summary>크몽 — 70만 원 이하라면 21.67%</summary>
+    <p>서비스 이용료(1원~70만 원 16.4%, 70만~200만 원 9.4%, 200만 원 초과 4.4%) + 결제망 이용료 3.3% + 그 합계의 부가세 10%. 70만 원 이하 판매는 (16.4%+3.3%)×1.1 = <strong>21.67%</strong>입니다. 구매자가 따로 내는 구매 수수료(4.5%, 최소 900원)는 판매자 수익에서 빠지지 않지만, 구매자가 보는 최종 가격을 올려 전환에 영향을 줍니다.</p>
+  </details>
+  <details>
+    <summary>네이버 스마트스토어 — 2025년 6월 개편 이후 구조</summary>
+    <p>판매수수료는 유입 경로로 정해집니다: 내 마케팅 링크 0.91%(정산 시 VAT 포함 1%), 네이버 유입 2.73%(VAT 포함 3%). 여기에 Npay 주문관리수수료가 매출 등급별로 붙습니다: 영세 1.947%, 중소1 2.563%, 중소2 2.728%, 중소3 3.003%, 일반 3.63%(모두 VAT 포함). 카테고리별 차이는 없습니다.</p>
+  </details>
+  <details>
+    <summary>부크크 — 전자책 인세 70%</summary>
+    <p>전자책 판매가의 70%가 인세로 지급되고, 정산 때 3.3%를 원천징수합니다. 등록 심사는 영업일 최대 7일이며, 무료 표지로 종이책을 내면 10권 이상 팔려야 외부 서점 유통이 열립니다.</p>
+  </details>
+  <details>
+    <summary>탈잉 — 전자책 20% + 부가세 10% + 원천징수 3.3%</summary>
+    <p>중개 위탁수수료는 원데이 15%, 다회차 14%, 전자책 20%, 멤버십 11%, VOD B2C 20%, VOD B2B 50%입니다. 정산금 = 수강료 − 세금과 공과(공급가의 10%) − 중개수수료 − 소득세 원천징수 3.3%. 정산 대상 금액이 33,333원 이하면 3.3%를 떼지 않습니다.</p>
+  </details>
+  <details>
+    <summary>네이버 프리미엄콘텐츠 — 약 10.64%</summary>
+    <p>플랫폼 수수료 8% + 결제 수수료 2.4%(부가세 포함 2.64%) = 약 10.64%. 정산은 익월 21일, 판매회원 가입 심사는 영업일 3~5일 걸립니다.</p>
+  </details>
+  <details>
+    <summary>Gumroad — 해외 결제, 원화 입금</summary>
+    <p>내 링크 판매는 10% + 건당 $0.50, 여기에 카드 처리 2.9% + 건당 $0.30이 붙어 대략 12.9% + $0.80입니다. Gumroad Discover(마켓)를 통한 판매는 30% 정액입니다. 한국은 원화 계좌로 입금되며 최소 지급액은 4만 원(표기 $100), 지급일은 수요일입니다. 첫 정산 전 위험 심사(1~3주)가 있습니다.</p>
+  </details>
+
+  <div class="cta">
+    <h3>이 계산기로 나온 숫자를 실제 매출로 바꾸는 3가지</h3>
+    <p>① 지금 파는 가격이 적정한지 채널별 실수령으로 확인하고 ② 낮은 수수료 채널(스마트스토어·자체 링크)로 손님을 보내고 ③ 상품은 입구용 1만 원대와 고단가 1:1을 함께 둡니다. 아래 무료 도구가 그 순서를 그대로 따라갑니다.</p>
+    <div class="btnrow">
+      <a class="btn" href="../">1호 · 3.3% 세금 환급 계산기 / 사업계획서 자가진단</a>
+      <a class="btn ghost" href="../ir/">2호 · IR 런웨이 · 투자유치 역산 계산기</a>
+    </div>
+  </div>
+
+  <h2>출처 (2026-12-10 확인)</h2>
+  <p class="fineprint">
+    크몽 판매 수수료 정책 · kmong.com/support/expert-center/posts/751 ·
+    네이버 스마트스토어 판매수수료·Npay 수수료 안내 · help.sell.smartstore.naver.com ·
+    부크크 인세·정산 안내 · bookk.co.kr ·
+    탈잉 중개 위탁수수료·정산 신청 안내 · talingtutorguide.oopy.io ·
+    네이버 프리미엄콘텐츠 정산 내역 · naver-premiumcontents.gitbook.io ·
+    Gumroad Getting paid / fees · gumroad.com/help.
+    요율은 운영사가 예고 없이 바꿀 수 있습니다.
+  </p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../">1호 세금 계산기</a>
+    <a href="../ir/">2호 IR 계산기</a>
+    <a href="../fee/">3호 수수료 계산기</a>
+    <p class="fineprint" style="margin:10px 0 0">
+      이 계산은 공개된 요율로 만든 참고용 시뮬레이션입니다. 실제 정산액은 카테고리·계약 조건·매출 등급·환율·세무 처리에 따라 달라집니다. 세무 신고를 대행하지 않습니다.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const fmt = n => Math.round(n).toLocaleString('ko-KR');
+  const pct = n => (n*100).toFixed(2).replace(/\.?0+$/,'') + '%';
+  const won = n => fmt(n) + '원';
+
+  const state = { channel:'kmong' };
+
+  /* ---------- 채널별 실수령 계산 ---------- */
+  function feeKmong(p){
+    const s1 = Math.min(p,700000)*0.164;
+    const s2 = Math.max(0,Math.min(p,2000000)-700000)*0.094;
+    const s3 = Math.max(0,p-2000000)*0.044;
+    const service = s1+s2+s3;
+    const pay = p*0.033;
+    const vat = (service+pay)*0.10;
+    return { fee: service+pay+vat, desc:`서비스 이용료 ${won(service)} + 결제망 ${won(pay)} + 부가세 ${won(vat)}` };
+  }
+  function feeSmart(p, inflow, grade){
+    const sales = inflow==='own' ? 0.01 : 0.03;   // 정산 기준(VAT 포함)
+    const fee = p*(sales+grade);
+    return { fee, desc:`판매수수료 ${pct(sales)} + Npay 주문관리 ${pct(grade)}` };
+  }
+  function feeBookk(p){
+    const roy = p*0.7, wih = roy*0.033;
+    return { fee: p-roy+wih, desc:`인세 70%(${won(roy)}) − 원천징수 3.3%(${won(wih)})` };
+  }
+  function feeTaling(p){
+    const supply = p/1.1;
+    const vat = p-supply;
+    const broker = supply*0.20;
+    const base = p-vat-broker;
+    const wih = base>=33333 ? base*0.033 : 0;
+    return { fee: vat+broker+wih, desc:`부가세 ${won(vat)} + 중개 20%(${won(broker)}) + 원천징수 ${won(wih)}` };
+  }
+  function feePremium(p){
+    const fee = p*0.1064;
+    return { fee, desc:'플랫폼 8% + 결제 2.64%' };
+  }
+  function feeGumroad(p, fx){
+    const usd = p/fx;
+    const feeUsd = 0.129*usd + 0.80;
+    const fee = feeUsd*fx;
+    return { fee, desc:`$${usd.toFixed(2)} 기준 12.9% + $0.80 (환율 ${fmt(fx)}원)` };
+  }
+
+  function calc(channel, p, inflow, grade, fx){
+    switch(channel){
+      case 'kmong':    return feeKmong(p);
+      case 'smart':    return feeSmart(p, inflow, grade);
+      case 'bookk':    return feeBookk(p);
+      case 'taling':   return feeTaling(p);
+      case 'premium':  return feePremium(p);
+      case 'gumroad':  return feeGumroad(p, fx);
+      case 'direct':   return { fee:0, desc:'결제 수수료는 PG 계약에 따릅니다(카드 3% 안팎)' };
+    }
+    return { fee:0, desc:'' };
+  }
+
+  const NAMES = {
+    kmong:'크몽', smart:'네이버 스마트스토어', bookk:'부크크 전자책',
+    taling:'탈잉 전자책', premium:'네이버 프리미엄콘텐츠', gumroad:'Gumroad (내 링크)', direct:'내 사이트 직접 판매'
+  };
+
+  const $ = id => document.getElementById(id);
+  const FX = 1380;
+
+  function render(){
+    const p = Math.max(1000, +$('price').value || 0);
+    const qty = Math.max(0, +$('qty').value || 0);
+    const inflow = $('inflow').value;
+    const grade = +$('grade').value;
+
+    const r = calc(state.channel, p, inflow, grade, FX);
+    const net = p - r.fee;
+    const rate = r.fee/p;
+
+    $('pick-name').textContent = NAMES[state.channel];
+    $('r-price').textContent = won(p);
+    $('r-fee').textContent = '-' + won(r.fee);
+    $('r-net').textContent = won(net);
+    $('r-rate').textContent = pct(rate);
+    $('r-month').textContent = qty ? won(net*qty) : '—';
+    $('r-qty-lbl').textContent = fmt(qty);
+    $('r-target').textContent = net>0 ? Math.ceil(3000000/net) + '건' : '계산 불가';
+    $('r-calc').textContent = r.desc;
+
+    // 비교표
+    const rows = [
+      ['kmong','크몽 (전자책·템플릿)'],
+      ['smart','스마트스토어 (' + (inflow==='own'?'내 링크':'네이버 유입') + ')'],
+      ['premium','프리미엄콘텐츠'],
+      ['taling','탈잉 전자책'],
+      ['bookk','부크크 전자책'],
+      ['gumroad','Gumroad (내 링크)'],
+      ['direct','내 사이트 직접 판매']
+    ].map(([id,label]) => {
+      const rr = calc(id, p, inflow, grade, FX);
+      const n = p-rr.fee;
+      return { id, label, fee:rr.fee, net:n, rate:rr.fee/p, target: n>0?Math.ceil(3000000/n):Infinity };
+    });
+    const maxNet = Math.max(...rows.map(x=>x.net));
+    $('cmp').innerHTML = rows.map(x => `
+      <tr class="${x.net===maxNet?'best':''}" data-ch="${x.id}" style="cursor:pointer">
+        <td>${x.label}${x.net===maxNet?'<span class="badge">최고</span>':''}</td>
+        <td>−${fmt(x.fee)}원</td>
+        <td>${fmt(x.net)}원</td>
+        <td>${pct(x.rate)}</td>
+        <td>${qty?fmt(x.net*qty)+'원':'—'}</td>
+        <td>${isFinite(x.target)?fmt(x.target)+'건':'—'}</td>
+      </tr>`).join('');
+    document.querySelectorAll('.tqty').forEach(e=>e.textContent = fmt(qty));
+
+    document.querySelectorAll('#cmp tr').forEach(tr=>{
+      tr.addEventListener('click', ()=>{ state.channel = tr.dataset.ch; render(); window.scrollTo({top:0,behavior:'smooth'}); });
+    });
+    document.querySelectorAll('[data-price]').forEach(b=>{
+      b.setAttribute('aria-pressed', String(+b.dataset.price === p));
+    });
+  }
+
+  ['price','qty','inflow','grade'].forEach(id=>{
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('[data-price]').forEach(b=>{
+    b.addEventListener('click', ()=>{ $('price').value = b.dataset.price; render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
