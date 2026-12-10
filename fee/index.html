@@ -346,7 +346,7 @@
       const n = p-rr.fee;
       return { id, label, fee:rr.fee, net:n, rate:rr.fee/p, target: n>0?Math.ceil(3000000/n):Infinity };
     });
-    const maxNet = Math.max(...rows.map(x=>x.net));
+    const maxNet = Math.max(...rows.filter(x=>x.id!=='direct').map(x=>x.net));
     $('cmp').innerHTML = rows.map(x => `
       <tr class="${x.net===maxNet?'best':''}" data-ch="${x.id}" style="cursor:pointer">
         <td>${x.label}${x.net===maxNet?'<span class="badge">최고</span>':''}</td>
