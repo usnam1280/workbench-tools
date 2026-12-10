@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스타트업 런웨이·투자유치 역산 계산기 &amp; 엔젤·시드 IR 30초 자가진단 | 실무 도구함</title>
+<meta name="description" content="현금·고정비·매출만 넣으면 남은 런웨이와 투자 미팅 시작 시한을 역산하고, 지분 희석까지 계산합니다. 엔젤·시드 IR 준비도는 10문항 30초 진단. 가입 없이 무료.">
+<meta name="theme-color" content="#1A2A4A">
+<meta property="og:title" content="스타트업 런웨이 역산 계산기 · 엔젤·시드 IR 30초 자가진단">
+<meta property="og:description" content="투자 미팅은 언제 시작해야 늦지 않을까. 런웨이·미팅 시한·지분 희석을 한 화면에서.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://usnam1280.github.io/workbench-tools/ir/">
+<style>
+  :root{
+    --navy:#1A2A4A;
+    --navy-2:#12203A;
+    --navy-3:#243A63;
+    --gold:#D9A441;
+    --gold-deep:#B8842A;
+    --gold-soft:#FBF1DA;
+    --green:#1E9E63;
+    --green-deep:#157A4B;
+    --green-soft:#E8F6EF;
+    --red:#C2410C;
+    --red-soft:#FDEEE6;
+    --ink:#182033;
+    --ink-2:#3C465C;
+    --muted:#6B7488;
+    --line:#E3E8F1;
+    --line-2:#EDF1F7;
+    --bg:#F4F6FA;
+    --card:#FFFFFF;
+    --radius:20px;
+    --shadow:0 12px 34px rgba(19,34,62,.09);
+    --shadow-sm:0 2px 10px rgba(19,34,62,.06);
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+    font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 82% -10%,rgba(217,164,65,.22),transparent 62%),
+      radial-gradient(720px 380px at 4% 110%,rgba(46,110,196,.35),transparent 60%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    padding:34px 0 58px;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:46px 46px;mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 78%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;letter-spacing:.02em;color:#E9EEF8;text-decoration:none}
+  .brand-mark{
+    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--gold),#EFC372);color:#2B1D02;
+    font-size:11.5px;font-weight:900;letter-spacing:0;
+  }
+  .hero-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .navlink{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#DCE5F3;
+    text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    padding:5px 11px;border-radius:999px;
+  }
+  .navlink:hover{background:rgba(255,255,255,.15)}
+  .free-badge{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+    color:#FFE7B8;background:rgba(217,164,65,.14);border:1px solid rgba(217,164,65,.42);
+    padding:5px 11px;border-radius:999px;
+  }
+  .free-badge i{width:6px;height:6px;border-radius:50%;background:#F2C877;display:block}
+  .hero h1{
+    margin:26px 0 10px;font-size:clamp(28px,4.6vw,44px);line-height:1.24;letter-spacing:-.025em;font-weight:900;
+  }
+  .hero h1 b{color:#F3CD86;font-weight:900}
+  .lede{margin:0;color:#C7D2E6;font-size:clamp(14.5px,1.7vw,17px);max-width:44em}
+  .trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
+  .trust li{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#DCE5F3;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+    padding:6px 11px;border-radius:999px;
+  }
+  .trust li::before{content:"✓";color:#8FD9B4;font-weight:800;font-size:11px}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:12px;margin-top:-30px;position:relative;z-index:3}
+  .tab{
+    flex:1 1 0;min-width:0;display:flex;gap:12px;align-items:flex-start;text-align:left;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;box-shadow:var(--shadow-sm);color:var(--ink);
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .tab:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(19,34,62,.1)}
+  .tab[aria-selected="true"]{border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,42,74,.1),0 10px 26px rgba(19,34,62,.12)}
+  .tab[aria-selected="true"] .tab-num{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab-num{
+    flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    border:1px solid var(--line);background:#F7F9FC;color:var(--muted);
+    font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  }
+  .tab-txt{min-width:0}
+  .tab-txt strong{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .tab-txt span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  @media (max-width:720px){
+    .tabs{gap:8px}
+    .tab{padding:11px 10px;gap:8px;border-radius:14px}
+    .tab-num{width:24px;height:24px;font-size:11px;border-radius:7px}
+    .tab-txt strong{font-size:12.5px;line-height:1.32}
+    .tab-txt span{display:none}
+  }
+
+  main{padding:26px 0 12px}
+  section[hidden]{display:none}
+
+  .board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:20px;align-items:start}
+  .board > .card-pad{display:flex;flex-direction:column}
+  @media (max-width:960px){.board{grid-template-columns:1fr;gap:16px}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+  .card-pad{padding:24px}
+  @media (max-width:560px){.card-pad{padding:18px}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);
+  }
+  .eyebrow::before{content:"";width:14px;height:2px;background:var(--gold);display:block}
+  h2.sec{margin:9px 0 6px;font-size:clamp(19px,2.4vw,23px);line-height:1.34;letter-spacing:-.02em;font-weight:800}
+  .sec-sub{margin:0;color:var(--muted);font-size:13.5px}
+
+  /* ---------- fields ---------- */
+  .fields{margin-top:20px;display:grid;gap:16px}
+  .field label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;margin-bottom:7px}
+  .field label .hint{font-weight:500;color:var(--muted);font-size:12px}
+  .inputbox{
+    display:flex;align-items:center;background:#F8FAFD;border:1.5px solid var(--line);
+    border-radius:13px;padding:0 14px;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .inputbox:focus-within{border-color:var(--navy-3);background:#fff;box-shadow:0 0 0 4px rgba(36,58,99,.09)}
+  .inputbox input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-family:inherit;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+    padding:13px 0;text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .inputbox .unit{flex:none;margin-left:8px;font-size:13.5px;font-weight:700;color:var(--muted)}
+  .chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+    padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;transition:.14s ease;
+  }
+  .chip:hover{border-color:#C3CCDD;background:#F7F9FC}
+  .chip[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+
+  details.adv{margin-top:4px;border-top:1px dashed var(--line);padding-top:14px}
+  details.adv summary{
+    cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2);list-style:none;
+    display:flex;align-items:center;gap:7px;
+  }
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::before{content:"＋";color:var(--gold-deep);font-weight:800}
+  details.adv[open] summary::before{content:"－"}
+  details.adv .adv-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media (max-width:420px){details.adv .adv-body{grid-template-columns:1fr}}
+  .mini label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+  .mini .inputbox{padding:0 11px}
+  .mini .inputbox input{font-size:16px;padding:9px 0}
+  .fineprint{margin:14px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+
+  /* 버티는 기간별 표 */
+  .ref{margin:20px 0 22px;border-top:1px dashed var(--line);padding-top:16px}
+  .ref-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:var(--ink-2)}
+  .ref-head span{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .ref table{width:100%;border-collapse:collapse;margin-top:9px;font-variant-numeric:tabular-nums}
+  .ref th{font-size:11px;font-weight:700;color:var(--muted);text-align:right;padding:0 8px 6px;border-bottom:1px solid var(--line-2)}
+  .ref th:first-child{text-align:left}
+  .ref td{font-size:12.5px;font-weight:700;text-align:right;padding:8px;border-bottom:1px solid var(--line-2);color:var(--ink-2)}
+  .ref td:first-child{text-align:left;color:var(--ink)}
+  .ref tr.active td{background:var(--gold-soft);color:#4A3A15}
+  .ref tr.active td:first-child{color:#4A3A15}
+
+  /* 다른 도구로 건너가기 */
+  .cross{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;
+    background:#F4F7FC;border:1px solid #E1E8F4;border-radius:14px;padding:13px 15px}
+  .cross .k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--gold-deep);margin-bottom:3px}
+  .cross strong{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .cross p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+  .cross button{flex:none;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;
+    padding:9px 13px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.15s ease}
+  .cross button:hover{background:var(--navy-3)}
+  @media (max-width:480px){.cross{flex-direction:column;align-items:flex-start;gap:10px}.cross button{width:100%}}
+
+  /* ---------- result ---------- */
+  .resultcard{
+    background:linear-gradient(180deg,#FFFFFF 0%,#F7F9FD 100%);
+    border:1px solid #DFE6F2;border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:24px;position:relative;overflow:hidden;
+  }
+  @media (max-width:560px){.resultcard{padding:18px}}
+  .resultcard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--navy),var(--navy-3) 55%,var(--gold))}
+  .res-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--ink-2)}
+  .res-flag{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.01em}
+  .res-flag.safe{background:var(--green-soft);color:var(--green-deep)}
+  .res-flag.warn{background:var(--gold-soft);color:var(--gold-deep)}
+  .res-flag.danger{background:var(--red-soft);color:var(--red)}
+  .res-flag.flat{background:#EEF2F9;color:var(--navy)}
+  .res-amount{
+    margin:8px 0 2px;font-size:clamp(34px,6vw,44px);font-weight:900;letter-spacing:-.035em;line-height:1.12;
+    font-variant-numeric:tabular-nums;
+  }
+  .res-amount.safe{color:var(--green-deep)}
+  .res-amount.warn{color:var(--gold-deep)}
+  .res-amount.danger{color:var(--red)}
+  .res-amount.flat{color:var(--navy)}
+  .res-exact{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .res-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+  /* runway timeline */
+  .tl{margin:18px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .tl-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .tl-head b{font-size:14px;font-variant-numeric:tabular-nums}
+  .tl-bar{position:relative;display:flex;height:12px;border-radius:999px;overflow:hidden;background:#EDF1F8;margin:12px 0 8px}
+  .tl-run{height:100%;background:linear-gradient(90deg,#57C292,#1E9E63);transition:width .3s ease}
+  .tl-lead{height:100%;background:linear-gradient(90deg,#E7B85C,#D9A441);transition:width .3s ease}
+  .tl-lead.full{background:linear-gradient(90deg,#E58B62,#C2410C)}
+  .tl-legend{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tl-legend .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+  .tl-legend .dot.g{background:#1E9E63}
+  .tl-legend .dot.y{background:#D9A441}
+  .tl-legend .dot.r{background:#C2410C}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}
+  .tiles.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:560px){
+    .tiles,.tiles.k4{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}
+    .tile{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border:0;border-radius:0;padding:9px 12px;border-bottom:1px solid var(--line-2)}
+    .tile:last-child{border-bottom:0}
+    .tile dd{margin:0;font-size:14.5px}
+  }
+  .tile{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+  .tile dt{font-size:11.5px;color:var(--muted);font-weight:700;margin:0}
+  .tile dd{margin:3px 0 0;font-size:15px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+  /* 지분 희석 */
+  .dil{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .dil-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .dil-head b{font-size:14.5px;font-variant-numeric:tabular-nums}
+  .dil-head b.over{color:var(--red)}
+  .dil-head b.ok{color:var(--green-deep)}
+  .dil-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:12px 0 9px;background:#EDF1F8}
+  .dil-seg{height:100%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;white-space:nowrap;transition:width .3s ease}
+  .dil-seg.founder{background:var(--navy-3)}
+  .dil-seg.new{background:linear-gradient(90deg,#E0B05A,#D9A441);color:#3A2A05}
+  .dil-rows{display:grid;gap:5px;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .dil-rows div{display:flex;justify-content:space-between;gap:10px}
+  .dil-rows b{color:var(--ink);font-weight:800}
+  .dil-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+  .dil-note b{color:var(--ink-2)}
+
+  .advice{
+    margin-top:16px;background:var(--gold-soft);border:1px solid #F0DDB0;border-left:4px solid var(--gold);
+    border-radius:12px;padding:13px 14px;font-size:13.5px;line-height:1.62;color:#4A3A15;
+  }
+  .advice strong{color:#2A2109}
+  .advice .lbl{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold-deep);margin-bottom:4px}
+
+  /* ---------- CTA ---------- */
+  .cta{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}
+  .cta-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .cta h3{margin:0;font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+  .price{flex:none;font-size:12.5px;font-weight:800;color:#3A2A05;background:var(--gold-soft);border:1px solid #EFD9A8;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .cta p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    margin-top:12px;padding:14px 16px;border-radius:12px;border:0;cursor:pointer;
+    background:var(--navy);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    text-decoration:none;transition:background .15s ease,transform .15s ease;
+  }
+  .btn:hover{background:var(--navy-3);transform:translateY(-1px)}
+  .btn .arrow{font-size:13px;opacity:.85}
+  .btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);margin-top:9px;font-weight:700}
+  .btn.ghost:hover{background:#F7F9FC;border-color:#C9D3E4;transform:none}
+  .fallback-note{margin:8px 0 0;font-size:11.5px;color:var(--muted);text-align:center}
+  .cta-alt{display:inline-block;margin:9px auto 0;font-size:12px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .cta-sub{text-align:center}
+
+  /* ---------- breakdown ---------- */
+  .breakdown{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .breakdown summary{
+    cursor:pointer;list-style:none;padding:14px 16px;font-size:13.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink-2);
+  }
+  .breakdown summary::-webkit-details-marker{display:none}
+  .breakdown summary span{font-weight:600;color:var(--muted);font-size:12px}
+  .bd-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  .bd-table th,.bd-table td{padding:9px 16px;border-top:1px solid var(--line-2);text-align:left}
+  .bd-table th{font-weight:600;color:var(--ink-2)}
+  .bd-table td{text-align:right;font-weight:700}
+  .bd-table tr.sum td,.bd-table tr.sum th{background:#F7F9FD;color:var(--navy);font-weight:800}
+  .bd-caveat{padding:11px 16px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--muted);line-height:1.6}
+
+  /* ---------- tab2 ---------- */
+  .board2{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:20px;align-items:start}
+  @media (max-width:960px){.board2{grid-template-columns:1fr}}
+  .seven{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+  .seven span{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:#F5F7FB;border:1px solid var(--line);border-radius:999px;padding:4px 10px;transition:.18s ease;
+  }
+  .seven span i{width:6px;height:6px;border-radius:50%;background:#CBD4E2;display:block;transition:.18s ease}
+  .seven span.on{color:var(--green-deep);background:var(--green-soft);border-color:#BFE3D1}
+  .seven span.on i{background:var(--green)}
+  .checks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+  .check{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;
+    background:#FBFCFE;border:1px solid var(--line);border-radius:13px;padding:12px 13px;transition:.16s ease}
+  .check:hover{border-color:#CBD5E5;background:#fff}
+  .check.on{background:var(--green-soft);border-color:#BFE3D1}
+  .check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink)}
+  .check .sw{grid-column:2;grid-row:1}
+  .check .meta{grid-column:1;grid-row:2;display:flex;gap:6px;margin:0 0 0 36px;flex-wrap:wrap}
+  .check .axis{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--navy-3);background:#EBF0F9;border-radius:6px;padding:2px 7px}
+  .check .pt{font-size:10.5px;font-weight:800;color:var(--gold-deep);background:var(--gold-soft);border-radius:6px;padding:2px 7px}
+  .check.on .pt{color:var(--green-deep);background:#D8F0E4}
+  .sw{
+    appearance:none;-webkit-appearance:none;flex:none;width:42px;height:24px;border-radius:999px;
+    background:#D7DEEB;border:0;cursor:pointer;position:relative;transition:background .18s ease;margin-top:1px;
+  }
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,30,50,.25);transition:transform .18s ease}
+  .sw:checked{background:var(--green)}
+  .sw:checked::after{transform:translateX(18px)}
+  .sw:focus-visible{outline:3px solid rgba(30,158,99,.28);outline-offset:2px}
+  .check .num{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line);color:var(--muted)}
+  .check.on .num{background:var(--green);border-color:var(--green);color:#fff}
+  .check .txt{min-width:0}
+  @media (max-width:560px){.check{padding:11px 11px 11px 12px;gap:5px 10px}.check .meta{margin-left:0}.check label{font-size:13px;gap:8px}}
+
+  /* score */
+  .scorecard{position:relative;background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px;box-shadow:0 16px 40px rgba(18,32,58,.28);overflow:hidden}
+  .scorecard::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-110px;background:radial-gradient(circle,rgba(217,164,65,.28),transparent 68%)}
+  .score-top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+  .ring{flex:none;position:relative;width:104px;height:104px}
+  .ring svg{transform:rotate(-90deg);display:block}
+  .ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:27px;font-weight:900;letter-spacing:-.03em}
+  .ring .val small{font-size:11px;font-weight:700;color:#9FB0CC;margin-left:1px}
+  .score-meta{min-width:0}
+  .score-meta .cap{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#F0C987}
+  .grade{font-size:19px;font-weight:900;line-height:1.3;margin:4px 0 4px;letter-spacing:-.02em}
+  .score-meta p{margin:0;font-size:12.5px;color:#B9C6DC;line-height:1.5}
+  .score-body{margin-top:16px;position:relative;z-index:1}
+  .weak{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:13px 14px}
+  .weak .top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#F0C987}
+  .weak .top .pt{color:#2B1D02;background:#F0C987;border-radius:6px;padding:2px 7px;letter-spacing:0}
+  .weak h3{margin:7px 0 5px;font-size:14.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+  .weak p{margin:0;font-size:12.5px;color:#C4D0E3;line-height:1.6}
+  .weak p.fix{margin-top:7px;color:#EBD9B4}
+  .next{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+  .next li{display:flex;gap:8px;font-size:12.5px;color:#C4D0E3;line-height:1.5}
+  .next li b{color:#fff;font-weight:700}
+  .next .idx{flex:none;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:10.5px;font-weight:800;color:#DCE5F3;margin-top:1px}
+  .scorecard .btn{background:var(--gold);color:#241802;margin-top:16px}
+  .scorecard .btn:hover{background:#E7B85C}
+  .scorecard .btn.ghost{background:transparent;color:#DCE5F3;border-color:rgba(255,255,255,.24)}
+  .scorecard .btn.ghost:hover{background:rgba(255,255,255,.08)}
+  .scorecard .fallback-note{color:#93A3BF}
+  .scorecard .price{background:rgba(240,201,135,.16);border-color:rgba(240,201,135,.35);color:#F6DDAF}
+
+  /* ---------- share ---------- */
+  .share{display:flex;justify-content:center;margin:18px 0 0}
+  .share button{
+    display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+  }
+  .share button:hover{border-color:#C9D3E4;background:#F9FBFE}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:34px;background:#fff;border-top:1px solid var(--line);padding:30px 0 38px}
+  .foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .foot-brand{max-width:34em}
+  .foot-brand .brand{color:var(--navy);font-size:13.5px}
+  .foot-brand p{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .foot-links{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+  .foot-links a{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);
+    text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:#FBFCFE;
+  }
+  .foot-links a:hover{border-color:#C9D3E4;background:#F4F7FC}
+  .disclaimer{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line-2);font-size:11.5px;line-height:1.75;color:var(--muted)}
+
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  @media print{
+    .hero::after,.scorecard::after{display:none}
+    body{background:#fff}
+    .tab,.share,footer .foot-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="brand" href="../"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</a>
+      <div class="hero-right">
+        <a class="navlink" href="../">← 1호 · 세금 환급 계산기</a>
+        <span class="free-badge"><i></i>무료 도구 02 · 가입 없이 바로</span>
+      </div>
+    </div>
+    <h1>투자 미팅, <b>언제</b> 시작해야 늦지 않을까.<br>런웨이에서 거꾸로 세어 봅니다.</h1>
+    <p class="lede">남은 현금과 매달 나가는 돈만 넣으면, 바닥까지 몇 개월인지와 그 전에 미팅을 시작해야 하는 날짜를 계산합니다. 지분 희석과 1페이지 IR 준비도까지 이 화면에서 끝납니다.</p>
+    <ul class="trust">
+      <li>회원가입 없음</li>
+      <li>입력값 서버 전송 없음</li>
+      <li>결과 즉시 · 무료</li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="도구 선택">
+    <button class="tab" id="tab1" role="tab" aria-selected="true" aria-controls="panel1" tabindex="0">
+      <span class="tab-num">01</span>
+      <span class="tab-txt"><strong>런웨이·투자유치 역산 계산기</strong><span>현금 · 소진 · 미팅 시한 · 희석</span></span>
+    </button>
+    <button class="tab" id="tab2" role="tab" aria-selected="false" aria-controls="panel2" tabindex="-1">
+      <span class="tab-num">02</span>
+      <span class="tab-txt"><strong>엔젤·시드 IR 30초 자가진단</strong><span>10문항 · 100점 · 보완 1순위</span></span>
+    </button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= TAB 1 ================= -->
+  <section id="panel1" role="tabpanel" aria-labelledby="tab1">
+    <div class="board">
+
+      <!-- inputs -->
+      <div class="card card-pad">
+        <span class="eyebrow">Tab 01 · Runway</span>
+        <h2 class="sec">지금 속도면 몇 개월 남았고, 미팅은 언제 시작해야 할까</h2>
+        <p class="sec-sub">현금과 매달 나가는 돈, 목표 조달액을 넣으세요. 미팅 시작에서 입금까지 걸리는 기간을 빼서 시한을 역산합니다.</p>
+
+        <div class="fields">
+          <div class="field">
+            <label for="cash">현재 현금 보유액 <span class="hint">통장·예금 합계</span></label>
+            <div class="inputbox">
+              <input id="cash" type="text" inputmode="numeric" autocomplete="off" maxlength="9" value="15,000">
+              <span class="unit">만원</span>
+            </div>
+            <div class="chips" id="cash-presets" role="group" aria-label="현금 예시">
+              <button type="button" class="chip" data-cash="3000">3,000만</button>
+              <button type="button" class="chip" data-cash="8000">8,000만</button>
+              <button type="button" class="chip" data-cash="15000">1.5억</button>
+              <button type="button" class="chip" data-cash="30000">3억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fixed">월 고정비 <span class="hint">인건비 제외 · 임차·외주·구독·서버</span></label>
+            <div class="inputbox">
+              <input id="fixed" type="text" inputmode="numeric" autocomplete="off" maxlength="9" value="800">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="payroll">월 인건비 <span class="hint">대표 급여 포함 · 4대보험 포함 금액</span></label>
+            <div class="inputbox">
+              <input id="payroll" type="text" inputmode="numeric" autocomplete="off" maxlength="9" value="1,500">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="revenue">월 매출 <span class="hint">최근 3개월 평균</span></label>
+            <div class="inputbox">
+              <input id="revenue" type="text" inputmode="numeric" autocomplete="off" maxlength="9" value="300">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="raise">목표 투자유치 금액 <span class="hint">이번 라운드에서 받으려는 금액</span></label>
+            <div class="inputbox">
+              <input id="raise" type="text" inputmode="numeric" autocomplete="off" maxlength="9" value="30000">
+              <span class="unit">만원</span>
+            </div>
+            <div class="chips" id="raise-presets" role="group" aria-label="조달 금액 예시">
+              <button type="button" class="chip" data-raise="10000">1억</button>
+              <button type="button" class="chip" data-raise="30000">3억</button>
+              <button type="button" class="chip" data-raise="50000">5억</button>
+              <button type="button" class="chip" data-raise="100000">10억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="post">목표 기업가치 <span class="hint">투자 후(post-money) 기준</span></label>
+            <div class="inputbox">
+              <input id="post" type="text" inputmode="numeric" autocomplete="off" maxlength="9" value="120,000">
+              <span class="unit">만원</span>
+            </div>
+            <p class="fineprint">투자 후 기업가치 = 투자 전 가치 + 이번 투자금. 지분 희석은 <strong>이번 라운드 신주 발행만</strong> 반영합니다.</p>
+          </div>
+
+          <details class="adv">
+            <summary>미팅 소요 기간·희망 지분율 바꾸기 (기본값 그대로 두셔도 됩니다)</summary>
+            <div class="adv-body">
+              <div class="mini">
+                <label for="maxDil">희망 최대 희석률</label>
+                <div class="inputbox"><input id="maxDil" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="20"><span class="unit">%</span></div>
+              </div>
+              <div class="mini">
+                <label for="meetM">미팅 → 텀시트</label>
+                <div class="inputbox"><input id="meetM" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="3"><span class="unit">개월</span></div>
+              </div>
+              <div class="mini">
+                <label for="closeM">텀시트 → 입금</label>
+                <div class="inputbox"><input id="closeM" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="2"><span class="unit">개월</span></div>
+              </div>
+              <div class="mini">
+                <label for="bufferM">안전 버퍼</label>
+                <div class="inputbox"><input id="bufferM" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="1"><span class="unit">개월</span></div>
+              </div>
+            </div>
+            <p class="fineprint">기본값 6개월(3+2+1)은 첫 미팅에서 실제 입금까지의 흔한 소요입니다. 이미 투자자 접점이 있으면 줄이고, 처음 시작하면 늘리세요.</p>
+          </details>
+        </div>
+
+        <div class="ref">
+          <div class="ref-head">버티는 기간별 필요 현금 <span>지금 소진 속도 기준</span></div>
+          <table>
+            <caption class="sr">버티는 기간별로 필요한 현금과 현재 보유액과의 차이</caption>
+            <thead><tr><th scope="col">버티는 기간</th><th scope="col">필요 현금</th><th scope="col">지금과 차이</th></tr></thead>
+            <tbody id="ref-rows"></tbody>
+          </table>
+          <p class="fineprint">투자 유치 전에는 <strong>18개월</strong>을 기준으로 잡는 경우가 많습니다. 협상·실사가 길어져도 다음 라운드까지 버틸 수 있는 최소선입니다.</p>
+        </div>
+
+        <div class="cross">
+          <div>
+            <span class="k">다른 무료 도구</span>
+            <strong>엔젤·시드 IR 미팅 30초 자가진단</strong>
+            <p>10문항으로 100점 준비도와 보완 1순위를 알려 드립니다.</p>
+          </div>
+          <button type="button" data-goto="1">진단하기 →</button>
+        </div>
+      </div>
+
+      <!-- result -->
+      <div class="resultcard" aria-live="polite">
+        <div class="res-label">
+          <span>현금 런웨이</span>
+          <span class="res-flag warn" id="res-flag">주의</span>
+        </div>
+        <div class="res-amount warn" id="res-amount">7.5개월</div>
+        <div class="res-exact" id="res-exact">월 2,000만 원씩 줄어 2027년 7월 25일쯤 바닥</div>
+
+        <div class="tl">
+          <div class="tl-head">
+            <span>미팅 시작 시한</span>
+            <b id="tl-deadline">2027년 1월 25일</b>
+          </div>
+          <div class="tl-bar">
+            <div class="tl-run" id="tl-run" style="width:20%"></div>
+            <div class="tl-lead" id="tl-lead" style="width:80%"></div>
+          </div>
+          <div class="tl-legend">
+            <span><span class="dot g"></span>준비 여유</span>
+            <span><span class="dot y"></span>미팅→입금 6개월</span>
+            <span id="tl-right">바닥 7.5개월</span>
+          </div>
+        </div>
+
+        <dl class="tiles k4">
+          <div class="tile"><dt>월 순소진</dt><dd id="tile-burn">2,000만 원</dd></div>
+          <div class="tile"><dt>투자 유치 후 런웨이</dt><dd id="tile-after">22.5개월</dd></div>
+          <div class="tile"><dt>18개월까지 부족</dt><dd id="tile-gap18">21,000만 원</dd></div>
+          <div class="tile"><dt>목표 밸류 기준 희석</dt><dd id="tile-dil">25.0%</dd></div>
+        </dl>
+
+        <div class="dil">
+          <div class="dil-head">
+            <span>지분 희석 시뮬레이션</span>
+            <b class="over" id="dil-verdict">희망 20% 초과</b>
+          </div>
+          <div class="dil-bar">
+            <div class="dil-seg founder" id="dil-founders" style="width:75%">창업팀 75.0%</div>
+            <div class="dil-seg new" id="dil-new" style="width:25%">투자자 25.0%</div>
+          </div>
+          <div class="dil-rows">
+            <div><span>투자 전 기업가치 (pre-money)</span><b id="dil-pre">9억 원</b></div>
+            <div><span>투자 후 기업가치 (post-money)</span><b id="dil-post">12억 원</b></div>
+            <div><span>희망 희석률을 지키는 최소 밸류</span><b id="dil-need">15억 원</b></div>
+          </div>
+          <p class="dil-note" id="dil-note">3억 원을 12억 원 밸류로 받으면 창업팀 지분은 75%가 됩니다. 희석을 20%로 막으려면 투자 후 기업가치가 <b>15억 원</b> 이상이어야 합니다.</p>
+        </div>
+
+        <div class="advice" id="advice">
+          <span class="lbl">한 줄 조언</span>
+          <span id="advice-text">미팅 시작 시한이 <strong>2027년 1월 25일</strong>입니다. 오늘부터 1.5개월 남았으니 이번 주에 투자자 리스트를 확정하세요.</span>
+        </div>
+
+        <div class="cta">
+          <div class="cta-top">
+            <h3>투자유치 IR 예상질문 30선 + 1페이지 요약</h3>
+            <span class="price">10,000원</span>
+          </div>
+          <p>미팅에서 실제로 나오는 질문 30개(런웨이·밸류에이션·경쟁 포함)와 1쪽 요약 양식 — A4 PDF.</p>
+          <a class="btn" id="cta-kmong4" data-link="kmong4" href="#" target="_blank" rel="noopener">크몽에서 자세히 보기 <span class="arrow">→</span></a>
+          <a class="btn ghost" data-link="cafe" href="#" target="_blank" rel="noopener">카페에서 무료 질문 리스트 먼저 받기</a>
+          <div class="cta-sub"><a class="cta-alt" data-link="store4" data-optional href="#" target="_blank" rel="noopener">스마트스토어에서도 구매</a></div>
+          <p class="fallback-note" data-fallback-note>크몽 승인 전이라 지금은 카페 자료실로 연결됩니다.</p>
+        </div>
+
+        <details class="breakdown">
+          <summary>계산 과정 보기 <span>어디서 어떤 숫자가 나왔는지</span></summary>
+          <table class="bd-table">
+            <caption class="sr">런웨이와 지분 희석 계산 내역</caption>
+            <tbody>
+              <tr><th scope="row">현재 현금</th><td id="bd-cash">15,000만 원</td></tr>
+              <tr><th scope="row">월 고정비 + 인건비</th><td id="bd-cost">2,300만 원</td></tr>
+              <tr><th scope="row">월 매출</th><td id="bd-rev">-300만 원</td></tr>
+              <tr class="sum"><th scope="row">월 순소진</th><td id="bd-burn">2,000만 원</td></tr>
+              <tr><th scope="row">런웨이 (현금 ÷ 순소진)</th><td id="bd-runway">7.5개월</td></tr>
+              <tr><th scope="row">미팅→입금 소요 (3+2+1)</th><td id="bd-lead">-6.0개월</td></tr>
+              <tr class="sum"><th scope="row">미팅 시작 시한</th><td id="bd-deadline">1.5개월 후</td></tr>
+              <tr><th scope="row">투자금 유입 후 현금</th><td id="bd-cashafter">45,000만 원</td></tr>
+              <tr><th scope="row">투자금이 버티게 하는 기간</th><td id="bd-raise-run">+15.0개월</td></tr>
+              <tr><th scope="row">희석률 (조달액 ÷ post-money)</th><td id="bd-dil">25.0%</td></tr>
+              <tr><th scope="row">투자 전 기업가치</th><td id="bd-pre">90,000만 원</td></tr>
+              <tr class="final"><th scope="row">희망 희석 20% 기준 필요 밸류</th><td id="bd-need">150,000만 원</td></tr>
+            </tbody>
+          </table>
+          <p class="bd-caveat">월 순소진 = 고정비 + 인건비 − 매출. 런웨이는 현금을 순소진으로 나눈 단순값이며, 매출·비용이 변하면 달라집니다. 희석은 이번 라운드 신주 발행만 반영하고 옵션풀·기존 투자자·전환사채는 포함하지 않습니다. 날짜는 월 30.44일 기준 근사값입니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="share">
+      <button type="button" id="share1">🔗 이 도구 링크 복사</button>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section id="panel2" role="tabpanel" aria-labelledby="tab2" hidden>
+    <div class="board2">
+
+      <div class="card card-pad">
+        <span class="eyebrow">Tab 02 · IR Ready</span>
+        <h2 class="sec">내 IR 자료, 100점 중 몇 점일까?</h2>
+        <p class="sec-sub">엔젤·시드 미팅에서 30초 안에 판가름 나는 10가지를 확인합니다. 해당하는 항목만 켜세요.</p>
+
+        <div class="seven" id="seven" aria-label="1페이지 IR 7칸">
+          <span data-chip="p1"><i></i>문제</span>
+          <span data-chip="p2"><i></i>고객</span>
+          <span data-chip="p3"><i></i>시장</span>
+          <span data-chip="p4"><i></i>해결</span>
+          <span data-chip="p5"><i></i>BM</span>
+          <span data-chip="p6"><i></i>트랙션</span>
+          <span data-chip="p7"><i></i>팀</span>
+        </div>
+
+        <ul class="checks" id="checks"><!-- JS --></ul>
+        <p class="fineprint">점수는 배점이 큰 항목에 가중치를 둔 자체 기준입니다. 투자자마다 보는 순서는 다르지만, 되묻는 자리는 대체로 같습니다.</p>
+      </div>
+
+      <div class="scorecard">
+        <div class="score-top">
+          <div class="ring" aria-hidden="true">
+            <svg width="104" height="104" viewBox="0 0 104 104">
+              <circle cx="52" cy="52" r="45" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"></circle>
+              <circle id="ring-val" cx="52" cy="52" r="45" fill="none" stroke="#D9A441" stroke-width="9"
+                      stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"></circle>
+            </svg>
+            <div class="val"><span id="score-value">0</span><small>점</small></div>
+          </div>
+          <div class="score-meta">
+            <div class="cap">IR 준비도 점수</div>
+            <div class="grade" id="grade">아직 0점</div>
+            <p id="grade-sub">켜 본 항목만 점수에 들어갑니다.</p>
+          </div>
+        </div>
+
+        <div class="score-body">
+          <div class="weak" id="weak-box">
+            <div class="top"><span>가장 먼저 보완할 1곳</span><span class="pt" id="weak-pt">—</span></div>
+            <h3 id="weak-title">왼쪽에서 해당 항목을 켜 보세요</h3>
+            <p id="weak-why">10개를 모두 켜면, 지금 자료에서 가장 크게 감점되는 자리 한 곳을 알려 드립니다.</p>
+            <p class="fix" id="weak-fix"></p>
+          </div>
+
+          <ul class="next" id="next-list"></ul>
+
+          <div class="cta" style="background:transparent;border:0;padding:0;margin-top:14px">
+            <div class="cta-top">
+              <h3 style="color:#fff;font-size:14px">투자유치 IR 예상질문 30선 + 1페이지 요약</h3>
+              <span class="price">10,000원</span>
+            </div>
+            <p style="color:#A9B8D2">미팅에서 실제로 나오는 질문 30개와 답변 뼈대, 1쪽 요약 양식 — A4 PDF.</p>
+            <a class="btn" id="cta-kmong4b" data-link="kmong4" href="#" target="_blank" rel="noopener">크몽에서 자세히 보기 <span class="arrow">→</span></a>
+            <a class="btn ghost" data-link="cafe" href="#" target="_blank" rel="noopener">카페에서 무료 질문 리스트 받기</a>
+            <div class="cta-sub"><a class="cta-alt" data-link="store4" data-optional href="#" target="_blank" rel="noopener">스마트스토어에서도 구매</a></div>
+            <p class="fallback-note" data-fallback-note>크몽 승인 전이라 지금은 카페 자료실로 연결됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="share">
+      <button type="button" id="share2">🔗 이 도구 링크 복사</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</div>
+        <p>1인 사업자와 초기 스타트업의 서류와 숫자를, 매일 쓰는 도구로 만듭니다. 블로그·카페·쇼츠에서 무료 도구를 계속 올립니다.</p>
+      </div>
+      <div class="foot-links">
+        <a href="../">1호 · 세금 환급 계산기</a>
+        <a data-link="blog" href="#" target="_blank" rel="noopener">블로그</a>
+        <a data-link="cafe" href="#" target="_blank" rel="noopener">카페 자료실</a>
+        <a data-link="kmong4" href="#" target="_blank" rel="noopener">IR 예상질문 30선</a>
+      </div>
+    </div>
+    <p class="disclaimer">
+      이 페이지의 계산은 참고용 시뮬레이션입니다. 런웨이는 고정비·인건비·매출이 일정하다고 가정한 단순 계산이며, 세금·4대보험·미수금·정부지원금은 반영하지 않습니다. 미팅 소요 기간 6개월은 일반적인 가정값으로 실제와 다를 수 있습니다. 희석은 이번 라운드 신주 발행만 반영하고 옵션풀·기존 주주·전환사채·브릿지는 포함하지 않으므로, 실제 계약 전에는 투자 조건과 주주간 계약을 전문가와 확인하세요. IR 점수는 투자 심사 기준과 무관한 자체 진단입니다.
+    </p>
+  </div>
+</footer>
+
+<noscript><p style="padding:20px;text-align:center">이 도구는 자바스크립트로 계산합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+/* =====================================================================
+   실무 도구함 · 무료 도구 02 — 런웨이·투자유치 역산 · IR 자가진단
+   - 외부 요청 없음(폰트·스크립트 모두 로컬). 입력값은 어디로도 전송되지 않음.
+   - [배포 전 수정] LINKS 의 빈 값을 실제 주소로 채우면 CTA·푸터가 그 주소로 연결됩니다.
+   ===================================================================== */
+const LINKS = {
+  kmong4:  "",   // 크몽 4호(IR 예상질문 30선 + 1페이지 요약, #906162) 승인 후 상품 URL
+  store4:  "",   // 스마트스토어 4호
+  cafe:    "https://cafe.naver.com/techheallabs",
+  blog:    "https://blog.naver.com/techheallabs",
+  home:    "../"
+};
+
+/* ---------------- 날짜·숫자 표기 ---------------- */
+const TODAY = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
+const DAYS_PER_MONTH = 30.4375;
+
+function addMonthsLabel(months){
+  if (!isFinite(months)) return '—';
+  const ms = months * DAYS_PER_MONTH * 86400000;
+  const d = new Date(TODAY.getTime() + ms);
+  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+}
+
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+function manWon(n){
+  n = Math.round(n);
+  if (n === 0) return '0원';
+  const abs = Math.abs(n);
+  if (abs < 100000000){
+    const s = (Math.round(n / 10000 * 10) / 10).toLocaleString('ko-KR', {maximumFractionDigits:1});
+    return s + '만 원';
+  }
+  const eok = Math.floor(abs / 100000000);
+  const restMan = Math.round((abs - eok * 100000000) / 10000);
+  return (n < 0 ? '-' : '') + eok.toLocaleString('ko-KR') + '억' + (restMan ? ' ' + restMan.toLocaleString('ko-KR') + '만' : '') + ' 원';
+}
+const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+const mon = (m, d = 1) => isFinite(m) ? m.toFixed(d) + '개월' : '∞';
+
+/* ---------------- 계산 모델 (검수 스크립트가 같은 식을 재계산) ---------------- */
+function simulate(o){
+  const cash = Math.max(0, o.cash);
+  const cost = Math.max(0, o.fixed) + Math.max(0, o.payroll);
+  const rev = Math.max(0, o.revenue);
+  const raise = Math.max(0, o.raise);
+  const post = Math.max(0, o.postMoney);
+  const burn = cost - rev;
+
+  const runway = burn > 0 ? cash / burn : Infinity;
+  const lead = Math.max(0, o.meetM) + Math.max(0, o.closeM) + Math.max(0, o.bufferM);
+  const deadline = isFinite(runway) ? runway - lead : Infinity;
+
+  const cashAfter = cash + raise;
+  const runwayAfter = burn > 0 ? cashAfter / burn : Infinity;
+  const raiseRun = burn > 0 ? raise / burn : Infinity;
+
+  const dilution = post > 0 ? raise / post : 0;
+  const preMoney = post - raise;
+  const maxDil = o.maxDil / 100;
+  const needPost = maxDil > 0 ? raise / maxDil : Infinity;
+
+  const need18 = 18 * burn > 0 ? 18 * burn : 0;
+  const gap18 = Math.max(0, need18 - cash);
+
+  /* 준비 시간 1개월을 더 벌기 위해 줄여야 하는 월 비용 */
+  let cut1 = 0;
+  if (burn > 0 && isFinite(runway)) cut1 = Math.max(0, burn - cash / (runway + 1));
+
+  return {
+    cash, cost, rev, raise, post, burn, runway, lead, deadline,
+    cashAfter, runwayAfter, raiseRun, dilution, preMoney, needPost, maxDil,
+    need18, gap18, cut1
+  };
+}
+
+/* ---------------- 링크 ---------------- */
+function applyLinks(){
+  let anyFallback = false;
+  document.querySelectorAll('[data-link]').forEach(a => {
+    const key = a.dataset.link;
+    const url = (LINKS[key] || '').trim();
+    a.href = url || LINKS.cafe;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    if (!url){
+      anyFallback = true;
+      a.dataset.fallback = '1';
+    }
+  });
+  document.querySelectorAll('[data-fallback-note]').forEach(n => { n.hidden = !anyFallback; });
+  document.querySelectorAll('[data-optional]').forEach(el => {
+    el.hidden = !(LINKS[el.dataset.link] || '').trim();
+  });
+}
+
+/* ---------------- 탭 ---------------- */
+const tabs = [document.getElementById('tab1'), document.getElementById('tab2')];
+const panels = [document.getElementById('panel1'), document.getElementById('panel2')];
+function selectTab(i, focus){
+  tabs.forEach((t, k) => {
+    const on = k === i;
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+    panels[k].hidden = !on;
+  });
+  if (focus) tabs[i].focus();
+}
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+  const i = Number(b.dataset.goto);
+  selectTab(i);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(i));
+  t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      selectTab(next, true);
+    }
+    if (e.key === 'Home'){ e.preventDefault(); selectTab(0, true); }
+    if (e.key === 'End'){ e.preventDefault(); selectTab(tabs.length - 1, true); }
+  });
+});
+
+/* ---------------- 입력 ---------------- */
+const $ = id => document.getElementById(id);
+const cashEl = $('cash'), fixedEl = $('fixed'), payrollEl = $('payroll'),
+      revEl = $('revenue'), raiseEl = $('raise'), postEl = $('post'),
+      maxDilEl = $('maxDil'), meetEl = $('meetM'), closeEl = $('closeM'), bufferEl = $('bufferM');
+const num = v => { const n = Number(String(v).replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
+
+function formatInput(el){
+  const raw = el.value;
+  const caret = el.selectionStart == null ? raw.length : el.selectionStart;
+  const before = raw.slice(0, caret).replace(/[^\d]/g, '').length;
+  const digits = raw.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 7);
+  const fmt = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  if (fmt === raw) return;
+  el.value = fmt;
+  let pos = 0, seen = 0;
+  while (pos < fmt.length && seen < before){ if (/\d/.test(fmt[pos])) seen++; pos++; }
+  try { el.setSelectionRange(pos, pos); } catch (e) {}
+}
+
+/* ---------------- 탭1 렌더 ---------------- */
+function renderRunway(){
+  const s = simulate({
+    cash: num(cashEl.value) * 10000,
+    fixed: num(fixedEl.value) * 10000,
+    payroll: num(payrollEl.value) * 10000,
+    revenue: num(revEl.value) * 10000,
+    raise: num(raiseEl.value) * 10000,
+    postMoney: num(postEl.value) * 10000,
+    maxDil: num(maxDilEl.value),
+    meetM: num(meetEl.value),
+    closeM: num(closeEl.value),
+    bufferM: num(bufferEl.value)
+  });
+
+  /* 상태 판정 */
+  let flag, cls;
+  if (s.burn <= 0){ flag = '흑자 구간'; cls = 'safe'; }
+  else if (s.runway >= 12 && s.deadline >= 0){ flag = '안전'; cls = 'safe'; }
+  else if (s.runway >= 6 && s.deadline >= 0){ flag = '주의'; cls = 'warn'; }
+  else { flag = s.deadline < 0 ? '위험 · 시한 초과' : '위험'; cls = 'danger'; }
+
+  const flagEl = $('res-flag'), amountEl = $('res-amount'), exactEl = $('res-exact');
+  flagEl.className = 'res-flag ' + cls;
+  flagEl.textContent = flag;
+  amountEl.className = 'res-amount ' + cls;
+
+  if (s.burn <= 0){
+    amountEl.textContent = '∞';
+    exactEl.textContent = '매출이 비용보다 많아 현금이 줄지 않습니다 (월 ' + manWon(-s.burn) + ' 흑자)';
+  } else {
+    amountEl.textContent = mon(s.runway);
+    exactEl.textContent = '월 ' + manWon(s.burn) + '씩 줄어 ' + addMonthsLabel(s.runway) + '쯤 바닥';
+  }
+
+  /* 타임라인 */
+  const runEl = $('tl-run'), leadEl = $('tl-lead');
+  if (s.burn <= 0 || !isFinite(s.runway)){
+    runEl.style.width = '100%';
+    leadEl.style.width = '0%';
+    leadEl.classList.remove('full');
+    $('tl-deadline').textContent = '지금은 필요 없음';
+    $('tl-right').textContent = '현금이 줄지 않음';
+  } else if (s.deadline <= 0){
+    const share = Math.max(0, Math.min(100, (s.runway / Math.max(s.lead, 0.1)) * 100));
+    runEl.style.width = '0%';
+    leadEl.style.width = '100%';
+    leadEl.classList.add('full');
+    $('tl-deadline').textContent = '이미 ' + mon(-s.deadline) + ' 지남';
+    $('tl-right').textContent = '바닥 ' + mon(s.runway) + ' · 미팅 ' + mon(s.lead) + ' 필요 (' + share.toFixed(0) + '%)';
+  } else {
+    const runPct = Math.max(0, Math.min(100, (s.deadline / s.runway) * 100));
+    runEl.style.width = runPct.toFixed(2) + '%';
+    leadEl.style.width = (100 - runPct).toFixed(2) + '%';
+    leadEl.classList.remove('full');
+    $('tl-deadline').textContent = addMonthsLabel(s.deadline) + ' (' + mon(s.deadline) + ' 후)';
+    $('tl-right').textContent = '바닥 ' + mon(s.runway);
+  }
+
+  /* 타일 */
+  $('tile-burn').textContent = s.burn > 0 ? manWon(s.burn) : (s.burn < 0 ? '흑자 ' + manWon(-s.burn) : '0원');
+  $('tile-after').textContent = s.burn > 0 ? mon(s.runwayAfter) : '∞';
+  $('tile-gap18').textContent = s.gap18 > 0 ? manWon(s.gap18) : '없음';
+  $('tile-dil').textContent = pct(s.dilution);
+
+  /* 희석 */
+  const d = Math.max(0, Math.min(1, s.dilution));
+  const fEl = $('dil-founders'), nEl = $('dil-new');
+  fEl.style.width = ((1 - d) * 100).toFixed(2) + '%';
+  nEl.style.width = (d * 100).toFixed(2) + '%';
+  fEl.textContent = '창업팀 ' + pct(1 - d);
+  nEl.textContent = d > 0.08 ? '투자자 ' + pct(d) : '';
+  const verdict = $('dil-verdict');
+  if (s.post <= 0){
+    verdict.className = '';
+    verdict.textContent = '기업가치를 입력하세요';
+  } else if (d > s.maxDil + 1e-9){
+    verdict.className = 'over';
+    verdict.textContent = '희망 ' + pct(s.maxDil, 0) + ' 초과';
+  } else if (d > 0){
+    verdict.className = 'ok';
+    verdict.textContent = '희망 ' + pct(s.maxDil, 0) + ' 이내';
+  } else {
+    verdict.className = '';
+    verdict.textContent = '—';
+  }
+  $('dil-pre').textContent = s.preMoney >= 0 ? manWon(s.preMoney) : '—';
+  $('dil-post').textContent = manWon(s.post);
+  $('dil-need').textContent = isFinite(s.needPost) ? manWon(s.needPost) : '—';
+
+  let dilNote;
+  if (s.post <= 0){
+    dilNote = '목표 기업가치를 넣으면 창업팀과 투자자의 지분이 어떻게 나뉘는지 보여 드립니다.';
+  } else if (s.preMoney < 0){
+    dilNote = '조달 금액이 투자 후 기업가치보다 큽니다. 밸류에이션을 다시 확인해 주세요.';
+  } else if (s.dilution > s.maxDil + 1e-9){
+    dilNote = manWon(s.raise) + '을 ' + manWon(s.post) + ' 밸류로 받으면 창업팀 지분은 ' + pct(1 - d) +
+              '가 됩니다. 희석을 ' + pct(s.maxDil, 0) + '로 막으려면 투자 후 기업가치가 ' +
+              manWon(s.needPost) + ' 이상이어야 합니다 (지금보다 ' + manWon(s.needPost - s.post) + ' 높게).';
+  } else if (s.dilution > 0){
+    dilNote = manWon(s.raise) + '을 ' + manWon(s.post) + ' 밸류로 받으면 창업팀 지분은 ' + pct(1 - d) +
+              '가 됩니다. 희망 ' + pct(s.maxDil, 0) + ' 이내이므로 밸류를 낮춰 협상할 여지도 있습니다.';
+  } else {
+    dilNote = '조달 금액이 0원입니다. 목표 투자유치 금액을 넣으면 지분 희석이 계산됩니다.';
+  }
+  $('dil-note').innerHTML = dilNote;
+
+  /* 한 줄 조언 */
+  let advice;
+  if (s.burn <= 0){
+    advice = '지금은 매출이 비용을 덮고 있습니다(월 <strong>' + manWon(-s.burn) + '</strong> 흑자). ' +
+             '투자 없이도 버티는 상태이니, 조달은 성장 속도를 올리는 선택으로 보면 됩니다. ' +
+             '다만 흑자 폭이 얇으면 한 달 이탈·미수금만으로 뒤집히니 18개월치 현금은 따로 두세요.';
+  } else if (s.deadline <= 0){
+    advice = '지금 소진 속도면 <strong>' + mon(s.runway) + '</strong> 뒤 바닥인데, 미팅에서 입금까지 최소 <strong>' +
+             mon(s.lead) + '</strong>이 걸립니다. 미팅 시작 시한은 <strong>' + mon(-s.deadline) + ' 전</strong>에 이미 지났습니다. ' +
+             '이번 주에 ① 브릿지(다리 자금) 가능한 기존 접점 3곳에 연락하고 ② 월 비용을 <strong>' + manWon(s.cut1) +
+             '</strong> 줄이면 시한이 1개월 뒤로 밀립니다.';
+  } else {
+    advice = '미팅 시작 시한은 <strong>' + addMonthsLabel(s.deadline) + '</strong> — 오늘부터 <strong>' + mon(s.deadline) +
+             '</strong> 남았습니다. 월 비용을 <strong>' + manWon(s.cut1) + '</strong> 줄이면 시한이 1개월 더 밀리고, ' +
+             '조달이 들어오면 런웨이가 <strong>' + mon(s.runwayAfter) + '</strong>로 늘어납니다.';
+  }
+  $('advice-text').innerHTML = advice;
+
+  /* 계산 과정 */
+  $('bd-cash').textContent = manWon(s.cash);
+  $('bd-cost').textContent = manWon(s.cost);
+  $('bd-rev').textContent = (s.rev > 0 ? '-' : '') + manWon(s.rev);
+  $('bd-burn').textContent = s.burn >= 0 ? manWon(s.burn) : '흑자 ' + manWon(-s.burn);
+  $('bd-runway').textContent = mon(s.runway);
+  $('bd-lead').textContent = '-' + mon(s.lead);
+  $('bd-deadline').textContent = isFinite(s.deadline)
+    ? (s.deadline >= 0 ? mon(s.deadline) + ' 후' : mon(-s.deadline) + ' 지남') : '—';
+  $('bd-cashafter').textContent = manWon(s.cashAfter);
+  $('bd-raise-run').textContent = isFinite(s.raiseRun) ? '+' + mon(s.raiseRun) : '∞';
+  $('bd-dil').textContent = pct(s.dilution);
+  $('bd-pre').textContent = manWon(s.preMoney);
+  $('bd-need').textContent = isFinite(s.needPost) ? manWon(s.needPost) : '—';
+
+  renderRef(s.burn);
+
+  /* 프리셋 활성 */
+  const cashVal = num(cashEl.value), raiseVal = num(raiseEl.value);
+  document.querySelectorAll('#cash-presets .chip').forEach(c => {
+    c.setAttribute('aria-pressed', cashVal === Number(c.dataset.cash) ? 'true' : 'false');
+  });
+  document.querySelectorAll('#raise-presets .chip').forEach(c => {
+    c.setAttribute('aria-pressed', raiseVal === Number(c.dataset.raise) ? 'true' : 'false');
+  });
+
+  /* 검수용 */
+  document.body.dataset.calc = JSON.stringify({
+    cash: s.cash, cost: s.cost, rev: s.rev, raise: s.raise, post: s.post,
+    burn: s.burn, runway: s.runway, lead: s.lead, deadline: s.deadline,
+    deadlineLabel: isFinite(s.deadline) ? addMonthsLabel(s.deadline) : null,
+    endLabel: isFinite(s.runway) ? addMonthsLabel(s.runway) : null,
+    runwayAfter: s.runwayAfter, raiseRun: s.raiseRun,
+    dilution: s.dilution, preMoney: s.preMoney, needPost: s.needPost,
+    gap18: s.gap18, cut1: s.cut1, flag: flag, cls: cls
+  });
+}
+
+/* 버티는 기간별 필요 현금 */
+function renderRef(burn){
+  const cash = num(cashEl.value) * 10000;   /* 원 단위로 맞춰 계산 */
+  const rows = [12, 18, 24].map(m => {
+    const need = m * burn;
+    const diff = need - cash;
+    return { m, need, diff };
+  });
+  $('ref-rows').innerHTML = rows.map(r => `
+    <tr class="${r.m === 18 ? 'active' : ''}">
+      <td>${r.m}개월</td>
+      <td>${burn > 0 ? manWon(r.need) : '—'}</td>
+      <td>${burn > 0 ? (r.diff > 0 ? manWon(r.diff) + ' 부족' : manWon(-r.diff) + ' 여유') : '—'}</td>
+    </tr>`).join('');
+}
+
+const moneyInputs = [cashEl, fixedEl, payrollEl, revEl, raiseEl, postEl];
+moneyInputs.forEach(el => el.addEventListener('input', () => { formatInput(el); renderRunway(); }));
+[maxDilEl, meetEl, closeEl, bufferEl].forEach(el => el.addEventListener('input', () => renderRunway()));
+
+document.querySelectorAll('#cash-presets .chip').forEach(c => c.addEventListener('click', () => {
+  cashEl.value = c.dataset.cash; formatInput(cashEl); renderRunway();
+}));
+document.querySelectorAll('#raise-presets .chip').forEach(c => c.addEventListener('click', () => {
+  raiseEl.value = c.dataset.raise; formatInput(raiseEl); renderRunway();
+}));
+
+/* ---------------- 탭2 데이터 ---------------- */
+const CHECKS = [
+  { id:'c1', n:1, axis:'문제', chip:'p1', w:10,
+    title:'1쪽 맨 위에 문제가 숫자 2개와 함께 한 문장으로 있다',
+    why:'“시장이 큽니다”로 시작하면 30초 안에 관심을 못 잡습니다. 문제를 숫자로 먼저 던지는 자료가 다음 장을 읽게 만듭니다.',
+    fix:'첫 두 줄을 “○○하는 ○○가 매달 ○○시간을 쓰고, 그 비용은 ○○만 원”으로 바꾸고 출처는 각주로 내리세요.' },
+  { id:'c2', n:2, axis:'고객', chip:'p2', w:8,
+    title:'누가·어떤 상황에서·얼마나 자주·얼마를 쓰는지가 한 문장에 있다',
+    why:'“많은 스타트업이”는 고객이 아닙니다. 빈도와 지출이 있어야 시장 크기와 매출식으로 이어집니다.',
+    fix:'업종·규모·직무까지 좁혀 쓰고, 그들이 지금 쓰는 돈과 시간을 숫자로 붙이세요.' },
+  { id:'c3', n:3, axis:'시장', chip:'p3', w:9,
+    title:'TAM·SAM·SOM을 식으로 썼고, SOM이 1년차 매출과 같은 숫자다',
+    why:'TAM만 크게 쓰고 SOM이 없으면 “그래서 당신은 얼마를 버나”에 답이 없습니다. SOM과 1년차 매출이 다르면 그 자리에서 신뢰가 깎입니다.',
+    fix:'SOM = 목표 고객 수 × 침투율 × 단가로 계산해, 3년 표의 1년차 매출과 같은 값으로 맞추세요.' },
+  { id:'c4', n:4, axis:'해결', chip:'p4', w:12,
+    title:'해결을 “○○을 ○○에서 ○○로 줄입니다” 한 문장으로 썼다',
+    why:'기능 설명 세 줄보다 결과 한 문장이 남습니다. 무엇이 얼마나 나아지는지가 없으면 가격을 물을 수 없습니다.',
+    fix:'2쪽 첫 문장을 그 형식으로 바꾸고, 뒤에는 작동 3단계와 측정 결과만 붙이세요.' },
+  { id:'c5', n:5, axis:'BM', chip:'p5', w:10,
+    title:'매출식(단가×건수)과 고객 1명 얻는 비용(CAC)·회수기간이 있다',
+    why:'매출 계획이 “점유율 확대”로만 되어 있으면 3년 표는 상상이 됩니다. 단가와 건수로 쪼개야 검증도 가능합니다.',
+    fix:'단가·월 건수·이탈률로 매출식을 만들고, CAC와 회수 개월을 한 줄씩 붙이세요.' },
+  { id:'c6', n:6, axis:'트랙션', chip:'p6', w:15,
+    title:'실제 숫자(매출·사용자·계약)와 성장률, 그 숫자의 기간이 한 표에 있다',
+    why:'가장 무거운 항목입니다. “관심이 많다”가 아니라 “지난 6개월 매출 300→900만 원”처럼 기간과 함께 있어야 다음 라운드를 상상합니다.',
+    fix:'최근 6개월 월별 매출·사용자·계약 수를 표 하나로 만들고, 성장률과 그 원인 한 줄을 붙이세요.' },
+  { id:'c7', n:7, axis:'팀', chip:'p7', w:8,
+    title:'왜 우리가 해야 하는지(why us)와 비어 있는 자리의 채용 계획이 있다',
+    why:'경력 나열은 팀이 아니라 이력서입니다. 이 문제를 계속 붙잡고 있을 이유가 있어야 투자금을 맡깁니다.',
+    fix:'창업자마다 “이 문제를 겪었거나 팔아 본 경험”을 한 줄로 쓰고, 부족한 자리는 채용 시점과 함께 채우세요.' },
+  { id:'c8', n:8, axis:'경쟁', w:8,
+    title:'대안 3개를 비교표로 놓고, 지는 항목을 하나 이상 남겼다',
+    why:'“경쟁이 없다”는 “수요가 없다”로 읽힙니다. 다 이기는 표는 신뢰를 잃습니다.',
+    fix:'수기·엑셀·기존 서비스를 열에 두고 가격·도입 속도·정확도·유지비·확장성으로 비교하세요. 한 칸은 솔직하게 지세요.' },
+  { id:'c9', n:9, axis:'재무', w:12,
+    title:'3년 매출표가 매출식·채널 계획·인건비 인원과 모두 맞는다',
+    why:'표 안에서 숫자가 어긋나면 그 자리에서 검토가 끝납니다. 매출 합계가 단가×건수와 다르거나 3년차 인원이 팀 소개와 다르면 감점입니다.',
+    fix:'매출식 → 채널별 건수 → 월 합계 → 연 매출 순서로 다시 계산하고, 자금 사용 비목과 인원을 같은 표에 놓으세요.' },
+  { id:'c10', n:10, axis:'조건·피치', w:8,
+    title:'조달 금액·희망 밸류에이션·18개월 사용 계획과 30초 피치 첫 문장이 있다',
+    why:'얼마를 어떤 조건으로 받아 언제까지 쓰는지가 없으면 미팅이 “던지고 보는” 자리가 됩니다.',
+    fix:'마지막 장에 “○억 원, 투자 후 기업가치 ○억 원, 18개월”을 한 줄로 쓰고, 첫 문장을 “○○을 ○○% 줄이는 ○○입니다”로 바꾸세요.' }
+];
+const TOTAL_W = CHECKS.reduce((a, c) => a + c.w, 0);
+
+const checksEl = $('checks');
+checksEl.innerHTML = CHECKS.map(c => `
+  <li class="check" id="item-${c.id}">
+    <label for="${c.id}"><span class="num" aria-hidden="true">${c.n}</span><span class="txt">${c.title}</span></label>
+    <input class="sw" type="checkbox" id="${c.id}" data-w="${c.w}" aria-describedby="meta-${c.id}">
+    <div class="meta" id="meta-${c.id}"><span class="axis">${c.axis}</span><span class="pt">${c.w}점</span></div>
+  </li>`).join('');
+
+const RING_LEN = 2 * Math.PI * 45;
+
+function renderScore(){
+  const boxes = [...document.querySelectorAll('.sw')];
+  const done = boxes.filter(b => b.checked);
+  const score = done.reduce((a, b) => a + Number(b.dataset.w), 0);
+
+  $('score-value').textContent = score;
+  const ring = $('ring-val');
+  ring.setAttribute('stroke-dashoffset', (RING_LEN * (1 - score / 100)).toFixed(1));
+  ring.setAttribute('stroke', score >= 75 ? '#5FD3A0' : score >= 45 ? '#D9A441' : '#E8905E');
+
+  const grade = $('grade'), sub = $('grade-sub');
+  if (done.length === 0){ grade.textContent = '아직 0점'; sub.textContent = '켜 본 항목만 점수에 들어갑니다.'; }
+  else if (score >= 90){ grade.textContent = '미팅 바로 가능'; sub.textContent = '숫자의 출처만 다시 확인하면 엔젤 미팅에 바로 들고 갈 수 있습니다.'; }
+  else if (score >= 75){ grade.textContent = '한 곳만 고치면'; sub.textContent = '형식은 서 있습니다. 가장 무거운 미체크 항목 하나가 결과를 가릅니다.'; }
+  else if (score >= 55){ grade.textContent = '배점 큰 곳부터'; sub.textContent = '트랙션과 재무가 비어 있으면 나머지가 좋아도 통과가 어렵습니다.'; }
+  else if (score >= 35){ grade.textContent = '트랙션·재무부터'; sub.textContent = '1페이지를 다시 쓰기 전에, 지금 있는 숫자부터 표로 만드세요.'; }
+  else { grade.textContent = '1페이지부터 다시'; sub.textContent = '문제·고객·해결 세 칸을 한 장에 채우는 것부터 시작하세요.'; }
+
+  const missing = CHECKS.filter(c => !document.getElementById(c.id).checked)
+                        .sort((a, b) => b.w - a.w || a.n - b.n);
+  const wTitle = $('weak-title'), wWhy = $('weak-why'), wFix = $('weak-fix'), wPt = $('weak-pt');
+  if (missing.length === 0){
+    wPt.textContent = '완료';
+    wTitle.textContent = '10개 모두 통과 — 형식은 끝났습니다';
+    wWhy.textContent = '이제는 숫자의 출처와 질문 대응입니다. “왜 지금”, “왜 이 팀”, “왜 이 밸류”에 30초로 답하는 연습을 하세요.';
+    wFix.textContent = '';
+  } else {
+    const top = missing[0];
+    wPt.textContent = top.w + '점 항목';
+    wTitle.textContent = top.title;
+    wWhy.textContent = top.why;
+    wFix.textContent = '지금 할 일 — ' + top.fix;
+  }
+
+  const next = $('next-list');
+  const rest = missing.slice(1, 3);
+  next.innerHTML = rest.length
+    ? '<li><span class="idx">2</span><span><b>' + rest[0].w + '점</b> · ' + rest[0].title + '</span></li>' +
+      (rest[1] ? '<li><span class="idx">3</span><span><b>' + rest[1].w + '점</b> · ' + rest[1].title + '</span></li>' : '')
+    : '';
+
+  document.querySelectorAll('.check').forEach(li => {
+    li.classList.toggle('on', li.querySelector('input').checked);
+  });
+  document.querySelectorAll('.seven span').forEach(sp => {
+    const c = CHECKS.find(x => x.chip === sp.dataset.chip);
+    sp.classList.toggle('on', !!(c && document.getElementById(c.id).checked));
+  });
+}
+checksEl.addEventListener('change', e => { if (e.target.classList.contains('sw')) renderScore(); });
+
+/* ---------------- 공유 ---------------- */
+function bindShare(id){
+  const btn = $(id);
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      if (navigator.share){ await navigator.share({ title: document.title, url }); return; }
+      await navigator.clipboard.writeText(url);
+      btn.textContent = '✓ 링크를 복사했습니다';
+      setTimeout(() => btn.textContent = '🔗 이 도구 링크 복사', 2000);
+    } catch (e) {
+      window.prompt('아래 링크를 복사해 주세요', url);
+    }
+  });
+}
+
+/* ---------------- 시작 ---------------- */
+applyLinks();
+moneyInputs.forEach(formatInput);
+renderRunway();
+renderScore();
+bindShare('share1');
+bindShare('share2');
+window.__tool = { simulate, CHECKS, TOTAL_W, addMonthsLabel };
+</script>
+</body>
+</html>

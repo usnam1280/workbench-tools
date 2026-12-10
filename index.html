@@ -61,6 +61,13 @@
   }
   .hero .wrap{position:relative;z-index:1}
   .brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  .hero-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .navlink{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#DCE5F3;
+    text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    padding:5px 11px;border-radius:999px;
+  }
+  .navlink:hover{background:rgba(255,255,255,.15)}
   .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;letter-spacing:.02em;color:#E9EEF8}
   .brand-mark{
     width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
@@ -383,8 +390,11 @@
 <header class="hero">
   <div class="wrap">
     <div class="brandrow">
-      <div class="brand"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</div>
-      <span class="free-badge"><i></i>무료 도구 01 · 가입 없이 바로</span>
+      <a class="brand" href="./"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</a>
+      <div class="hero-right">
+        <a class="navlink" href="ir/">2호 · IR 런웨이 계산기 →</a>
+        <span class="free-badge"><i></i>무료 도구 01 · 가입 없이 바로</span>
+      </div>
     </div>
     <h1>숫자 두 개 넣고, <b>30초</b>.<br>내 세금과 내 사업계획서, 지금 어디쯤인지.</h1>
     <p class="lede">프리랜서는 5월에 돌려받을 돈을, 예비창업자는 서류 통과 준비도를 확인합니다. 계산은 브라우저 안에서 끝나고, 아무것도 저장되지 않습니다.</p>
@@ -626,6 +636,7 @@
         <p>1인 사업자의 서류와 숫자를, 매일 쓰는 도구로 만듭니다. 블로그·카페·쇼츠에서 무료 도구를 계속 올립니다.</p>
       </div>
       <div class="foot-links">
+        <a href="ir/">2호 · IR·런웨이 계산기</a>
         <a data-link="blog" href="#" target="_blank" rel="noopener">블로그</a>
         <a data-link="cafe" href="#" target="_blank" rel="noopener">카페 자료실</a>
         <a data-link="youtube" href="#" target="_blank" rel="noopener">유튜브 쇼츠</a>
