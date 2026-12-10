@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실무 AI 프롬프트 1분 생성기 &amp; 자동화 준비도 진단 — 보고서·회의록·제안서·카피·엑셀 | 실무 도구함</title>
+<meta name="description" content="업무 유형과 톤·분량만 고르면 바로 복붙할 수 있는 실무 프롬프트가 완성됩니다. 보고서·회의록·견적·제안서·마케팅 카피·엑셀 정리 5종과, 우리 팀 AI 자동화 준비도 8문항 진단까지. 가입 없이 무료, 입력한 내용은 브라우저 밖으로 나가지 않습니다.">
+<meta name="keywords" content="AI 프롬프트 생성기, 챗GPT 프롬프트, 업무 자동화, 회의록 프롬프트, 보고서 프롬프트, 제안서 프롬프트, AI 자동화 진단">
+<meta name="theme-color" content="#1A2A4A">
+<meta property="og:title" content="실무 AI 프롬프트 1분 생성기 &amp; 자동화 준비도 진단">
+<meta property="og:description" content="유형·톤·분량만 고르면 복붙 가능한 실무 프롬프트가 바로 나옵니다. 5개 업무 유형 + 8문항 준비도 진단, 무료.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://usnam1280.github.io/workbench-tools/prompt/">
+<style>
+  :root{
+    --navy:#1A2A4A; --navy-2:#12203A; --navy-3:#243A63;
+    --gold:#D9A441; --gold-deep:#9B6E13; --gold-soft:#FBF1DA;
+    --green:#1E9E63; --green-deep:#157A4B; --green-soft:#E8F6EF;
+    --red:#C2410C; --red-soft:#FDEEE6;
+    --ink:#182033; --ink-2:#3C465C; --muted:#6B7488;
+    --line:#E3E8F1; --line-2:#EDF1F7; --bg:#F4F6FA; --card:#fff;
+    --radius:20px; --shadow:0 12px 34px rgba(19,34,62,.09); --shadow-sm:0 2px 10px rgba(19,34,62,.06);
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,Consolas,"Nanum Gothic Coding",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.hero{position:relative;color:#fff;overflow:hidden;padding:26px 0 52px;
+    background:radial-gradient(900px 420px at 82% -10%,rgba(217,164,65,.22),transparent 62%),
+               radial-gradient(720px 380px at 4% 110%,rgba(46,110,196,.35),transparent 60%),
+               linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);}
+  .brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;color:#fff}
+  .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gold);color:#1A2A4A;font-weight:800;font-size:12px;letter-spacing:.5px}
+  .navlinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .navlink{font-size:13px;color:#dfe7f5;text-decoration:none;border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px}
+  .navlink:hover{background:rgba(255,255,255,.12)}
+  .free-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#f6e6c3;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.12);padding:5px 11px;border-radius:999px}
+  .free-badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+  h1{font-size:clamp(25px,4.4vw,38px);line-height:1.28;margin:0 0 12px;letter-spacing:-.5px;font-weight:800}
+  h1 b{color:var(--gold)}
+  .lede{margin:0;color:#cfd9ea;font-size:clamp(14.5px,2vw,16.5px);max-width:660px}
+  .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:#b9c7de}
+  .hero-meta span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
+  main{padding:0 0 64px}
+  /* tabs */
+  .tabs{display:flex;gap:12px;margin-top:-32px;position:relative;z-index:3}
+  .tab{flex:1;display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px 16px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .12s ease,box-shadow .12s ease}
+  .tab:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(19,34,62,.1)}
+  .tab[aria-selected="true"]{border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,42,74,.1),0 10px 26px rgba(19,34,62,.12)}
+  .tab[aria-selected="true"] .tab-num{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab-num{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800}
+  .tab-txt{min-width:0}
+  .tab-txt strong{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .tab-txt span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  @media(max-width:720px){
+    .tabs{gap:8px}
+    .tab{padding:11px 10px;gap:8px;border-radius:14px}
+    .tab-num{width:24px;height:24px;font-size:11px;border-radius:7px}
+    .tab-txt strong{font-size:12.5px;line-height:1.32}
+    .tab-txt span{display:none}
+  }
+  .panel[hidden]{display:none}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,30px);margin-top:14px}
+  h2{font-size:clamp(19px,2.6vw,23px);margin:44px 0 8px;letter-spacing:-.3px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--ink)}
+  p{margin:8px 0}
+  p.note{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+  .fineprint{font-size:12px;color:var(--muted);line-height:1.7}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .step{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);background:#F7F9FD;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px}
+  .step b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-size:11px}
+  .field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+  .field .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
+  select,input[type=text],textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;color:var(--ink);background:#FBFCFE}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--navy-3);box-shadow:0 0 0 3px rgba(36,58,99,.12)}
+  textarea{resize:vertical;min-height:84px;line-height:1.6}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid3,.grid2{grid-template-columns:1fr}}
+  .typecards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 18px}
+  @media(max-width:860px){.typecards{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:520px){.typecards{grid-template-columns:repeat(2,1fr)}}
+  .typecard{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer;transition:.12s}
+  .typecard:hover{border-color:#C9D3E4;transform:translateY(-1px)}
+  .typecard[aria-pressed="true"]{border-color:var(--navy);background:#F3F6FC;box-shadow:0 0 0 3px rgba(26,42,74,.08)}
+  .typecard .n{display:block;font-size:11px;font-weight:800;color:var(--gold-deep);letter-spacing:.06em}
+  .typecard strong{display:block;font-size:14px;margin-top:2px;letter-spacing:-.01em}
+  .typecard span.s{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+  .typehead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .typehead h3{margin:0;font-size:17px}
+  .typehead .tag{font-size:11.5px;font-weight:700;color:var(--navy-3);background:#EEF3FB;border-radius:999px;padding:2px 9px}
+  .outbox{position:relative;margin-top:16px;border:1px solid var(--line);border-radius:16px;background:#FBFCFF;overflow:hidden}
+  .outbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#F1F5FB;border-bottom:1px solid var(--line)}
+  .outbar .lbl{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:.02em}
+  .outbar .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--gold);color:#1A2A4A;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:12px;font-size:14.5px;border:none;cursor:pointer;line-height:1.4}
+  .btn:hover{filter:brightness(.97)}
+  .btn.small{padding:7px 13px;font-size:13px;border-radius:10px}
+  .btn.line{background:#fff;color:var(--navy);border:1px solid #C9D3E4;font-weight:700}
+  .btn.dark{background:var(--navy);color:#fff}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:700}
+  pre.prompt{margin:0;padding:16px 16px 20px;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:13.5px;line-height:1.72;color:#233049;max-height:560px;overflow:auto}
+  .copyok{font-size:12.5px;font-weight:700;color:var(--green-deep);opacity:0;transition:opacity .2s}
+  .copyok.show{opacity:1}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  @media(max-width:720px){.why{grid-template-columns:1fr}}
+  .why div{background:var(--green-soft);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#14532d;line-height:1.55}
+  .why b{display:block;font-size:12px;color:var(--green-deep);margin-bottom:2px}
+  .cta{margin-top:34px;background:linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:var(--radius);padding:clamp(20px,3vw,30px)}
+  .cta h3{color:#fff;margin:0 0 8px;font-size:19px}
+  .cta p{color:#cfd9ea;margin:0 0 16px;font-size:14.5px}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap}
+  .cta .status{font-size:12px;color:#a9b9d3;margin:12px 0 0}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--navy)}
+  details p,details li{font-size:14px;color:var(--ink-2)}
+  details ul{margin:8px 0 0;padding-left:20px}
+  details li{margin:3px 0}
+  .rules{display:grid;gap:10px;margin-top:14px}
+  .rule{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .rule .rn{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800;font-size:12px}
+  .rule b{display:block;font-size:14.5px;margin-bottom:2px}
+  .rule p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  /* ---------- 진단 ---------- */
+  .qwrap{display:grid;gap:12px;margin-top:16px}
+  .q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .q.done{border-color:#CBEBDA;background:#FCFFFD}
+  .qhead{display:flex;gap:10px;align-items:flex-start}
+  .qno{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:#F1F5FB;color:var(--navy);display:grid;place-items:center;font-size:11.5px;font-weight:800}
+  .q.done .qno{background:var(--green-soft);color:var(--green-deep)}
+  .qtxt{flex:1;min-width:0}
+  .qtxt strong{display:block;font-size:14.5px;line-height:1.5;letter-spacing:-.01em}
+  .qtxt .hint{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+  .seg{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .seg button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+  .seg button:hover{border-color:#C9D3E4}
+  .seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  .report{margin-top:18px;border-top:1px solid var(--line-2);padding-top:18px}
+  .scoreline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .scoreline .k{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .scoreline .v{font-size:clamp(34px,7vw,48px);font-weight:800;letter-spacing:-1.5px;color:var(--navy);line-height:1}
+  .scoreline .v small{font-size:15px;font-weight:700;letter-spacing:0;color:var(--muted)}
+  .band{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 11px;background:var(--gold-soft);color:var(--gold-deep)}
+  .band.s0{background:#FDEBE7;color:#B23A17}
+  .band.s1{background:var(--gold-soft);color:var(--gold-deep)}
+  .band.s2{background:#E8F1FD;color:#1D4E96}
+  .band.s3{background:var(--green-soft);color:var(--green-deep)}
+  .bars{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:16px}
+  @media(max-width:720px){.bars{grid-template-columns:1fr}}
+  .bar{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+  .bar .track{grid-column:1;height:8px;border-radius:999px;background:#EDF1F7;overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px;background:var(--navy-3);transition:width .25s}
+  .bar.low .fill{background:var(--red)}
+  .bar .val{grid-column:2;grid-row:1 / span 2;text-align:right;font-weight:800;color:var(--navy);font-size:12px}
+  .bar .nm{grid-column:1;grid-row:1;display:flex;justify-content:space-between;gap:8px}
+  .nextcards{display:grid;gap:10px;margin-top:16px}
+  .next{background:#FFFDF7;border:1px solid #F0E2C4;border-radius:14px;padding:13px 15px}
+  .next .t{font-size:12px;font-weight:800;color:var(--gold-deep)}
+  .next b{display:block;font-size:14.5px;margin:2px 0 4px}
+  .next p{margin:0 0 8px;font-size:13.5px;color:var(--ink-2)}
+  .next .go{font-size:12.5px;font-weight:700;color:var(--navy);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--ink-2);text-decoration:none;margin-right:14px}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="brand" href="../"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</a>
+      <div class="navlinks">
+        <a class="navlink" href="../">1호 · 세금 환급 계산기</a>
+        <a class="navlink" href="../ir/">2호 · IR 런웨이 계산기</a>
+        <a class="navlink" href="../fee/">3호 · 수수료 실수령 계산기</a>
+        <span class="free-badge"><i></i>무료 도구 04 · 가입 없이</span>
+      </div>
+    </div>
+    <h1>AI에게 일을 맡기고,<br><b>다시 시키지 않는</b> 프롬프트.</h1>
+    <p class="lede">업무 유형과 말투·분량만 고르면, 역할·상황·출력 구조·검수 기준까지 갖춘 프롬프트가 바로 완성됩니다. 복사해서 ChatGPT·Claude·Gemini 어디에나 붙여 넣으세요.</p>
+    <div class="hero-meta">
+      <span>5개 업무 유형 × 톤 5 · 분량 4 · 형식 6</span>
+      <span>8문항 자동화 준비도 진단</span>
+      <span>입력 내용 서버 전송 0건</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="도구 선택">
+    <button class="tab" id="tab1" role="tab" aria-selected="true" aria-controls="panel1" tabindex="0">
+      <span class="tab-num">01</span>
+      <span class="tab-txt"><strong>실무 프롬프트 1분 생성기</strong><span>보고서·회의록·제안서·카피·엑셀</span></span>
+    </button>
+    <button class="tab" id="tab2" role="tab" aria-selected="false" aria-controls="panel2" tabindex="-1">
+      <span class="tab-num">02</span>
+      <span class="tab-txt"><strong>AI 자동화 준비도 30초 진단</strong><span>8문항 · 100점 · 첫 후보 1개</span></span>
+    </button>
+  </div>
+
+  <!-- ================= TAB 1 ================= -->
+  <section class="panel" id="panel1" role="tabpanel" aria-labelledby="tab1">
+    <div class="steps">
+      <span class="step"><b>1</b> 업무 유형</span>
+      <span class="step"><b>2</b> 톤 · 분량 · 형식</span>
+      <span class="step"><b>3</b> 내용 붙여넣기 (선택)</span>
+      <span class="step"><b>4</b> 복사해서 AI에 붙여넣기</span>
+    </div>
+
+    <div class="typecards" role="group" aria-label="업무 유형">
+      <button class="typecard" id="ty-report" data-type="report" aria-pressed="true">
+        <span class="n">01</span><strong>보고서</strong><span class="s">주간·실적·기획</span>
+      </button>
+      <button class="typecard" id="ty-minutes" data-type="minutes" aria-pressed="false">
+        <span class="n">02</span><strong>회의록</strong><span class="s">요약·결정·할 일</span>
+      </button>
+      <button class="typecard" id="ty-proposal" data-type="proposal" aria-pressed="false">
+        <span class="n">03</span><strong>견적·제안서</strong><span class="s">범위·가격·일정</span>
+      </button>
+      <button class="typecard" id="ty-copy" data-type="copy" aria-pressed="false">
+        <span class="n">04</span><strong>마케팅 카피</strong><span class="s">제목·혜택·행동 유도</span>
+      </button>
+      <button class="typecard" id="ty-data" data-type="data" aria-pressed="false">
+        <span class="n">05</span><strong>엑셀·데이터</strong><span class="s">정리·수식·검증</span>
+      </button>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label for="job">직무·업종</label>
+        <select id="job">
+          <option>경영·기획</option>
+          <option>영업·BD</option>
+          <option>마케팅·콘텐츠</option>
+          <option>개발·IT</option>
+          <option>인사·총무</option>
+          <option>재무·회계</option>
+          <option>생산·품질</option>
+          <option>고객지원</option>
+          <option>1인 사업자·프리랜서</option>
+          <option>공공·교육</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tone">말투 <span class="hint">읽는 사람 기준</span></label>
+        <select id="tone">
+          <option value="report">단정한 보고체</option>
+          <option value="polite">정중한 비즈니스</option>
+          <option value="pitch">설득하는 제안체</option>
+          <option value="friendly">친근한 실무체</option>
+          <option value="dry">데이터 건조체</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="length">분량</label>
+        <select id="length">
+          <option value="brief">1분 요약 (300자)</option>
+          <option value="one" selected>A4 1장</option>
+          <option value="three">3~5장</option>
+          <option value="full">상세 (최대 10장)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="field">
+        <label for="format">출력 형식</label>
+        <select id="format">
+          <option value="md">마크다운 문서</option>
+          <option value="table">표 중심</option>
+          <option value="list">번호 목록</option>
+          <option value="email">이메일 본문</option>
+          <option value="slide">슬라이드 문구</option>
+          <option value="json">JSON·CSV (자동화용)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="context">핵심 내용·숫자·원문 <span class="hint">선택 · 브라우저 밖으로 나가지 않습니다</span></label>
+        <textarea id="context" rows="3" placeholder="예) 이번 주 영업 목표 1억 중 8,200만 원 달성. 신규 2건 계약 보류(예산 재검토). 다음 주 대표 보고."></textarea>
+      </div>
+    </div>
+
+    <div class="typehead" style="margin-top:22px">
+      <h3 id="type-title">보고서 프롬프트</h3>
+      <span class="tag" id="type-tag">결론 → 수치 → 원인 → 다음 행동</span>
+    </div>
+
+    <div class="outbox">
+      <div class="outbar">
+        <span class="lbl">완성된 프롬프트 <span id="prompt-len" class="fineprint"></span></span>
+        <div class="tools">
+          <span class="copyok" id="copyok">복사됐습니다</span>
+          <button class="btn small line" id="btn-download" type="button">.txt 저장</button>
+          <button class="btn small dark" id="btn-copy" type="button">전체 복사</button>
+        </div>
+      </div>
+      <pre class="prompt" id="prompt-out" tabindex="0" aria-label="생성된 프롬프트"></pre>
+    </div>
+
+    <div class="why" id="why">
+      <div><b>왜 이렇게 쓰나</b>역할을 먼저 정하면 AI가 '아는 척'하는 범위가 좁아져 결과가 덜 흔들립니다.</div>
+      <div><b>무엇이 달라지나</b>출력 구조를 번호로 못 박으면 다시 시키는 횟수가 줄어듭니다.</div>
+      <div><b>검수를 붙이나</b>"모르면 [확인 필요]" 규칙이 없는 숫자 창작을 막습니다.</div>
+    </div>
+
+    <h2>프롬프트를 잘 쓰는 5가지 규칙</h2>
+    <div class="rules">
+      <div class="rule"><span class="rn">1</span><div><b>역할은 좁게</b><p>"10년 차 B2B 영업 관리자"처럼 경험·관점을 지정합니다. "전문가"처럼 넓은 말은 답도 넓어집니다.</p></div></div>
+      <div class="rule"><span class="rn">2</span><div><b>상황은 숫자로</b><p>목표·기간·대상·제약을 숫자와 고유명사로 줍니다. "최근 실적이 안 좋아서"보다 "목표 1억 중 8,200만 원"이 낫습니다.</p></div></div>
+      <div class="rule"><span class="rn">3</span><div><b>출력을 번호로</b><p>①결론 ②근거 ③다음 행동처럼 순서를 정해 줍니다. 형식이 정해지면 문장을 고칠 일이 줄어듭니다.</p></div></div>
+      <div class="rule"><span class="rn">4</span><div><b>모르는 값은 비우게</b><p>"추측하지 말고 [확인 필요]로 표시"를 넣습니다. 그럴듯한 가짜 수치가 가장 위험합니다.</p></div></div>
+      <div class="rule"><span class="rn">5</span><div><b>한 번에 하나만 바꿔 재실행</b><p>결과가 별로면 전부 다시 쓰지 말고 톤·분량·구조 중 하나만 바꿉니다. 무엇이 효과 있었는지 알 수 있습니다.</p></div></div>
+    </div>
+
+    <h2>유형별로 한 줄만 바꾸면 되는 것</h2>
+    <details>
+      <summary>보고서 — 결론이 안 보이면 첫 문장을 "그래서"로 시작하게 시키세요</summary>
+      <p>보고는 읽는 사람이 30초 안에 판단해야 합니다. 프롬프트에 <strong>"첫 문장은 '이번 주는 ~했습니다' 형태의 결론, 둘째 문장에 근거 수치"</strong>를 넣으면 서론이 사라집니다. 임원 보고는 페이지 수보다 "결정을 요청하는 것"이 하나 있는지가 중요합니다.</p>
+    </details>
+    <details>
+      <summary>회의록 — 결정과 의견을 반드시 분리하세요</summary>
+      <p>"결정된 것 / 논의만 된 것 / 보류된 것"을 나눠 달라고 하세요. 액션아이템은 <strong>동사 + 담당 + 기한</strong>이 없으면 실행되지 않습니다. 발언자 이름은 이니셜로 바꾸게 해 개인정보 노출을 줄입니다.</p>
+    </details>
+    <details>
+      <summary>견적·제안서 — 범위 밖(Out of scope)을 먼저 쓰세요</summary>
+      <p>나중에 분쟁이 되는 것은 대부분 "이것도 해 주실 줄 알았다"입니다. 포함/제외를 표로 못 박고, <strong>단가는 모르면 빈칸([단가])으로 남기게</strong> 하세요. AI가 만든 단가는 반드시 사람이 확인해야 합니다.</p>
+    </details>
+    <details>
+      <summary>마케팅 카피 — 기능이 아니라 겪는 장면을 쓰세요</summary>
+      <p>"자동화 기능"이 아니라 "금요일 밤에 엑셀 붙여넣기 하던 30분"을 씁니다. 제목 5안을 뽑게 하고, <strong>검증하지 못한 순위·수치("1위", "3배")는 빈칸으로 두게</strong> 하세요. 표시광고법상 근거 없는 표현은 위험합니다.</p>
+    </details>
+    <details>
+      <summary>엑셀·데이터 — 원본은 건드리지 않게 하세요</summary>
+      <p>항상 "사본에서 작업"을 조건에 넣습니다. 정리 순서는 ①열 이름·타입 고정 ②중복·빈값 ③날짜 형식 ④합계 대사 ⑤이상치 순이 안전합니다. 수식은 엑셀과 구글 시트 호환 여부를 함께 받으세요.</p>
+    </details>
+
+    <div class="cta">
+      <h3>이 프롬프트를 "한 번 쓰고 끝"이 아니라 "매주 도는 일"로</h3>
+      <p>① 자주 쓰는 프롬프트 3개를 문서에 저장하고 이름을 붙이세요. ② 입력 자료를 한 표로 통일하세요. ③ 결과를 확인하는 사람과 기준을 한 줄로 정하세요. 그다음에 도구를 붙이면 자동화가 됩니다.</p>
+      <div class="btnrow">
+        <a class="btn" data-cta="kmong1" href="https://cafe.naver.com/techheallabs" rel="noopener">프롬프트 24개 + 레시피 5개 (14,000원)</a>
+        <a class="btn ghost" data-cta="kmong5" href="https://cafe.naver.com/techheallabs" rel="noopener">1:1 맞춤 세팅 (29,000원~)</a>
+        <a class="btn ghost" href="../fee/">3호 · 수수료 실수령 계산기</a>
+      </div>
+      <p class="status" id="cta-status">지금은 카페 「실무 도구함」으로 연결됩니다. 크몽 상품 승인 후 이 버튼이 상품 페이지로 바뀝니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section class="panel" id="panel2" role="tabpanel" aria-labelledby="tab2" hidden>
+    <h3 style="margin-top:0">우리 팀 AI 자동화 준비도 — 8문항</h3>
+    <p class="note">각 문항에서 지금 상태에 가장 가까운 것을 고르세요. 답은 브라우저 안에서만 계산되고 저장되지 않습니다.</p>
+    <div class="qwrap" id="qwrap"></div>
+
+    <div class="report" id="report">
+      <div class="scoreline">
+        <span class="k">준비도</span>
+        <span class="v" id="score">—<small> / 100</small></span>
+        <span class="band" id="band">문항에 답하면 점수가 나옵니다</span>
+      </div>
+      <p class="note" id="score-note">8문항에 모두 답하면 첫 자동화 후보까지 알려 드립니다.</p>
+      <div class="bars" id="bars"></div>
+      <div class="nextcards" id="nextcards"></div>
+    </div>
+
+    <div class="cta">
+      <h3>진단이 30점대라면, 도구를 바꾸지 말고 후보를 먼저 정하세요</h3>
+      <p>자동화가 멈추는 이유는 대부분 기술이 아니라 "무엇을 자동화할지"가 없어서입니다. 이번 주에 반복 업무 5개를 적고, 그중 하나만 프롬프트로 바꿔 2주 돌려 보세요.</p>
+      <div class="btnrow">
+        <button class="btn" type="button" id="go-gen">1호 탭 · 프롬프트 만들러 가기</button>
+        <a class="btn ghost" data-cta="kmong5" href="https://cafe.naver.com/techheallabs" rel="noopener">1:1 맞춤 세팅 문의</a>
+      </div>
+      <p class="status">진단 결과는 저장되지 않습니다. 화면을 닫으면 사라집니다.</p>
+    </div>
+  </section>
+
+  <h2>자주 묻는 질문</h2>
+  <details>
+    <summary>어떤 AI에서 쓸 수 있나요?</summary>
+    <p>ChatGPT, Claude, Gemini, 네이버 CLOVA X 등 대화형 AI에 그대로 붙여 넣으면 됩니다. 특정 제품에 맞춘 문법이 아니라 역할·상황·출력 구조를 지정하는 일반 문장이라 어디서나 동작합니다.</p>
+  </details>
+  <details>
+    <summary>입력한 내용은 어디로 가나요?</summary>
+    <p>어디에도 가지 않습니다. 이 페이지는 서버·DB·API 키·쿠키·트래커를 쓰지 않는 단일 HTML 파일이고, 외부로 보내는 요청이 0건입니다. 입력한 내용은 화면 안에서 프롬프트 문장을 만드는 데만 쓰이고, 새로고침하면 사라집니다.</p>
+  </details>
+  <details>
+    <summary>결과가 마음에 안 들면 어떻게 하나요?</summary>
+    <p>전체를 다시 쓰지 말고 한 가지만 바꾸세요. ①결론이 안 보이면 첫 문장 규칙을 추가 ②너무 길면 분량을 '1분 요약'으로 ③말투가 딱딱하면 '친근한 실무체'로 ④숫자가 이상하면 "모르는 값은 [확인 필요]"를 강조. 한 번에 하나씩 바꿔야 무엇이 효과 있었는지 남습니다.</p>
+  </details>
+  <details>
+    <summary>진단 점수는 어떻게 계산하나요?</summary>
+    <p>8문항 × 각 0~2점(아직 없음·일부 있음·갖춰져 있음) = 최대 16점을 100점으로 환산합니다. 점수 자체보다 <strong>가장 낮은 2개 항목</strong>이 중요합니다. 그 두 곳이 지금 자동화를 막고 있는 지점입니다.</p>
+  </details>
+  <details>
+    <summary>왜 무료로 공개하나요?</summary>
+    <p>도구를 먼저 써 보고 판단하시라는 뜻입니다. 프롬프트를 더 많이, 자료에 맞춰 쓰고 싶으신 분은 아래 유료 자료·1:1 세팅으로 이어지고, 그 수익으로 이 도구를 계속 무료로 유지합니다.</p>
+  </details>
+
+  <div class="cta" style="margin-top:26px">
+    <h3>무료 도구 4종 — 지금 필요한 것부터</h3>
+    <p>세금 환급 계산기, IR 런웨이 계산기, 플랫폼 수수료 계산기, 그리고 이 프롬프트 도구. 모두 가입 없이 무료입니다.</p>
+    <div class="btnrow">
+      <a class="btn ghost" href="../">1호 · 세금 환급 계산기</a>
+      <a class="btn ghost" href="../ir/">2호 · IR 런웨이 계산기</a>
+      <a class="btn ghost" href="../fee/">3호 · 수수료 실수령 계산기</a>
+      <a class="btn" href="https://cafe.naver.com/techheallabs" rel="noopener">실무 도구함 카페</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../">1호 세금 계산기</a>
+    <a href="../ir/">2호 IR 계산기</a>
+    <a href="../fee/">3호 수수료 계산기</a>
+    <a href="./">4호 프롬프트 생성기</a>
+    <p class="fineprint" style="margin:10px 0 0">
+      이 도구는 업무 프롬프트 작성을 돕는 참고 도구입니다. AI가 만든 결과에는 사실과 다른 내용이 섞일 수 있으니, 숫자·고유명사·약속이 들어간 문장은 반드시 원본과 대조하세요. 입력한 내용을 수집·저장·전송하지 않습니다.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     유료 상품 링크 — 승인 후 이 값만 바꾸면 CTA 3곳이 한 번에 바뀝니다.
+     빈 값이면 자동으로 카페로 연결됩니다.
+     ============================================================ */
+  var LINKS = {
+    cafe: 'https://cafe.naver.com/techheallabs',
+    kmong1: '',   // 크몽 1호 「AI 업무자동화 프롬프트 24개 + 레시피 5개」 14,000원 — 승인 후 상품 URL
+    kmong5: ''    // 크몽 5호 「AI 업무자동화 프롬프트 1:1 맞춤 세팅」 29,000원~ — 승인 후 상품 URL
+  };
+
+  var TYPES = {
+    report:   { num:'01', name:'보고서',      tag:'결론 → 수치 → 원인 → 다음 행동' },
+    minutes:  { num:'02', name:'회의록',      tag:'결정 / 논의 / 보류 / 액션' },
+    proposal: { num:'03', name:'견적·제안서', tag:'범위 → 근거 → 가격 → 다음 단계' },
+    copy:     { num:'04', name:'마케팅 카피', tag:'문제 → 혜택 → 근거 → 행동' },
+    data:     { num:'05', name:'엑셀·데이터', tag:'구조 → 단계 → 수식 → 검증' }
+  };
+
+  var TONES = {
+    report:   { name:'단정한 보고체', desc:'사실과 수치 중심으로 씁니다. 문장은 "~했습니다 / ~입니다"로 끝내고, 감정 형용사와 추측 표현("아마", "아무래도")을 쓰지 않습니다.' },
+    polite:   { name:'정중한 비즈니스', desc:'공손한 존댓말을 씁니다. 결론은 첫 문장에 두고, 사과·양해·요청 표현은 필요한 곳에만 짧게 사용합니다. 과한 겸양으로 요점을 흐리지 않습니다.' },
+    pitch:    { name:'설득하는 제안체', desc:'읽는 사람의 이익을 기준으로 말합니다. 기능이 아니라 그들이 얻게 되는 변화를 먼저 쓰고, 마지막에는 행동을 하나로 좁혀 요청합니다.' },
+    friendly: { name:'친근한 실무체', desc:'부드러운 해요체를 씁니다. 전문용어는 처음 한 번 풀어 쓰고, 한 문장은 25자 안팎으로 짧게 끊습니다. 이모지와 감탄 부호는 쓰지 않습니다.' },
+    dry:      { name:'데이터 건조체', desc:'수치·비교·변화율만 남기고 수식어를 최소화합니다. "크게 개선" 대신 "18% 감소"처럼 씁니다. 해석이 필요한 부분은 해석이라고 표시합니다.' }
+  };
+
+  var LENGTHS = {
+    brief: { name:'1분 요약', desc:'핵심 5문장 이내(공백 포함 300자 안). 첫 문장에 결론, 나머지에 근거 3개. 인사말·배경 설명은 생략합니다.' },
+    one:   { name:'A4 1장', desc:'A4 1장 분량. 소제목 3~5개, 각 소제목 아래 3문장 이내. 표가 필요하면 1개까지 넣습니다.' },
+    three: { name:'3~5장', desc:'3~5개 섹션으로 나누고 각 섹션은 2~3문단. 표 1개 이상과, 마지막에 다음 행동 목록을 포함합니다.' },
+    full:  { name:'상세(최대 10장)', desc:'필요한 만큼 쓰되 10장을 넘기지 않습니다. 표·체크리스트·부록(근거 자료 목록)을 포함하고, 각 섹션 첫 줄에 그 섹션의 결론을 씁니다.' }
+  };
+
+  var FORMATS = {
+    md:     { name:'마크다운 문서', desc:'제목(#), 소제목(##), 표, 목록을 쓴 마크다운으로 출력합니다. 코드블록으로 감싸지 말고 본문 그대로 출력하세요.' },
+    table:  { name:'표 중심', desc:'첫 줄에 한 줄 요약을 쓰고, 그 아래 표로 정리합니다. 표의 기본 열은 [항목 | 내용 | 담당 | 기한]이며 필요하면 열을 바꿔도 됩니다.' },
+    list:   { name:'번호 목록', desc:'1번부터 번호를 붙여 한 줄에 한 항목으로 씁니다. 각 항목은 40자 안으로 쓰고, 항목마다 결론이 드러나게 씁니다.' },
+    email:  { name:'이메일 본문', desc:'제목 한 줄, 본문 5문장 이내, 맺음말 한 줄로 구성합니다. 서명과 수신자 이름은 넣지 마세요(내가 붙입니다).' },
+    slide:  { name:'슬라이드 문구', desc:'장표마다 [제목(15자 이내) / 본문 3줄 / 발표자 노트 2줄] 형식으로 나눕니다. 한 장에는 메시지 하나만 담습니다.' },
+    json:   { name:'JSON·CSV(자동화용)', desc:'설명 문장 없이 정해진 키의 JSON 또는 쉼표 구분 CSV만 출력합니다. 값이 없으면 null로 두고, 형식을 절대 바꾸지 마세요.' }
+  };
+
+  var SPEC = {
+    report: {
+      goal:'맡은 기간의 업무 결과를 보고하는 보고서 초안을 작성합니다. 읽는 사람이 30초 안에 상황을 판단하고, 필요한 결정을 내릴 수 있어야 합니다.',
+      structure:[
+        ['한 줄 결론','이번 기간을 한 문장으로. 가능하면 목표 대비 달성률 같은 숫자를 포함합니다.'],
+        ['핵심 수치 3개','매출·건수·시간·오류율처럼 비교 가능한 숫자. 이전 기간 또는 목표와 함께 씁니다.'],
+        ['진행 상황','계획 대비 무엇이 됐고 무엇이 안 됐는지. 안 된 것은 이유와 영향을 함께 씁니다.'],
+        ['문제와 원인','문제를 1~2개로 좁히고, 원인은 사람이 아니라 구조·일정·자원 기준으로 씁니다.'],
+        ['다음 기간 할 일','담당·기한·완료 기준이 붙은 3~5개 항목.'],
+        ['요청 사항','결정이 필요한 것이 있으면 한 가지로 좁혀 씁니다. 없으면 "없음"이라고 씁니다.']
+      ],
+      quality:[
+        '모든 주장에 숫자나 근거를 붙입니다. 숫자가 없으면 [확인 필요]로 표시합니다.',
+        '형용사("많이", "조금") 대신 비교 기준이 있는 표현을 씁니다.',
+        '잘된 일과 안 된 일을 같은 비중으로 씁니다. 성과만 나열하지 않습니다.'
+      ],
+      avoid:[
+        '없는 실적이나 추정치를 사실처럼 쓰지 마세요.',
+        '"최선을 다하겠습니다", "노력하겠습니다" 같은 다짐으로 문장을 채우지 마세요.',
+        '원인을 개인 탓으로 쓰지 마세요.'
+      ],
+      why:['역할을 "임원 보고 10년 차"로 좁혀 보고체 문장이 나옵니다.','출력이 6개 번호로 고정돼 결론이 맨 앞에 옵니다.','없는 숫자를 [확인 필요]로 남기게 해서 가짜 실적을 막습니다.']
+    },
+    minutes: {
+      goal:'회의 내용을 정리해 회의록으로 만듭니다. 참석하지 않은 사람이 읽어도 "무엇이 결정됐고 누가 언제까지 무엇을 하는지"를 알 수 있어야 합니다.',
+      structure:[
+        ['회의 정보','일시·참석(이니셜)·목적을 3줄로. 목적은 "~을 정하기 위해" 형태로 씁니다.'],
+        ['결정된 것','결정 문장 + 결정한 사람 + 적용 시점. 결정이 없으면 "결정 없음"이라고 씁니다.'],
+        ['논의 요약','주제별로 3줄 이내. 주제 → 나온 의견(찬성/반대/우려) → 남은 쟁점 순서로 씁니다.'],
+        ['보류·재논의','보류된 안건과 다시 논의할 시점·조건.'],
+        ['액션아이템','[할 일 | 담당 | 기한 | 완료 기준] 표. 담당이 정해지지 않았으면 [미정]으로 남깁니다.'],
+        ['다음 회의 안건','다음 회의에서 다룰 안건 1~3개.']
+      ],
+      quality:[
+        '결정과 의견을 섞지 않습니다. 누가 말했는지는 필요한 경우에만 이니셜로 표시합니다.',
+        '액션아이템은 반드시 동사로 시작합니다("정리한다", "보낸다").',
+        '회의에서 나오지 않은 내용을 추론해서 넣지 않습니다.'
+      ],
+      avoid:[
+        '발언을 그대로 받아쓰지 마세요. 요약하세요.',
+        '정해지지 않은 것을 결정된 것처럼 쓰지 마세요.',
+        '참석자 실명·연락처 등 개인정보를 쓰지 마세요(이니셜 사용).'
+      ],
+      why:['결정/논의/보류를 나눠 회의록이 "기록"이 아니라 "실행 문서"가 됩니다.','액션아이템에 담당·기한·완료 기준을 강제합니다.','발언자 이름을 이니셜로 처리해 개인정보 노출을 줄입니다.']
+    },
+    proposal: {
+      goal:'고객에게 보낼 견적·제안서 초안을 작성합니다. 고객이 "무엇을, 얼마에, 언제까지" 받는지 한 번에 이해하고 다음 단계로 진행할 수 있어야 합니다.',
+      structure:[
+        ['고객 상황 요약','고객이 겪는 문제를 3문장 이내로. 우리 제품 설명이 아니라 고객 기준으로 씁니다.'],
+        ['제안 요약','3줄. 무엇을 / 얼마에 / 언제까지.'],
+        ['업무 범위','포함(In)과 제외(Out)를 표로 나눕니다. 제외 항목을 반드시 2개 이상 씁니다.'],
+        ['일정','단계·산출물·기간 표. 고객이 준비해야 할 것(자료·피드백 기한)을 함께 씁니다.'],
+        ['가격','항목·수량·단가·금액 표. 모르는 단가는 [단가]로 남기고 계산식을 보여 줍니다. 부가세 포함 여부를 명시합니다.'],
+        ['선택 근거 3개','왜 우리인지. 가능하면 수치·사례·기간으로 씁니다.'],
+        ['다음 단계','고객이 지금 할 행동 하나(예: 12/15까지 범위 확인 회신).'],
+        ['가정과 유효기간','견적의 전제와 유효기간, 조건 변경 시 재견적 여부.']
+      ],
+      quality:[
+        '금액은 항목별로 검산 가능하게 씁니다(수량 × 단가 = 금액, 합계 일치).',
+        '확인되지 않은 단가·기간·실적은 [확인 필요]로 남깁니다.',
+        '고객이 비교할 대안(자체 진행, 타사)을 한 줄 언급하고 우리 선택의 이유를 씁니다.'
+      ],
+      avoid:[
+        '단가·납기를 임의로 만들어 채우지 마세요.',
+        '"최고", "업계 1위"처럼 근거 없는 표현을 쓰지 마세요.',
+        '범위를 흐리는 표현("필요 시 지원")을 쓰지 마세요. 포함/제외로 나눠 쓰세요.'
+      ],
+      why:['제외 범위를 먼저 쓰게 해서 나중의 분쟁을 줄입니다.','단가를 [단가]로 남기게 해 AI가 가격을 지어내지 않습니다.','마지막에 행동 하나를 요청해 회신률을 높입니다.']
+    },
+    copy: {
+      goal:'고객이 반응할 마케팅 문구를 만듭니다. 읽는 사람이 "내 이야기"라고 느끼고, 다음 행동(클릭·신청·구매)을 하게 만드는 것이 목표입니다.',
+      structure:[
+        ['타깃 한 줄','누구인지(직업·상황)와 지금 겪는 불편을 한 문장으로.'],
+        ['문제 장면','그들이 실제로 겪는 구체적 장면 1개(시간·장소·행동).'],
+        ['해결 한 문장','우리가 무엇을 대신해 주는지. 기능 이름이 아니라 결과로 씁니다.'],
+        ['혜택 3개','기능이 아니라 얻는 변화. 각 혜택에 근거(수치·사례)를 붙입니다.'],
+        ['제목 5안','20자 이내. 서로 다른 각도(문제·결과·숫자·반전·질문)로 하나씩.'],
+        ['행동 유도 3안','버튼 문구. 동사로 시작하고 12자 이내.'],
+        ['근거·신뢰 요소','후기·수치·기간 중 실제로 확인된 것만.'],
+        ['주의 문구','과장·보증으로 읽힐 수 있는 표현이 있으면 대체 문구를 함께 제안합니다.']
+      ],
+      quality:[
+        '모든 문장은 타깃이 쓰는 말로 씁니다(내부 용어·약어 금지).',
+        '수치·순위·후기는 확인된 것만 쓰고, 모르면 [확인 필요]로 남깁니다.',
+        '제목과 본문이 같은 약속을 하게 맞춥니다.'
+      ],
+      avoid:[
+        '허위 수치, 근거 없는 "1위·최고·유일" 표현을 쓰지 마세요.',
+        '과장된 공포 마케팅("지금 안 하면 망합니다")을 쓰지 마세요.',
+        '이모지 남발, 느낌표 연속 사용을 하지 마세요.'
+      ],
+      why:['기능이 아니라 장면과 결과를 쓰게 해서 공감이 생깁니다.','제목을 5각도로 뽑아 A/B 테스트 재료가 됩니다.','근거 없는 순위·수치를 막아 표시광고 리스크를 줄입니다.']
+    },
+    data: {
+      goal:'엑셀·구글 시트에서 지저분한 데이터를 정리하고 요약하는 절차를 설계합니다. 처음 보는 사람도 순서대로 따라 하면 같은 결과가 나와야 합니다.',
+      structure:[
+        ['현재 상태 진단','데이터가 어떤 형태인지(행 수, 열 이름, 문제점)를 3줄로 정리합니다.'],
+        ['목표 표 구조','열 이름·데이터 타입·예시값 표. 키 열(중복 판단 기준)을 명시합니다.'],
+        ['정리 단계','①사본 만들기 ②머리글 고정 ③공백·중복 제거 ④날짜·숫자 형식 통일 ⑤코드값 통일 ⑥합계 대사 ⑦이상치 확인 — 각 단계에 걸리는 시간과 확인 방법을 붙입니다.'],
+        ['수식·함수 목록','[용도 | 엑셀 수식 | 구글 시트 수식 | 주의점] 표. 예: 중복 확인 COUNTIFS, 조건 합계 SUMIFS.'],
+        ['요약·피벗 설계','행·열·값에 무엇을 둘지, 어떤 질문에 답하는 표인지 씁니다.'],
+        ['검증 체크 5개','①행 수 대사 ②합계 대사 ③중복 0건 ④빈값 처리 규칙 ⑤날짜 범위 밖 값. 각 체크의 통과 기준을 숫자로 씁니다.'],
+        ['자동화로 넘길 부분','매주 반복할 단계와 한 번만 하면 되는 단계를 구분합니다.']
+      ],
+      quality:[
+        '원본 파일은 절대 수정하지 않고 "사본에서 작업"을 첫 단계로 둡니다.',
+        '수식은 엑셀과 구글 시트 호환 여부를 함께 표시합니다.',
+        '모든 단계는 되돌릴 수 있는 순서로 쓰고, 삭제 전 백업을 명시합니다.'
+      ],
+      avoid:[
+        '원본을 덮어쓰거나 열을 삭제하는 절차를 쓰지 마세요.',
+        '데이터를 보지 않고 구체적인 값을 추측하지 마세요. 모르면 [확인 필요]로 남깁니다.',
+        '매크로·스크립트는 요청하지 않으면 넣지 마세요.'
+      ],
+      why:['"사본에서 작업"을 첫 단계로 고정해 원본 손실을 막습니다.','검증 체크 5개로 "정리했는데 숫자가 안 맞는" 상황을 잡습니다.','엑셀·시트 수식을 함께 받아 실제로 붙여 넣을 수 있습니다.']
+    }
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { type:'report' };
+
+  function today(){
+    var d = new Date();
+    var w = ['일','월','화','수','목','금','토'][d.getDay()];
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + ' (' + w + ')';
+  }
+
+  function buildPrompt(){
+    var t = state.type, sp = SPEC[t], ty = TYPES[t];
+    var job = $('job').value;
+    var tone = TONES[$('tone').value];
+    var len = LENGTHS[$('length').value];
+    var fmt = FORMATS[$('format').value];
+    var ctx = $('context').value.trim();
+
+    var L = [];
+    L.push('아래 조건대로 「' + ty.name + '」 작성을 도와주세요.');
+    L.push('결과는 설명 없이 바로 업무에 붙여 쓸 수 있는 형태로 주세요.');
+    L.push('');
+    L.push('# 1. 역할');
+    L.push('당신은 ' + job + ' 분야에서 10년 넘게 실무를 해 온 담당자입니다. ' + roleLine(t, job));
+    L.push('');
+    L.push('# 2. 상황');
+    L.push('- 오늘 날짜: ' + today());
+    L.push('- 분야/직무: ' + job);
+    if(ctx){
+      L.push('- 내가 준 내용:');
+      L.push(ctx.split('\n').map(function(s){ return '  ' + s; }).join('\n'));
+    } else {
+      L.push('- 내가 준 내용: (아직 없음)');
+      L.push('- 내용이 없으면 바로 쓰지 말고, 시작 전에 필요한 자료를 질문 3개 이내로 먼저 물어봐 주세요.');
+    }
+    L.push('');
+    L.push('# 3. 요청');
+    L.push(sp.goal);
+    L.push('');
+    L.push('# 4. 출력 구조 (이 순서와 번호를 그대로 지킬 것)');
+    sp.structure.forEach(function(s, i){ L.push((i+1) + ') ' + s[0] + ' — ' + s[1]); });
+    L.push('');
+    L.push('# 5. 말투');
+    L.push('- ' + tone.name + ': ' + tone.desc);
+    L.push('');
+    L.push('# 6. 분량');
+    L.push('- ' + len.name + ': ' + len.desc);
+    L.push('');
+    L.push('# 7. 형식');
+    L.push('- ' + fmt.name + ': ' + fmt.desc);
+    L.push('');
+    L.push('# 8. 품질 기준 (작성 후 스스로 점검)');
+    sp.quality.forEach(function(q){ L.push('- ' + q); });
+    L.push('');
+    L.push('# 9. 하지 말 것');
+    sp.avoid.forEach(function(a){ L.push('- ' + a); });
+    L.push('- 정보가 없으면 추측하지 말고 [확인 필요]로 표시하세요.');
+    L.push('- 요청하지 않은 인사말, 서론, "물론입니다" 같은 머리말을 붙이지 마세요.');
+    L.push('');
+    L.push('# 10. 마지막에 덧붙일 것');
+    L.push('- 위 품질 기준으로 스스로 점검한 결과를 3줄로: 통과한 항목 / 보완한 항목 / 내가 확인해야 할 값.');
+    L.push('- 내가 다음에 물어보면 좋을 질문 2개.');
+    return L.join('\n');
+  }
+
+  function roleLine(t, job){
+    if(t === 'report')   return '결론을 먼저 쓰고 근거를 뒤에 붙이며, 형용사 대신 숫자로 말합니다.';
+    if(t === 'minutes')  return '회의에서 결정과 의견을 구분해 기록하고, 할 일을 담당·기한까지 정리합니다.';
+    if(t === 'proposal') return '고객의 예산과 일정 제약을 먼저 확인하고, 범위와 가격을 검산 가능한 형태로 제시합니다.';
+    if(t === 'copy')     return '타깃 고객의 언어로 쓰고, 검증되지 않은 수치나 순위는 쓰지 않습니다.';
+    if(t === 'data')     return '원본을 건드리지 않고, 누구나 같은 결과가 나오는 절차와 수식으로 정리합니다.';
+    return '실무 문서를 정확하고 간결하게 씁니다.';
+  }
+
+  function renderPrompt(){
+    var text = buildPrompt();
+    $('prompt-out').textContent = text;
+    $('prompt-len').textContent = '· ' + text.length.toLocaleString('ko-KR') + '자';
+    $('type-title').textContent = TYPES[state.type].name + ' 프롬프트';
+    $('type-tag').textContent = TYPES[state.type].tag;
+    document.querySelectorAll('.typecard').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.type === state.type));
+    });
+    var w = SPEC[state.type].why;
+    $('why').innerHTML = '<div><b>왜 이렇게 쓰나</b>' + esc(w[0]) + '</div>' +
+                         '<div><b>무엇이 달라지나</b>' + esc(w[1]) + '</div>' +
+                         '<div><b>어떻게 검수하나</b>' + esc(w[2]) + '</div>';
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function selectType(t){
+    if(!TYPES[t]) return;
+    state.type = t;
+    renderPrompt();
+  }
+
+  /* ---------- 복사 · 저장 ---------- */
+  var copyTimer = null;
+  function showCopied(msg){
+    var el = $('copyok');
+    el.textContent = msg || '복사됐습니다';
+    el.classList.add('show');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $('btn-copy').addEventListener('click', function(){
+    var text = $('prompt-out').textContent;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        showCopied('복사됐습니다');
+      }).catch(function(){
+        showCopied(fallbackCopy(text) ? '복사됐습니다' : '복사 실패 — 직접 선택해 주세요');
+      });
+    } else {
+      showCopied(fallbackCopy(text) ? '복사됐습니다' : '복사 실패 — 직접 선택해 주세요');
+    }
+  });
+
+  $('btn-download').addEventListener('click', function(){
+    var text = buildPrompt();
+    var name = '프롬프트_' + TYPES[state.type].name + '_' + today().slice(0,10) + '.txt';
+    var blob = new Blob(['\ufeff' + text], { type:'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    showCopied('파일로 저장했습니다');
+  });
+
+  /* ---------- 입력 이벤트 ---------- */
+  document.querySelectorAll('.typecard').forEach(function(b){
+    b.addEventListener('click', function(){ selectType(b.dataset.type); });
+  });
+  ['job','tone','length','format','context'].forEach(function(id){
+    $(id).addEventListener('input', renderPrompt);
+    $(id).addEventListener('change', renderPrompt);
+  });
+
+  /* ---------- 유료 CTA 링크 ---------- */
+  (function initCta(){
+    var anyLive = false;
+    document.querySelectorAll('[data-cta]').forEach(function(a){
+      var key = a.dataset.cta;
+      var url = LINKS[key];
+      if(url){ a.href = url; anyLive = true; a.setAttribute('rel','noopener'); }
+      else { a.href = LINKS.cafe; }
+    });
+    if(anyLive){
+      var st = $('cta-status');
+      if(st) st.textContent = '가격·구성은 상품 페이지에서 확인하세요. 결제는 크몽에서 안전하게 진행됩니다.';
+    }
+  })();
+
+  /* ============================================================
+     TAB 2 — 자동화 준비도 진단
+     ============================================================ */
+  var QS = [
+    { id:'repeat', dim:'반복 업무 목록', type:'report',
+      q:'지난주에 두 번 이상 반복한 업무를 5개 이상 적어 둔 목록이 있나요?',
+      hint:'머릿속에만 있으면 자동화 후보를 고를 수 없습니다.',
+      act:'이번 주에 반복 업무 5개를 적고, 그중 1개를 골라 프롬프트로 만들어 보세요.' },
+    { id:'data', dim:'자료 정리 상태', type:'data',
+      q:'AI에 넣을 자료가 한 파일·한 표로 정리돼 있나요? (머리글 통일, 빈칸 규칙)',
+      hint:'자료가 흩어져 있으면 좋은 프롬프트도 엉뚱한 답을 냅니다.',
+      act:'반복 업무 하나의 원본을 복사해 열 이름과 빈칸 규칙만 먼저 통일하세요.' },
+    { id:'tool', dim:'도구·접근 권한', type:'report',
+      q:'팀이 같은 AI 도구를 쓰고, 업무 계정으로 접근 권한이 있나요?',
+      hint:'개인 계정으로 쓰면 결과가 개인에게 남고 팀에 쌓이지 않습니다.',
+      act:'업무용 계정 1개를 정하고, 팀 공용 프롬프트 폴더를 한 곳에 두세요.' },
+    { id:'prompt', dim:'프롬프트 표준', type:'proposal',
+      q:'자주 쓰는 요청문이 문서로 저장돼 있어, 누가 해도 같은 결과가 나오나요?',
+      hint:'매번 새로 쓰면 품질이 사람 컨디션에 따라 흔들립니다.',
+      act:'이 페이지에서 유형별 프롬프트 3개를 만들어 저장하고 이름을 붙이세요.' },
+    { id:'review', dim:'검수 규칙', type:'minutes',
+      q:'AI 결과를 그대로 쓰지 않고, 확인하는 사람과 기준이 정해져 있나요?',
+      hint:'숫자·고객명·약속이 들어간 문장은 반드시 사람이 확인해야 합니다.',
+      act:'"숫자·고유명사·약속 3가지는 원본과 대조" 같은 한 줄 검수 규칙을 정하세요.' },
+    { id:'security', dim:'보안·개인정보', type:'data',
+      q:'AI에 넣으면 안 되는 정보(고객 개인정보·계약 단가 등)가 목록으로 정해져 있나요?',
+      hint:'금지 목록이 없으면 사고는 한 번의 복사로 일어납니다.',
+      act:'금지 정보 5개를 적어 팀에 공유하고, 프롬프트에 "개인정보는 이니셜로" 규칙을 넣으세요.' },
+    { id:'measure', dim:'시간 측정', type:'report',
+      q:'자동화 전후 걸린 시간을 재 본 적이 있나요? (월 몇 시간 절감인지)',
+      hint:'줄어든 시간을 모르면 확장할 근거도, 예산도 없습니다.',
+      act:'지금 하는 업무 하나의 소요 시간을 3회 재서 평균을 적어 두세요.' },
+    { id:'run', dim:'실행·확산', type:'proposal',
+      q:'한 가지 업무를 정해 2주 이상 자동화로 돌려본 적이 있나요?',
+      hint:'작은 실험 없이 전사 도입부터 하면 대개 중단됩니다.',
+      act:'2주짜리 작은 실험 1개를 정하고, 성공 기준(시간·오류율)을 숫자로 정하세요.' }
+  ];
+
+  var LEVELS = [
+    { v:0, label:'아직 없음' },
+    { v:1, label:'일부 있음' },
+    { v:2, label:'갖춰져 있음' }
+  ];
+
+  var BANDS = [
+    { max:25, cls:'s0', name:'0단계 · 시작 전', msg:'도구를 고르기 전에, 자동화할 후보 하나를 정하는 단계입니다.' },
+    { max:50, cls:'s1', name:'1단계 · 첫 자동화', msg:'후보는 있지만 자료·표준이 약합니다. 한 가지 업무만 2주 돌려 보세요.' },
+    { max:75, cls:'s2', name:'2단계 · 표준화', msg:'반복 업무를 표준 프롬프트와 검수 규칙으로 굳히면 속도가 붙습니다.' },
+    { max:100, cls:'s3', name:'3단계 · 확장', msg:'한 업무를 넘겨 여러 업무로 넓히고, 절감 시간을 숫자로 관리하세요.' }
+  ];
+
+  var answers = {};
+
+  function buildQuestions(){
+    var wrap = $('qwrap');
+    var html = '';
+    QS.forEach(function(q, i){
+      html += '<div class="q" data-q="' + q.id + '">' +
+        '<div class="qhead"><span class="qno">' + (i+1) + '</span>' +
+        '<div class="qtxt"><strong>' + esc(q.q) + '</strong><span class="hint">' + esc(q.hint) + '</span></div></div>' +
+        '<div class="seg" role="group" aria-label="' + esc(q.dim) + ' 수준">';
+      LEVELS.forEach(function(lv){
+        html += '<button type="button" data-qid="' + q.id + '" data-v="' + lv.v + '" aria-pressed="false">' + lv.label + '</button>';
+      });
+      html += '</div></div>';
+    });
+    wrap.innerHTML = html;
+    wrap.querySelectorAll('.seg button').forEach(function(b){
+      b.addEventListener('click', function(){
+        answers[b.dataset.qid] = +b.dataset.v;
+        wrap.querySelectorAll('.seg button[data-qid="' + b.dataset.qid + '"]').forEach(function(x){
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        wrap.querySelector('.q[data-q="' + b.dataset.qid + '"]').classList.add('done');
+        renderReport();
+      });
+    });
+  }
+
+  function renderReport(){
+    var ids = Object.keys(answers);
+    var n = ids.length;
+    var sum = 0;
+    ids.forEach(function(k){ sum += answers[k]; });
+    var scoreEl = $('score'), bandEl = $('band'), noteEl = $('score-note');
+    var barsEl = $('bars'), nextEl = $('nextcards');
+
+    if(n === 0){
+      scoreEl.innerHTML = '—<small> / 100</small>';
+      bandEl.textContent = '문항에 답하면 점수가 나옵니다';
+      bandEl.className = 'band';
+      noteEl.textContent = '8문항에 모두 답하면 첫 자동화 후보까지 알려 드립니다.';
+      barsEl.innerHTML = '';
+      nextEl.innerHTML = '';
+      return;
+    }
+
+    var score = Math.round(sum / (n * 2) * 100);
+    if(n < 8){
+      scoreEl.innerHTML = '—<small> / 100</small>';
+      bandEl.textContent = '진단 중 · ' + n + '/8 응답';
+      bandEl.className = 'band';
+      noteEl.textContent = n + '/8 응답했습니다. 8문항을 모두 답하면 점수와 첫 자동화 후보를 알려 드립니다.';
+    } else {
+      scoreEl.innerHTML = score + '<small> / 100</small>';
+      var band = BANDS.filter(function(b){ return score <= b.max; })[0] || BANDS[BANDS.length-1];
+      bandEl.textContent = band.name;
+      bandEl.className = 'band ' + band.cls;
+      noteEl.textContent = band.msg + ' (8문항 기준)';
+    }
+
+    barsEl.innerHTML = QS.map(function(q){
+      var v = (q.id in answers) ? answers[q.id] : null;
+      var pct = v === null ? 0 : (v / 2 * 100);
+      return '<div class="bar' + (v !== null && v === 0 ? ' low' : '') + '">' +
+        '<div class="nm"><span>' + esc(q.dim) + '</span></div>' +
+        '<div class="track"><div class="fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="val">' + (v === null ? '—' : v + '/2') + '</div>' +
+        '</div>';
+    }).join('');
+
+    // 가장 약한 2곳 (응답한 문항 중)
+    var answered = QS.filter(function(q){ return q.id in answers; });
+    answered.sort(function(a,b){ return answers[a.id] - answers[b.id]; });
+    var weakest = answered.slice(0, 2).filter(function(q){ return answers[q.id] < 2; });
+
+    if(n < 8){
+      nextEl.innerHTML = '<div class="next"><span class="t">남은 문항 ' + (8-n) + '개</span><b>조금만 더 답하면 후보를 좁힐 수 있습니다</b><p>아직 답하지 않은 문항이 있습니다. 모두 답하면 가장 약한 두 곳과 이번 주 할 일을 함께 보여 드립니다.</p></div>';
+      return;
+    }
+
+
+    if(weakest.length === 0){
+      nextEl.innerHTML = '<div class="next"><span class="t">이번 주 할 일</span><b>8항목이 모두 갖춰져 있습니다 — 이제 넓히세요</b><p>한 업무에서 끝내지 말고, 두 번째 업무로 복제해 보세요. 같은 절차를 다른 업무에 옮기는 데 걸리는 시간을 재면 확장 속도가 나옵니다.</p><button class="go" type="button" data-go="report">보고서 프롬프트로 시작하기 →</button></div>';
+    } else {
+      nextEl.innerHTML = weakest.map(function(q, i){
+        return '<div class="next"><span class="t">보완 ' + (i+1) + '순위 · ' + esc(q.dim) + '</span>' +
+          '<b>' + esc(q.act) + '</b>' +
+          '<p>이 항목이 지금 자동화를 막고 있는 지점입니다. 이번 주에 하나만 바꾸면 다음 단계로 넘어갑니다.</p>' +
+          '<button class="go" type="button" data-go="' + q.type + '">' + esc(TYPES[q.type].name) + ' 프롬프트 만들기 →</button></div>';
+      }).join('');
+    }
+    nextEl.querySelectorAll('[data-go]').forEach(function(b){
+      b.addEventListener('click', function(){
+        selectType(b.dataset.go);
+        activateTab(1);
+        $('panel1').scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+    });
+  }
+
+  /* ---------- 탭 ---------- */
+  function activateTab(idx){
+    var tabs = [$('tab1'), $('tab2')];
+    var panels = [$('panel1'), $('panel2')];
+    tabs.forEach(function(t, i){
+      t.setAttribute('aria-selected', String(i === idx - 1));
+      t.tabIndex = (i === idx - 1) ? 0 : -1;
+    });
+    panels.forEach(function(p, i){ p.hidden = (i !== idx - 1); });
+  }
+  $('tab1').addEventListener('click', function(){ activateTab(1); });
+  $('tab2').addEventListener('click', function(){ activateTab(2); });
+  document.querySelector('.tabs').addEventListener('keydown', function(e){
+    var keys = ['ArrowRight','ArrowLeft','Home','End'];
+    if(keys.indexOf(e.key) === -1) return;
+    var cur = $('tab1').getAttribute('aria-selected') === 'true' ? 1 : 2;
+    var next = cur;
+    if(e.key === 'ArrowRight') next = cur === 1 ? 2 : 1;
+    if(e.key === 'ArrowLeft')  next = cur === 1 ? 2 : 1;
+    if(e.key === 'Home') next = 1;
+    if(e.key === 'End') next = 2;
+    e.preventDefault();
+    activateTab(next);
+    (next === 1 ? $('tab1') : $('tab2')).focus();
+  });
+  $('go-gen').addEventListener('click', function(){
+    activateTab(1);
+    $('panel1').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* ---------- 초기 실행 ---------- */
+  buildQuestions();
+  renderPrompt();
+  renderReport();
+})();
+</script>
+</body>
+</html>
