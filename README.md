@@ -46,6 +46,16 @@
 
 웹: <https://usnam1280.github.io/workbench-tools/en/> · 표지 이미지: `en/assets/` · 페이지는 단일 HTML + 로컬 이미지로, 외부 추적·외부 폰트 요청이 없습니다.
 
+## WorkBench Pro — 베타 사전예약 랜딩 (`pro/index.html`)
+
+무료 도구 4종을 하나로 잇는 구독형 워크벤치 **WorkBench Pro(2027-04 출시 예정)** 의 사전예약 페이지입니다. 히어로·무료 도구 대비표·핵심 기능 4가지·요금제 티저(Pro 19,900원/월, 팀 플랜 99,000원/월)·FAQ로 구성되고, 사전예약 CTA는 실제 **Google Forms**(‘WorkBench Pro 베타 사전예약’, usnam1280@gmail.com 계정)로 연결됩니다. 폼 생성일 2026-12-11, 응답은 Forms 응답 탭에 쌓입니다.
+
+- 응답자 링크: <https://docs.google.com/forms/d/e/1FAIpQLSe04GnkKXl2tq4euEBo4GH8Vn-87XBM6S2K7FALob9298tcoQ/viewform>
+- 편집 링크: <https://docs.google.com/forms/d/1zsElyysEyo4iQDDIzQ-ga3Z6ywPaoobuiNhBmYUHegI/edit>
+- 문항: 이메일(필수) · 사업 형태(필수) · 가장 필요한 기능(필수, 복수) · 바라는 점(선택)
+
+웹: <https://usnam1280.github.io/workbench-tools/pro/>
+
 ## 쓰는 방법
 
 - 파일: 각 도구는 HTML 파일 하나로 동작합니다. 내려받아 브라우저로 열어도 됩니다(외부 요청·추적 없음, 입력값은 서버로 전송되지 않습니다).
