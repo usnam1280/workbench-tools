@@ -100,6 +100,10 @@
   .bundle-price{font-size:34px;font-weight:800;letter-spacing:-1px;color:#fff;line-height:1}
   .bundle-price small{font-size:13px;font-weight:600;color:#a9b9d3;letter-spacing:0;display:block;margin-top:6px}
   .bundle .save-pill{background:rgba(30,158,99,.22);color:#b8f0d2;border:1px solid rgba(30,158,99,.4)}
+  .btsum{margin:16px 0 4px;border-top:1px solid rgba(255,255,255,.16);padding-top:12px;display:grid;gap:6px;font-size:13px;color:#cfd9ea}
+  .btsum div{display:flex;justify-content:space-between;gap:12px;line-height:1.5}
+  .btsum b{color:#fff;font-weight:700;white-space:nowrap}
+  .btsum .hi span,.btsum .hi b{color:var(--gold);font-weight:800}
   /* steps */
   .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
   @media(max-width:820px){.steps3{grid-template-columns:1fr}}
@@ -257,6 +261,13 @@
             <li style="color:#e4ebf6">The Startup IR One-Pager &amp; 30 Investor Q&amp;A Pack — templates, numbers page, 30 questions</li>
             <li style="color:#e4ebf6">The Solo Founder Prompt &amp; Automation Playbook — 20 prompts, 5 playbooks, weekly loop</li>
           </ul>
+          <div class="btsum">
+            <div><span>Prompt Toolkit</span><b>$19</b></div>
+            <div><span>IR One-Pager &amp; 30 Investor Q&amp;A</span><b>$24</b></div>
+            <div><span>Solo Founder Playbook</span><b>$19</b></div>
+            <div><span>Bought separately</span><b><s style="color:#a9b9d3">$62</s></b></div>
+            <div class="hi"><span>Bundle price</span><b>$49</b></div>
+          </div>
           <div class="buy" style="border-top-color:rgba(255,255,255,.16)">
             <div class="priceline">
               <span class="price" style="color:#fff">$49</span>
