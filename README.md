@@ -35,6 +35,17 @@
 
 웹: <https://usnam1280.github.io/workbench-tools/fee/>
 
+## 영문 판매 허브 — WorkBench Tools Toolkits (`en/index.html`)
+
+글로벌 구매자용 영문 판매 페이지입니다. PDF 툴킷 3종과 번들을 소개하고 **Polar.sh 공식 Checkout Link**로 바로 결제합니다(즉시 다운로드, 계정·구독 없음).
+
+- **1호 · The AI Work Automation Prompt Toolkit** — $19 · 24 프롬프트 + 레시피 5 + 점검 12항목 (22쪽 PDF + prompts.txt)
+- **2호 · The Startup IR One-Pager & 30 Investor Q&A Pack** — $24 · 1페이지 7칸·10장 덱·30문항 (18쪽 PDF + templates.md)
+- **3호 · The Solo Founder Prompt & Automation Playbook** — $19 · 20 프롬프트 + 플레이북 5 (15쪽 PDF + prompts.txt)
+- **번들 · Complete Founder & AI Automation Bundle** — $49 (개별 구매 $62, $13 절약)
+
+웹: <https://usnam1280.github.io/workbench-tools/en/> · 표지 이미지: `en/assets/` · 페이지는 단일 HTML + 로컬 이미지로, 외부 추적·외부 폰트 요청이 없습니다.
+
 ## 쓰는 방법
 
 - 파일: 각 도구는 HTML 파일 하나로 동작합니다. 내려받아 브라우저로 열어도 됩니다(외부 요청·추적 없음, 입력값은 서버로 전송되지 않습니다).
