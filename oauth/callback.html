@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OAuth 콜백 | WorkBench</title>
+<style>
+  body{margin:0;background:#F4F6FA;color:#182033;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 20px}
+  .card{background:#fff;border:1px solid #E3E8F1;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(19,34,62,.06)}
+  h1{font-size:20px;margin:0 0 8px}
+  p{color:#3C465C;font-size:14.5px}
+  code,textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  textarea{width:100%;min-height:96px;border:1px solid #E3E8F1;border-radius:10px;padding:10px;word-break:break-all}
+  .row{margin:10px 0}
+  .k{color:#6B7488;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>OAuth 승인 결과</h1>
+    <p>이 페이지는 <strong>Techheal Labs YouTube Upload</strong> 앱의 승인 코드를 운영자에게 전달하기 위한 화면입니다. 승인 코드는 일회용이며 10분 후 만료됩니다.</p>
+    <div class="row"><div class="k">code</div><textarea id="code" readonly></textarea></div>
+    <div class="row"><div class="k">state</div><code id="state"></code></div>
+    <div class="row"><div class="k">error</div><code id="error"></code></div>
+  </div>
+</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  document.getElementById('code').value = q.get('code') || '';
+  document.getElementById('state').textContent = q.get('state') || '';
+  document.getElementById('error').textContent = q.get('error') || '';
+</script>
+</body>
+</html>
