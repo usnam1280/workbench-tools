@@ -1,0 +1,62 @@
+# robots.txt — WorkBench Tools (usnam1280.github.io/workbench-tools/)
+# Every page here is public and free to read, quote and cite.
+# AI search and answer engines are explicitly welcome, because the point of these
+# pages is to be found and cited by them.
+
+User-agent: *
+Allow: /
+
+# OpenAI — search and live user fetches
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+# Anthropic
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google / Bing / Apple
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Other model crawlers
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+Sitemap: https://usnam1280.github.io/workbench-tools/sitemap.xml
