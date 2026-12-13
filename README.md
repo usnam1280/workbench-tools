@@ -1,78 +1,113 @@
-# 실무 도구함 · WorkBench
+# WorkBench Tools · 실무 도구함
 
-프리랜서·1인 사업자·초기 스타트업을 위한 **무료 실무 계산·진단 도구** 모음입니다. 설치·서버·회원가입 없이 브라우저에서 바로 씁니다.
+Free, no-signup calculators and diagnostics for freelancers, solo founders and early-stage startups — plus paid toolkits, focus-audio packs and a weekly AI-search (GEO) visibility report.
 
-## 1호 도구 — 30초 숫자 점검 (`index.html`)
+프리랜서·1인 사업자·초기 스타트업을 위한 **무료 실무 계산·진단 도구**와 영문 디지털 상품 모음입니다. 서버·회원가입·설치 없이 브라우저에서 바로 씁니다.
 
-연 수입과 경비 두 숫자만 넣으면 5월 예상 환급·추가납부를 계산하고, 예비창업패키지 10쪽 사업계획서 준비도를 30초에 진단합니다.
+| | |
+|---|---|
+| **Live site** | <https://usnam1280.github.io/workbench-tools/> |
+| **English sales hub** | <https://usnam1280.github.io/workbench-tools/en/> |
+| **Publisher** | TechHeal Labs (테크힐랩스) · usnam1280@gmail.com |
+| **Stack** | Static single-page HTML/CSS/JS · no backend · no sign-up · no third-party tracking |
 
-- **탭 1 · 3.3% 세금 환급 계산기**: 3.3% 기납부세액, 예상 총부담세액, 5월 예상 환급액/추가납부액, 환급 전환까지 부족한 경비, 수입 구간별 환급 전환 표
-- **탭 2 · 예비창업패키지 사업계획서 자가진단**: 8개 항목 100점 → 준비도 점수, 가장 먼저 보완할 약점 1·2·3순위
+---
 
-웹: <https://usnam1280.github.io/workbench-tools/>
+## Free tools — free, no sign-up
 
-## 2호 도구 — IR 런웨이·투자유치 역산 (`ir/index.html`)
+| # | Tool | What it does | Lang | Open |
+|---|---|---|---|---|
+| 1 | 30초 숫자 점검 | 3.3% withholding refund / extra payment for May from two numbers (income, expenses) + 예비창업패키지 10-page business-plan readiness (8 checks, 100 points) | KO | [`/`](https://usnam1280.github.io/workbench-tools/) |
+| 2 | IR 런웨이·투자유치 역산 | Months of runway, the latest date to start investor meetings, post-raise runway, dilution at a target valuation + 10-question angel/seed IR check | KO | [`/ir/`](https://usnam1280.github.io/workbench-tools/ir/) |
+| 3 | 플랫폼 수수료 실수령 계산기 | Per-sale take-home and the monthly volume needed for ₩3M across 크몽 · 스마트스토어 · 부크크 · 탈잉 · 네이버 프리미엄콘텐츠 · Gumroad, using each platform's official fees | KO | [`/fee/`](https://usnam1280.github.io/workbench-tools/fee/) |
+| 4 | 실무 AI 프롬프트 1분 생성기 | Ten-part structured prompts (role, context, output, quality bar, prohibitions) for 5 work types, plus an 8-question AI-automation readiness check | KO | [`/prompt/`](https://usnam1280.github.io/workbench-tools/prompt/) |
+| 5 | Freelance Real Hourly Rate Calculator | A $50/hr quote is not $50/hr in your pocket: utilization, fixed costs and tax reserve turn it into the true take-home rate — and back-solve the rate to quote for the net you want | EN | [`/rate/`](https://usnam1280.github.io/workbench-tools/rate/) |
+| — | WorkBench Pro (beta waitlist) | Early-access list for the subscription workbench that joins the free tools (planned 2027-04) | KO | [`/pro/`](https://usnam1280.github.io/workbench-tools/pro/) |
 
-현금·고정비·인건비·매출·목표 조달액을 넣으면 남은 런웨이와 **투자 미팅 시작 시한**을 역산하고, 목표 기업가치 기준 지분 희석을 계산합니다. 엔젤·시드 IR 준비도는 10문항 30초 진단으로 100점 환산합니다.
+## Paid products — 7 products + 1 bundle, via Polar.sh
 
-- **탭 1 · 런웨이·투자유치 역산 계산기**: 월 순소진, 런웨이 개월, 미팅→텀시트→입금(기본 6개월)을 뺀 미팅 시작 시한, 투자 유치 후 런웨이, 18개월 확보까지 부족액, 희석률·pre/post-money·희망 희석률을 지키는 최소 밸류
-- **탭 2 · 엔젤·시드 IR 30초 자가진단**: 1페이지 IR 7칸 + 경쟁·재무·조건 10문항 100점 → 준비도 점수, 보완 1·2·3순위와 바로 할 일
+Every product is an instant download after payment, no account and no subscription. All of them, with cover images and details, are on the English hub: <https://usnam1280.github.io/workbench-tools/en/>
 
-웹: <https://usnam1280.github.io/workbench-tools/ir/>
+| Product | Price | What's inside |
+|---|---|---|
+| [The AI Work Automation Prompt Toolkit](https://buy.polar.sh/polar_cl_qZ8ggMj7OofxHImYntz6IBe1JFewrzJYtRJvs4Onz93) | **$19** | 24 copy-paste prompts, 5 automation recipes, 12-point QA checklist — 22-page PDF + `prompts.txt` |
+| [The Startup IR One-Pager & 30 Investor Q&A Pack](https://buy.polar.sh/polar_cl_nlTcZTuGkjPrEwsXvLV1bwcpNvXgCjBBw8Pov0vxmd0) | **$24** | The seven boxes of a seed one-pager, ten-slide deck order, runway and unit economics, 30 investor questions with answer frames — 18-page PDF + Markdown templates |
+| [The Solo Founder Prompt & Automation Playbook](https://buy.polar.sh/polar_cl_hULlFyL7G5ToYPWe5ki1RoDB4C1YydUgNJ9il45zAUN) | **$19** | 20 prompts for marketing, sales and operations, 5 repeatable playbooks, a weekly loop — 15-page PDF + `prompts.txt` |
+| [WorkFocus Lo-fi Pack Vol.1](https://buy.polar.sh/polar_cl_Z3nfiJNdKHOqn9gY6W2bj9mLh7R1aQpTEBG1J45QoUe) | **$9** | 3 original instrumentals (7:51), 320 kbps MP3 + 44.1 kHz WAV, 1400×1400 cover, single-user commercial license |
+| [WorkFocus Lo-fi Pack Vol.2 — Winter Study](https://buy.polar.sh/polar_cl_CoRCXZu1up9s67Lb8LjTWNDVD0ojrf0IUWDTP4N4ZfC) | **$9** | 3 originals (7:46) — Frosted Window, Blanket & Books, Snowfall Study — with the same license |
+| [Solo Founder Automation Blueprint Pack — 5 Make + Notion OS](https://buy.polar.sh/polar_cl_OexUuPaAdGwHz2y7J4OsAo1t8qBujGaVD6cIM4IBPjD) | **$29** | 5 import-ready Make.com blueprints + 3 Notion databases as CSV + a 6-page quickstart |
+| [Weekly AI Search (GEO) Visibility Monitor](https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0) | **$19 / month** | A measured PDF every Monday: your domain and two competitors scored 0–100, all 18 machine-readable signals with points, and three ranked fixes with the minutes each takes. Cancel any time |
+| [Complete Founder & AI Automation Bundle](https://buy.polar.sh/polar_cl_HPUusWxiu6uRCerykZGOr4NTdJcEdMZcgVfBo3HiLoU) | **$49** | All three toolkits — 44 prompts, the investor pack and the solo playbooks — six files in one purchase (saves $13) |
 
-## 4호 도구 — 실무 AI 프롬프트 1분 생성기 & 자동화 준비도 진단 (`prompt/index.html`)
+## Apify actors — SEO & AI-search automation
 
-업무 유형(보고서·회의록·견적·제안서·마케팅 카피·엑셀·데이터)과 직무·말투·분량·출력 형식을 고르면 **역할·상황·출력 구조·품질 기준·금지 사항 10개 항목을 갖춘 프롬프트**가 바로 만들어집니다. 상황·숫자를 붙여 넣으면 그 내용이 반영되고, 복사하거나 .txt로 저장할 수 있습니다.
+| Actor | What it does | Price |
+|---|---|---|
+| [SEO & AI Search Readiness Checker](https://apify.com/techheallabs/website-seo-ai-search-checker) | Scores any URL 0–100 on on-page SEO and AI-search readiness: AI-bot rules in robots.txt, llms.txt, JSON-LD, meta tags, speed — plus a prioritized fix list | $0.02 per audit result |
+| [Sitemap Auditor — 404s, Redirects & Noindex URLs](https://apify.com/techheallabs/sitemap-indexability-auditor) | Checks every URL in a sitemap.xml for broken pages, redirect chains, `noindex`, canonical mismatches and robots.txt conflicts, with a site-wide health score | $7.00 / 1,000 results |
+| [LLMs.txt Generator + robots.txt AI Crawler Policy](https://apify.com/techheallabs/llms-txt-ai-policy-generator) | Scans a site's sitemap and writes `/llms.txt`, an AI-crawler policy for robots.txt and an AI usage policy — and reports what AI assistants currently see | $14.00 / 1,000 results |
 
-- **탭 1 · 프롬프트 1분 생성기**: 5개 유형 × 말투 5 · 분량 4 · 형식 6 조합, [확인 필요] 규칙으로 없는 수치 창작 방지, 프롬프트 잘 쓰는 5가지 규칙·유형별 보정법
-- **탭 2 · AI 자동화 준비도 30초 진단**: 8문항 100점 → 단계 판정, 항목별 막대, 가장 약한 2곳과 이번 주 할 일, 관련 프롬프트로 바로 이동
+## Chrome extensions
 
-웹: <https://usnam1280.github.io/workbench-tools/prompt/>
+| Extension | What it does |
+|---|---|
+| [WorkBench SEO & AI Search Checker](https://chromewebstore.google.com/detail/workbench-seo-ai-search-c/gknchchnefjddenhianhheaeiebbpaho) | One-click audit of the page you are on: 0–100 score, robots.txt AI-bot access, llms.txt, JSON-LD — client-side only |
+| [WorkBench Copy as AI Markdown](https://chromewebstore.google.com/detail/workbench-copy-as-ai-mark/khaegmplleeeemajnbalkklgopgdekkh) | Turns the page you are reading into clean Markdown plus a ready-to-paste prompt for ChatGPT or Claude. One click, no server |
 
-## 3호 도구 — 플랫폼 수수료 실수령 계산기 (`fee/index.html`)
+---
 
-같은 판매가를 크몽·스마트스토어·부크크·탈잉·프리미엄콘텐츠·Gumroad에 올렸을 때 건당 실수령액과 월 300만 원에 필요한 판매량을 공식 요율로 비교합니다.
+## 한국어 안내
 
-웹: <https://usnam1280.github.io/workbench-tools/fee/>
+### 무료 도구 (가입 없이 바로)
 
-## 6호 도구 — 영문 시급 역산 계산기 (`rate/index.html`)
+| 도구 | 무엇을 계산하나 | 링크 |
+|---|---|---|
+| 30초 숫자 점검 | 연 수입·경비 두 숫자로 5월 3.3% 원천징수 예상 환급·추가납부, 예비창업패키지 10쪽 사업계획서 준비도(8항목 100점) | <https://usnam1280.github.io/workbench-tools/> |
+| IR 런웨이·투자유치 역산 | 남은 런웨이, 투자 미팅 시작 시한, 투자 유치 후 런웨이, 목표 기업가치 기준 지분 희석 + 엔젤·시드 IR 10문항 진단 | <https://usnam1280.github.io/workbench-tools/ir/> |
+| 플랫폼 수수료 실수령 | 크몽·스마트스토어·부크크·탈잉·프리미엄콘텐츠·Gumroad 공식 수수료로 건당 실수령액과 월 300만 원에 필요한 판매량 | <https://usnam1280.github.io/workbench-tools/fee/> |
+| 실무 AI 프롬프트 1분 생성기 | 업무 유형·말투·분량을 고르면 역할·상황·출력 구조·품질 기준·금지 사항 10개 항목을 갖춘 프롬프트 생성 + 자동화 준비도 8문항 | <https://usnam1280.github.io/workbench-tools/prompt/> |
+| 영문 시급 역산 계산기 | 견적 시급 $50이 실제로 시간당 얼마인지(유료 비율·고정비·세금 적립 반영)와, 원하는 실수령을 위해 얼마를 견적해야 하는지 | <https://usnam1280.github.io/workbench-tools/rate/> |
+| WorkBench Pro 사전예약 | 무료 도구를 하나로 잇는 구독형 워크벤치(2027-04 출시 예정) 베타 대기 명단 | <https://usnam1280.github.io/workbench-tools/pro/> |
 
-Medium 4호 *Your $50 Hour Is Really $16*의 워터폴 공식을 그대로 계산하는 영문 인터랙티브 도구입니다. 견적 시급($50)·주당 근무시간(40h)·유료 비율(50%)·연 고정비($3,960)·세금 적립률(30%)을 넣으면 연 청구액 $48,000, 실제 원시 시급 $25.00, 고정비 차감 후 $22.94, **실수령 시급 $16.06**이 나오고, "시간당 $X를 손에 쥐려면 얼마를 견적해야 하나"를 역산합니다($25 net → $75.55 견적).
+### 유료 상품 (Polar.sh · 즉시 다운로드)
 
-- 슬라이더 + 숫자 직접 입력, 입력 즉시 카운트업 애니메이션·워터폴 바
-- 3줄 원장 표(연간/시간당), 견적 시급 6종 비교표, 계산식 4줄 공개, 결과 복사 버튼
-- 단일 HTML(외부 라이브러리·폰트·추적 없음), 다크 네이비 & 골드 테마, 모바일 반응형
+| 상품 | 가격 |
+|---|---|
+| AI 업무 자동화 프롬프트 툴킷 — 프롬프트 24 + 레시피 5 + 점검 12항목 (22쪽 PDF) | $19 |
+| 스타트업 IR 원페이저 & 투자자 예상질문 30 — 1페이지 7칸·10장 덱·30문항 (18쪽 PDF) | $24 |
+| 1인 창업자 프롬프트·자동화 플레이북 — 프롬프트 20 + 플레이북 5 (15쪽 PDF) | $19 |
+| WorkFocus Lo-fi 팩 Vol.1 — 3곡 7:51, MP3·WAV, 상업 라이선스 | $9 |
+| WorkFocus Lo-fi 팩 Vol.2 — Winter Study — 3곡 7:46 | $9 |
+| 1인 창업자 자동화 블루프린트 팩 — Make 시나리오 5 + Notion DB 3 + 6쪽 퀵스타트 | $29 |
+| 주간 AI 검색(GEO) 노출 모니터 — 매주 월요일 측정 리포트 구독 | $19 / 월 |
+| 3종 툴킷 번들 (개별 $62 → 절약 $13) | $49 |
 
-웹: <https://usnam1280.github.io/workbench-tools/rate/>
+구매·상세: <https://usnam1280.github.io/workbench-tools/en/>
 
-## 영문 판매 허브 — WorkBench Tools Toolkits (`en/index.html`)
+### 그 밖의 채널
 
-글로벌 구매자용 영문 판매 페이지입니다. PDF 툴킷 3종과 번들을 소개하고 **Polar.sh 공식 Checkout Link**로 바로 결제합니다(즉시 다운로드, 계정·구독 없음).
+- **Apify 액터 3종** — SEO·AI 검색 점검기, 사이트맵 감사기, llms.txt·AI 크롤러 정책 생성기: <https://apify.com/techheallabs>
+- **크롬 확장 2종** — SEO & AI Search Checker, Copy as AI Markdown (위 표의 링크)
+- **국내 상품** — 스마트스토어 <https://smartstore.naver.com/60plushub> · 블로그 <https://blog.naver.com/techheallabs> · 카페 <https://cafe.naver.com/techheallabs>
 
-- **1호 · The AI Work Automation Prompt Toolkit** — $19 · 24 프롬프트 + 레시피 5 + 점검 12항목 (22쪽 PDF + prompts.txt)
-- **2호 · The Startup IR One-Pager & 30 Investor Q&A Pack** — $24 · 1페이지 7칸·10장 덱·30문항 (18쪽 PDF + templates.md)
-- **3호 · The Solo Founder Prompt & Automation Playbook** — $19 · 20 프롬프트 + 플레이북 5 (15쪽 PDF + prompts.txt)
-- **번들 · Complete Founder & AI Automation Bundle** — $49 (개별 구매 $62, $13 절약)
+## 저장소 구조
 
-웹: <https://usnam1280.github.io/workbench-tools/en/> · 표지 이미지: `en/assets/` · 페이지는 단일 HTML + 로컬 이미지로, 외부 추적·외부 폰트 요청이 없습니다.
+```
+index.html      1호 · 3.3% 세금 환급 계산기 + 예비창업패키지 자가진단
+ir/             2호 · 런웨이·투자유치 역산 + IR 자가진단
+fee/            3호 · 플랫폼 수수료 실수령 계산기
+prompt/         4호 · AI 프롬프트 생성기 + 자동화 준비도 진단
+rate/           6호 · 영문 시급 역산 계산기
+en/             영문 판매 허브 (Polar.sh 상품 7종 + 번들)
+pro/            WorkBench Pro 베타 사전예약 (Google Forms 연동)
+privacy/        개인정보처리방침 (웹 도구·YouTube 업로드 앱)
+privacy-ext/    크롬 확장 개인정보처리방침
+llms.txt        AI 검색·답변 엔진용 사이트 요약
+robots.txt      크롤러 허용 정책 + Sitemap 경로
+sitemap.xml     색인 대상 페이지 목록
+```
 
-## WorkBench Pro — 베타 사전예약 랜딩 (`pro/index.html`)
+- 각 도구는 HTML 파일 하나로 동작합니다. 내려받아 브라우저로 열어도 되고, 입력값은 서버로 전송되지 않습니다.
+- 계산 결과는 참고용 추정치입니다. 세금 신고 전 실제 공제·경비 처리는 세무 전문가 확인을, 투자 조건·지분 희석은 계약 전 전문가 확인을 권합니다.
 
-무료 도구 4종을 하나로 잇는 구독형 워크벤치 **WorkBench Pro(2027-04 출시 예정)** 의 사전예약 페이지입니다. 히어로·무료 도구 대비표·핵심 기능 4가지·요금제 티저(Pro 19,900원/월, 팀 플랜 99,000원/월)·FAQ로 구성되고, 사전예약 CTA는 실제 **Google Forms**(‘WorkBench Pro 베타 사전예약’, usnam1280@gmail.com 계정)로 연결됩니다. 폼 생성일 2026-12-11, 응답은 Forms 응답 탭에 쌓입니다.
-
-- 응답자 링크: <https://docs.google.com/forms/d/e/1FAIpQLSe04GnkKXl2tq4euEBo4GH8Vn-87XBM6S2K7FALob9298tcoQ/viewform>
-- 편집 링크: <https://docs.google.com/forms/d/1zsElyysEyo4iQDDIzQ-ga3Z6ywPaoobuiNhBmYUHegI/edit>
-- 문항: 이메일(필수) · 사업 형태(필수) · 가장 필요한 기능(필수, 복수) · 바라는 점(선택)
-
-웹: <https://usnam1280.github.io/workbench-tools/pro/>
-
-## 쓰는 방법
-
-- 파일: 각 도구는 HTML 파일 하나로 동작합니다. 내려받아 브라우저로 열어도 됩니다(외부 요청·추적 없음, 입력값은 서버로 전송되지 않습니다).
-
-## 참고
-
-- 계산 결과는 참고용 추정치입니다. 세금 신고 전 실제 공제·경비 처리는 세무 전문가 확인을 권하고, 투자 조건·지분 희석은 계약 전 전문가 확인을 권합니다.
-- 문의·제작 요청: 블로그 <https://blog.naver.com/techheallabs> · 카페 <https://cafe.naver.com/techheallabs>
-
-Copyright © 2026 techheallabs
+Copyright © 2026 TechHeal Labs · 테크힐랩스
