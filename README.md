@@ -22,6 +22,7 @@ Free, no-signup calculators and diagnostics for freelancers, solo founders and e
 | 3 | 플랫폼 수수료 실수령 계산기 | Per-sale take-home and the monthly volume needed for ₩3M across 크몽 · 스마트스토어 · 부크크 · 탈잉 · 네이버 프리미엄콘텐츠 · Gumroad, using each platform's official fees | KO | [`/fee/`](https://usnam1280.github.io/workbench-tools/fee/) |
 | 4 | 실무 AI 프롬프트 1분 생성기 | Ten-part structured prompts (role, context, output, quality bar, prohibitions) for 5 work types, plus an 8-question AI-automation readiness check | KO | [`/prompt/`](https://usnam1280.github.io/workbench-tools/prompt/) |
 | 5 | Freelance Real Hourly Rate Calculator | A $50/hr quote is not $50/hr in your pocket: utilization, fixed costs and tax reserve turn it into the true take-home rate — and back-solve the rate to quote for the net you want | EN | [`/rate/`](https://usnam1280.github.io/workbench-tools/rate/) |
+| 6 | 외주 견적 마진 역산 계산기 | Back-solve the quote from a target take-home: withholding tax, platform fee, VAT mode and revision buffer included, with billable hourly rate and a deposit/milestone/final split. Plus a 6-question quote-and-contract risk check that generates 4 copy-ready standard terms | KO | [`/quote/`](https://usnam1280.github.io/workbench-tools/quote/) |
 | — | WorkBench Pro (beta waitlist) | Early-access list for the subscription workbench that joins the free tools (planned 2027-04) | KO | [`/pro/`](https://usnam1280.github.io/workbench-tools/pro/) |
 
 ## Paid products — 7 products + 1 bundle, via Polar.sh
@@ -67,6 +68,7 @@ Every product is an instant download after payment, no account and no subscripti
 | 플랫폼 수수료 실수령 | 크몽·스마트스토어·부크크·탈잉·프리미엄콘텐츠·Gumroad 공식 수수료로 건당 실수령액과 월 300만 원에 필요한 판매량 | <https://usnam1280.github.io/workbench-tools/fee/> |
 | 실무 AI 프롬프트 1분 생성기 | 업무 유형·말투·분량을 고르면 역할·상황·출력 구조·품질 기준·금지 사항 10개 항목을 갖춘 프롬프트 생성 + 자동화 준비도 8문항 | <https://usnam1280.github.io/workbench-tools/prompt/> |
 | 영문 시급 역산 계산기 | 견적 시급 $50이 실제로 시간당 얼마인지(유료 비율·고정비·세금 적립 반영)와, 원하는 실수령을 위해 얼마를 견적해야 하는지 | <https://usnam1280.github.io/workbench-tools/rate/> |
+| 외주 견적 마진 역산 | 목표 실수령액에서 역산한 제안 견적가·청구 시간당 단가·선금/중도금/잔금 분할액(원천징수·플랫폼 수수료·부가세·수정 여유 반영) + 견적서 미수금 리스크 6문항과 표준 조건 4줄 | <https://usnam1280.github.io/workbench-tools/quote/> |
 | WorkBench Pro 사전예약 | 무료 도구를 하나로 잇는 구독형 워크벤치(2027-04 출시 예정) 베타 대기 명단 | <https://usnam1280.github.io/workbench-tools/pro/> |
 
 ### 유료 상품 (Polar.sh · 즉시 다운로드)
@@ -98,6 +100,7 @@ ir/             2호 · 런웨이·투자유치 역산 + IR 자가진단
 fee/            3호 · 플랫폼 수수료 실수령 계산기
 prompt/         4호 · AI 프롬프트 생성기 + 자동화 준비도 진단
 rate/           6호 · 영문 시급 역산 계산기
+quote/          7호 · 견적 마진 역산 + 미수금 리스크 체크
 en/             영문 판매 허브 (Polar.sh 상품 7종 + 번들)
 pro/            WorkBench Pro 베타 사전예약 (Google Forms 연동)
 privacy/        개인정보처리방침 (웹 도구·YouTube 업로드 앱)

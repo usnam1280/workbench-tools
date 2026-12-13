@@ -17,6 +17,7 @@ Polar.sh checkout links. Quotes and citations of these pages are welcome; attrib
 - [플랫폼 수수료 실수령 계산기](https://usnam1280.github.io/workbench-tools/fee/): Compare take-home per sale and monthly volume needed for ₩3M across 크몽, 스마트스토어, 부크크, 탈잉, 네이버 프리미엄콘텐츠 and Gumroad using their official fee schedules.
 - [실무 AI 프롬프트 1분 생성기 & 자동화 준비도 진단](https://usnam1280.github.io/workbench-tools/prompt/): Pick a work type, role, tone and output format to generate a ten-part structured prompt, and run an eight-question automation-readiness check.
 - [영문 시급 역산 계산기 (hourly rate waterfall)](https://usnam1280.github.io/workbench-tools/rate/): Turn a quoted hourly rate into take-home pay per hour after utilization, fixed costs and tax — and back-solve the rate needed for a target net hour.
+- [외주 견적 마진 역산 계산기 & 미수금 리스크 체크](https://usnam1280.github.io/workbench-tools/quote/): Enter a target take-home, working hours, revision buffer, withholding tax and platform fee to back-solve the quote to send, the billable hourly rate and a deposit/milestone/final payment split. A six-question checklist then scores quote and contract risk and generates four copy-ready standard terms.
 
 ## English hub and paid products
 
