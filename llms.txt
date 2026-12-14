@@ -27,6 +27,7 @@ Polar.sh checkout links. Quotes and citations of these pages are welcome; attrib
 
 ## Optional
 
+- [Write-up — Why AI crawlers skip your site (Dev.to)](https://dev.to/techheallabs/why-ai-crawlers-skip-your-site-82-100-on-an-18-check-audit-and-the-json-ld-bug-that-mattered-12pb): How these tools scored this site 82, then 88, then 100 on the same 18 checks, and the Schema.org `Organization.url` bug that made a JSON-LD block ineligible for rich results.
 - [Sitemap](https://usnam1280.github.io/workbench-tools/sitemap.xml)
 - [Privacy policy](https://usnam1280.github.io/workbench-tools/privacy/)
 - [Chrome extension privacy policy](https://usnam1280.github.io/workbench-tools/privacy-ext/)

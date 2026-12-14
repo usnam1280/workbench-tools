@@ -40,6 +40,10 @@ Every product is an instant download after payment, no account and no subscripti
 | [Weekly AI Search (GEO) Visibility Monitor](https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0) | **$19 / month** | A measured PDF every Monday: your domain and two competitors scored 0–100, all 18 machine-readable signals with points, and three ranked fixes with the minutes each takes. Cancel any time |
 | [Complete Founder & AI Automation Bundle](https://buy.polar.sh/polar_cl_HPUusWxiu6uRCerykZGOr4NTdJcEdMZcgVfBo3HiLoU) | **$49** | All three toolkits — 44 prompts, the investor pack and the solo playbooks — six files in one purchase (saves $13) |
 
+## Articles — measured write-ups
+
+- [Why AI crawlers skip your site: from 82 to 100 on an 18-check audit, and the JSON-LD bug that mattered more](https://dev.to/techheallabs/why-ai-crawlers-skip-your-site-82-100-on-an-18-check-audit-and-the-json-ld-bug-that-mattered-12pb) — Dev.to, 2026-12-14: the same 18 checks these tools run, turned on my own page. Why `robots.txt` and `llms.txt` are read from the origin root and not the page path, and the missing `Organization.url` that made an otherwise valid JSON-LD block ineligible.
+
 ## Apify actors — SEO & AI-search automation
 
 | Actor | What it does | Price |
@@ -92,6 +96,7 @@ Every product is an instant download after payment, no account and no subscripti
 - **Apify 액터 4종** — SEO·AI 검색 점검기, 사이트맵 감사기, llms.txt·AI 크롤러 정책 생성기, Schema.org·JSON-LD 리치 결과 감사기: <https://apify.com/techheallabs>
 - **크롬 확장 2종** — SEO & AI Search Checker, Copy as AI Markdown (위 표의 링크)
 - **국내 상품** — 스마트스토어 <https://smartstore.naver.com/60plushub> · 블로그 <https://blog.naver.com/techheallabs> · 카페 <https://cafe.naver.com/techheallabs>
+- **Dev.to 영문 기술글** — 「Why AI crawlers skip your site」 (82 → 88 → 100점 실측기와 JSON-LD `Organization.url` 버그): <https://dev.to/techheallabs/why-ai-crawlers-skip-your-site-82-100-on-an-18-check-audit-and-the-json-ld-bug-that-mattered-12pb>
 
 ## 저장소 구조
 
