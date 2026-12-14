@@ -47,6 +47,7 @@ Every product is an instant download after payment, no account and no subscripti
 | [SEO & AI Search Readiness Checker](https://apify.com/techheallabs/website-seo-ai-search-checker) | Scores any URL 0–100 on on-page SEO and AI-search readiness: AI-bot rules in robots.txt, llms.txt, JSON-LD, meta tags, speed — plus a prioritized fix list | $0.02 per audit result |
 | [Sitemap Auditor — 404s, Redirects & Noindex URLs](https://apify.com/techheallabs/sitemap-indexability-auditor) | Checks every URL in a sitemap.xml for broken pages, redirect chains, `noindex`, canonical mismatches and robots.txt conflicts, with a site-wide health score | $7.00 / 1,000 results |
 | [LLMs.txt Generator + robots.txt AI Crawler Policy](https://apify.com/techheallabs/llms-txt-ai-policy-generator) | Scans a site's sitemap and writes `/llms.txt`, an AI-crawler policy for robots.txt and an AI usage policy — and reports what AI assistants currently see | $14.00 / 1,000 results |
+| [Schema.org & JSON-LD Rich Result Auditor](https://apify.com/techheallabs/schema-jsonld-rich-result-auditor) | Audits Schema.org structured data, detects missing rich snippet properties for Google/Bing, validates JSON-LD syntax, and generates ready-to-copy patch code with AI extraction scores | $0.02 per audit result · from $14.00 / 1,000 results |
 
 ## Chrome extensions
 
@@ -88,7 +89,7 @@ Every product is an instant download after payment, no account and no subscripti
 
 ### 그 밖의 채널
 
-- **Apify 액터 3종** — SEO·AI 검색 점검기, 사이트맵 감사기, llms.txt·AI 크롤러 정책 생성기: <https://apify.com/techheallabs>
+- **Apify 액터 4종** — SEO·AI 검색 점검기, 사이트맵 감사기, llms.txt·AI 크롤러 정책 생성기, Schema.org·JSON-LD 리치 결과 감사기: <https://apify.com/techheallabs>
 - **크롬 확장 2종** — SEO & AI Search Checker, Copy as AI Markdown (위 표의 링크)
 - **국내 상품** — 스마트스토어 <https://smartstore.naver.com/60plushub> · 블로그 <https://blog.naver.com/techheallabs> · 카페 <https://cafe.naver.com/techheallabs>
 
