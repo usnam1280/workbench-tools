@@ -167,6 +167,16 @@
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px}
   footer a{color:var(--ink-2);text-decoration:none;margin-right:14px}
   .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  /* ---------- 결과 직결 CTA (2026-12-14) ---------- */
+  .rescta{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;background:var(--gold-soft,#FBF1DA);border:1px solid rgba(217,164,65,.42);border-left:3px solid var(--gold,#D9A441);border-radius:13px}
+  .rescta .txt{flex:1 1 320px;min-width:0;margin:0;font-size:13px;line-height:1.6;color:var(--ink-2,#3C465C)}
+  .rescta .txt b{color:var(--navy,#1A2A4A);font-weight:800}
+  .rescta .acts{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+  .rescta a{display:inline-block;background:var(--navy,#1A2A4A);color:#fff;text-decoration:none;font-size:13px;font-weight:800;padding:10px 15px;border-radius:11px;line-height:1.35;white-space:nowrap}
+  .rescta a:hover{filter:brightness(1.1)}
+  .rescta a.line{background:#fff;color:var(--navy,#1A2A4A);border:1px solid #D9C89E;font-weight:700}
+  .rescta a em{font-style:normal;color:#F3CD86}
+  @media(max-width:560px){.rescta .acts{width:100%}.rescta a{flex:1 1 auto;text-align:center;white-space:normal}}
 </style>
 </head>
 <body>
@@ -304,6 +314,11 @@
         </div>
       </div>
       <pre class="prompt" id="prompt-out" tabindex="0" aria-label="생성된 프롬프트"></pre>
+    </div>
+
+    <div class="rescta">
+      <p class="txt"><b>이 프롬프트를 우리 회사 용어·양식으로</b> — 반복 업무 1개를 진단해 전용 프롬프트 5종 + 복붙 매뉴얼로 세팅해 드립니다. 29,000원~</p>
+      <div class="acts"><a href="https://kmong.com/gig/907682" target="_blank" rel="noopener">크몽에서 1:1 세팅 의뢰 <em>→</em></a></div>
     </div>
 
     <div class="why" id="why">

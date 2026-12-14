@@ -132,6 +132,16 @@
   .bundle2{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:start}
   .bundle2 .col{display:flex;flex-direction:column;min-width:0}
   @media(max-width:820px){.bundle2{grid-template-columns:1fr;gap:18px}}
+  /* ---------- result-adjacent CTA (2026-12-14) ---------- */
+  .rescta{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:20px;padding:13px 15px;background:var(--gold-soft,#FBF1DA);border:1px solid rgba(217,164,65,.42);border-left:3px solid var(--gold,#D9A441);border-radius:13px}
+  .rescta .txt{flex:1 1 320px;min-width:0;margin:0;font-size:13px;line-height:1.6;color:var(--ink-2,#3C465C)}
+  .rescta .txt b{color:var(--navy,#1A2A4A);font-weight:800}
+  .rescta .acts{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+  .rescta a{display:inline-block;background:var(--navy,#1A2A4A);color:#fff;text-decoration:none;font-size:13px;font-weight:800;padding:10px 15px;border-radius:11px;line-height:1.35;white-space:nowrap}
+  .rescta a:hover{filter:brightness(1.1)}
+  .rescta a.line{background:#fff;color:var(--navy,#1A2A4A);border:1px solid #D9C89E;font-weight:700}
+  .rescta a em{font-style:normal;color:#F3CD86}
+  @media(max-width:560px){.rescta .acts{width:100%}.rescta a{flex:1 1 auto;text-align:center;white-space:normal}}
 </style>
 </head>
 <body>
@@ -394,6 +404,15 @@
         </div>
       </article>
 
+    </div>
+
+    <!-- result-adjacent CTA (2026-12-14) -->
+    <div class="rescta">
+      <p class="txt"><b>You have the price list — now the weekly part.</b> The two things buyers ask for next: a measured AI-search report every Monday, and the Make + Notion pack that stops the admin work.</p>
+      <div class="acts">
+        <a href="https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0" target="_blank" rel="noopener">GEO report — $19/mo <em>→</em></a>
+        <a class="line" href="https://buy.polar.sh/polar_cl_OexUuPaAdGwHz2y7J4OsAo1t8qBujGaVD6cIM4IBPjD" target="_blank" rel="noopener">Make + Notion pack — $29</a>
+      </div>
     </div>
   </section>
 

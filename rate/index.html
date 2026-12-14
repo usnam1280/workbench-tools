@@ -246,6 +246,16 @@
   .copybtn{background:transparent;border:1px solid var(--line);color:var(--text-2);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
   .copybtn:hover{background:rgba(255,255,255,.06)}
   .copied{color:var(--mint);font-size:12px;margin-left:8px}
+  /* ---------- result-adjacent CTA (2026-12-14) ---------- */
+  .rescta{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:16px;padding:13px 15px;border-radius:13px;background:rgba(217,164,65,.12);border:1px solid rgba(217,164,65,.42);border-left:3px solid var(--gold,#D9A441)}
+  .rescta .txt{flex:1 1 320px;min-width:0;margin:0;font-size:13px;line-height:1.6;color:var(--text-2,#C3CFE3)}
+  .rescta .txt b{color:#fff;font-weight:800}
+  .rescta .acts{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+  .rescta a{display:inline-block;background:var(--gold-2,#D9A441);color:#241802;text-decoration:none;font-size:13px;font-weight:900;padding:10px 15px;border-radius:11px;line-height:1.35;white-space:nowrap}
+  .rescta a:hover{filter:brightness(1.06)}
+  .rescta a.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:700}
+  .rescta a em{font-style:normal;color:#5A3E0B}
+  @media(max-width:560px){.rescta .acts{width:100%}.rescta a{flex:1 1 auto;text-align:center;white-space:normal}}
 </style>
 </head>
 <body>
@@ -436,6 +446,15 @@
           <span class="v" id="rev-quote">$75.55</span><span class="u">/ hr billable</span>
         </div>
         <p class="rev-note" id="rev-note">That is <b>$1,511</b> billed a week at your 20 billable hours, or <b>$78,342</b> a year — and it is the honest version of the same job your $50 quote describes.</p>
+      </div>
+
+      <!-- result-adjacent CTA (2026-12-14) -->
+      <div class="rescta">
+        <p class="txt"><b>That rate only holds if the week behind it stops leaking.</b> Two things do the work: the $29 Make + Notion pack, and the $19/mo AI-search report that keeps the site findable.</p>
+        <div class="acts">
+          <a href="https://buy.polar.sh/polar_cl_OexUuPaAdGwHz2y7J4OsAo1t8qBujGaVD6cIM4IBPjD" target="_blank" rel="noopener">Make + Notion pack — $29 <em>→</em></a>
+          <a class="line" href="https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0" target="_blank" rel="noopener">GEO report — $19/mo</a>
+        </div>
       </div>
 
     </div>
