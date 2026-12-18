@@ -25,7 +25,7 @@ Free, no-signup calculators and diagnostics for freelancers, solo founders and e
 | 6 | 외주 견적 마진 역산 계산기 | Back-solve the quote from a target take-home: withholding tax, platform fee, VAT mode and revision buffer included, with billable hourly rate and a deposit/milestone/final split. Plus a 6-question quote-and-contract risk check that generates 4 copy-ready standard terms | KO | [`/quote/`](https://usnam1280.github.io/workbench-tools/quote/) |
 | — | WorkBench Pro (beta waitlist) | Early-access list for the subscription workbench that joins the free tools (planned 2027-04) | KO | [`/pro/`](https://usnam1280.github.io/workbench-tools/pro/) |
 
-## Paid products — 7 products + 1 bundle, via Polar.sh
+## Paid products — 8 products + 1 bundle, via Polar.sh
 
 Every product is an instant download after payment, no account and no subscription. All of them, with cover images and details, are on the English hub: <https://usnam1280.github.io/workbench-tools/en/>
 
@@ -38,6 +38,7 @@ Every product is an instant download after payment, no account and no subscripti
 | [WorkFocus Lo-fi Pack Vol.2 — Winter Study](https://buy.polar.sh/polar_cl_CoRCXZu1up9s67Lb8LjTWNDVD0ojrf0IUWDTP4N4ZfC) | **$9** | 3 originals (7:46) — Frosted Window, Blanket & Books, Snowfall Study — with the same license |
 | [Solo Founder Automation Blueprint Pack — 5 Make + Notion OS](https://buy.polar.sh/polar_cl_OexUuPaAdGwHz2y7J4OsAo1t8qBujGaVD6cIM4IBPjD) | **$29** | 5 import-ready Make.com blueprints + 3 Notion databases as CSV + a 6-page quickstart |
 | [Weekly AI Search (GEO) Visibility Monitor](https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0) | **$19 / month** | A measured PDF every Monday: your domain and two competitors scored 0–100, all 18 machine-readable signals with points, and three ranked fixes with the minutes each takes. Cancel any time |
+| [AI Agent 15-Minute Self-Diagnosis Kit — 20-Question Scorecard](https://buy.polar.sh/polar_cl_ZNeNaz8XqMVu2qo63flEbZEOgaB5nxtd7NGra41jfca) | **$19** | 11-page English PDF: 20-question scorecard across five control areas, four risk tiers with a cap rule, tier-by-tier prescriptions, 5 copy-paste templates and a 20-point pre-flight checklist. Free 10-question check on [Agent Guardian](https://usnam1280.github.io/agent-guardian/) |
 | [Complete Founder & AI Automation Bundle](https://buy.polar.sh/polar_cl_HPUusWxiu6uRCerykZGOr4NTdJcEdMZcgVfBo3HiLoU) | **$49** | All three toolkits — 44 prompts, the investor pack and the solo playbooks — six files in one purchase (saves $13) |
 
 ## Articles — measured write-ups

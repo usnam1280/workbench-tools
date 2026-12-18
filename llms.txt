@@ -21,8 +21,9 @@ Polar.sh checkout links. Quotes and citations of these pages are welcome; attrib
 
 ## English hub and paid products
 
-- [WorkBench Tools — English sales hub](https://usnam1280.github.io/workbench-tools/en/): All paid products in one page: the AI work-automation prompt toolkit ($19), the startup IR one-pager with 30 investor Q&As ($24), the solo founder prompt and automation playbook ($19), the founder automation blueprint pack ($29), the complete bundle ($49), and lo-fi focus packs ($9). Instant download through Polar.sh.
+- [WorkBench Tools — English sales hub](https://usnam1280.github.io/workbench-tools/en/): All paid products in one page: the AI work-automation prompt toolkit ($19), the startup IR one-pager with 30 investor Q&As ($24), the solo founder prompt and automation playbook ($19), the founder automation blueprint pack ($29), the AI agent 15-minute self-diagnosis kit ($19), the complete bundle ($49), and lo-fi focus packs ($9). Instant download through Polar.sh.
 - [Weekly AI Search (GEO) Visibility Monitor — $19 / month](https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0): A measured PDF every Monday: your domain and two competitors scored 0–100 on the machine-readable signals AI engines read (llms.txt, robots.txt, sitemap, Schema.org JSON-LD, crawler access), all 18 checks with points, and three ranked fixes with the minutes each takes.
+- [AI Agent 15-Minute Self-Diagnosis Kit — $19 one-time](https://buy.polar.sh/polar_cl_ZNeNaz8XqMVu2qo63flEbZEOgaB5nxtd7NGra41jfca): An 11-page English PDF: a 20-question scorecard across five control areas (goal metrics, human approval boundary, rollback and manual switch, spend cap and stop rules, weekly review), four risk tiers with a cap rule, tier-by-tier prescriptions, five copy-paste templates and a 20-point pre-flight checklist. A free 10-question browser self-check is at https://usnam1280.github.io/agent-guardian/.
 - [WorkBench Pro — beta waitlist](https://usnam1280.github.io/workbench-tools/pro/): Early-access list for the paid WorkBench Pro tools.
 
 ## Optional
