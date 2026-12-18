@@ -108,6 +108,7 @@ fee/            3호 · 플랫폼 수수료 실수령 계산기
 prompt/         4호 · AI 프롬프트 생성기 + 자동화 준비도 진단
 rate/           6호 · 영문 시급 역산 계산기
 quote/          7호 · 견적 마진 역산 + 미수금 리스크 체크
+geo/            8호 · AI 검색(GEO) 1분 자가점검 (8문항 · 100점 · 먼저 고칠 3가지)
 en/             영문 판매 허브 (Polar.sh 상품 7종 + 번들)
 pro/            WorkBench Pro 베타 사전예약 (Google Forms 연동)
 privacy/        개인정보처리방침 (웹 도구·YouTube 업로드 앱)

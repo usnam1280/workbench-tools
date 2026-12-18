@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 검색(GEO) 1분 자가점검 — ChatGPT·Perplexity가 우리 회사를 읽는 구조 8문항 | 실무 도구함</title>
+<meta name="description" content="8문항을 클릭하면 1분 안에 끝나는 무료 AI 검색(GEO) 자가점검. ChatGPT·Perplexity·Google AI가 우리 회사 페이지를 읽고 인용할 때 보는 구조(크롤러 허용·llms.txt·첫 화면 1줄 소개·구체적 근거·최신 정보·Schema.org JSON-LD·문의 링크·인용 가능한 본문)를 100점 만점으로 확인하고, 가장 먼저 고칠 3가지를 받아 보세요. 가입 없이 무료, 답변은 브라우저 밖으로 나가지 않습니다.">
+<meta name="keywords" content="GEO, AI 검색 최적화, ChatGPT 인용, Perplexity, llms.txt, JSON-LD, 구조화 데이터, AI 검색 점검, 무료 자가진단">
+<meta name="theme-color" content="#1A2A4A">
+<meta property="og:title" content="AI 검색(GEO) 1분 자가점검 — 8문항으로 확인하는 AI 검색 준비도">
+<meta property="og:description" content="AI 검색엔진이 우리 회사 페이지를 읽을 때 보는 8가지 구조를 1분 안에 점검하고, 가장 먼저 고칠 3가지를 받아 보세요. 무료.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://usnam1280.github.io/workbench-tools/geo/">
+<style>
+  :root{
+    --navy:#1A2A4A; --navy-2:#12203A; --navy-3:#243A63;
+    --gold:#D9A441; --gold-deep:#9B6E13; --gold-soft:#FBF1DA;
+    --green:#1E9E63; --green-deep:#157A4B; --green-soft:#E8F6EF;
+    --red:#C2410C; --red-soft:#FDEEE6;
+    --ink:#182033; --ink-2:#3C465C; --muted:#6B7488;
+    --line:#E3E8F1; --line-2:#EDF1F7; --bg:#F4F6FA; --card:#fff;
+    --radius:20px; --shadow:0 12px 34px rgba(19,34,62,.09); --shadow-sm:0 2px 10px rgba(19,34,62,.06);
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,Consolas,"Nanum Gothic Coding",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.hero{position:relative;color:#fff;overflow:hidden;padding:26px 0 52px;
+    background:radial-gradient(900px 420px at 82% -10%,rgba(217,164,65,.22),transparent 62%),
+               radial-gradient(720px 380px at 4% 110%,rgba(46,110,196,.35),transparent 60%),
+               linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);}
+  .brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;color:#fff}
+  .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gold);color:#1A2A4A;font-weight:800;font-size:12px;letter-spacing:.5px}
+  .navlinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .navlink{font-size:13px;color:#dfe7f5;text-decoration:none;border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px}
+  .navlink:hover{background:rgba(255,255,255,.12)}
+  .free-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#f6e6c3;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.12);padding:5px 11px;border-radius:999px}
+  .free-badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+  h1{font-size:clamp(25px,4.4vw,38px);line-height:1.28;margin:0 0 12px;letter-spacing:-.5px;font-weight:800}
+  h1 b{color:var(--gold)}
+  .lede{margin:0;color:#cfd9ea;font-size:clamp(14.5px,2vw,16.5px);max-width:680px}
+  .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:#b9c7de}
+  .hero-meta span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
+  main{padding:0 0 64px}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,30px);margin-top:-32px;position:relative;z-index:3}
+  h2{font-size:clamp(19px,2.6vw,23px);margin:44px 0 8px;letter-spacing:-.3px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--ink)}
+  p{margin:8px 0}
+  p.note{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+  .fineprint{font-size:12px;color:var(--muted);line-height:1.7}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .step{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);background:#F7F9FD;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px}
+  .step b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-size:11px}
+  .btn{display:inline-block;background:var(--gold);color:#1A2A4A;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:12px;font-size:14.5px;border:none;cursor:pointer;line-height:1.4}
+  .btn:hover{filter:brightness(.97)}
+  .btn.small{padding:7px 13px;font-size:13px;border-radius:10px}
+  .btn.line{background:#fff;color:var(--navy);border:1px solid #C9D3E4;font-weight:700}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:700}
+  .cta{margin-top:34px;background:linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:var(--radius);padding:clamp(20px,3vw,30px)}
+  .cta h3{color:#fff;margin:0 0 8px;font-size:19px}
+  .cta p{color:#cfd9ea;margin:0 0 16px;font-size:14.5px}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+  summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--navy)}
+  details p,details li{font-size:14px;color:var(--ink-2)}
+  details ul{margin:8px 0 0;padding-left:20px}
+  details li{margin:3px 0}
+  .rules{display:grid;gap:10px;margin-top:14px}
+  .rule{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .rule .rn{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800;font-size:12px}
+  .rule b{display:block;font-size:14.5px;margin-bottom:2px}
+  .rule p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  /* ---------- 자가점검 ---------- */
+  .qwrap{display:grid;gap:12px;margin-top:16px}
+  .q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .q.done{border-color:#CBEBDA;background:#FCFFFD}
+  .qhead{display:flex;gap:10px;align-items:flex-start}
+  .qno{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:#F1F5FB;color:var(--navy);display:grid;place-items:center;font-size:11.5px;font-weight:800}
+  .q.done .qno{background:var(--green-soft);color:var(--green-deep)}
+  .qtxt{flex:1;min-width:0}
+  .qtxt strong{display:block;font-size:14.5px;line-height:1.5;letter-spacing:-.01em}
+  .qtxt .hint{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+  .qtxt .dim{display:inline-block;font-size:11px;font-weight:800;color:var(--navy-3);background:#EEF3FB;border-radius:999px;padding:1px 8px;margin-bottom:4px}
+  .seg{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .seg button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+  .seg button:hover{border-color:#C9D3E4}
+  .seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  .report{margin-top:18px;border-top:1px solid var(--line-2);padding-top:18px}
+  .scoreline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .scoreline .k{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .scoreline .v{font-size:clamp(34px,7vw,48px);font-weight:800;letter-spacing:-1.5px;color:var(--navy);line-height:1}
+  .scoreline .v small{font-size:15px;font-weight:700;letter-spacing:0;color:var(--muted)}
+  .band{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 11px;background:var(--gold-soft);color:var(--gold-deep)}
+  .band.s0{background:#FDEBE7;color:#B23A17}
+  .band.s1{background:var(--gold-soft);color:var(--gold-deep)}
+  .band.s2{background:var(--green-soft);color:var(--green-deep)}
+  .bars{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:16px}
+  @media(max-width:720px){.bars{grid-template-columns:1fr}}
+  .bar{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+  .bar .track{grid-column:1;height:8px;border-radius:999px;background:#EDF1F7;overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px;background:var(--navy-3);transition:width .25s}
+  .bar.low .fill{background:var(--red)}
+  .bar .val{grid-column:2;grid-row:1 / span 2;text-align:right;font-weight:800;color:var(--navy);font-size:12px}
+  .bar .nm{grid-column:1;grid-row:1;display:flex;justify-content:space-between;gap:8px}
+  .nextcards{display:grid;gap:10px;margin-top:16px}
+  .next{background:#FFFDF7;border:1px solid #F0E2C4;border-radius:14px;padding:13px 15px}
+  .next .t{font-size:12px;font-weight:800;color:var(--gold-deep)}
+  .next b{display:block;font-size:14.5px;margin:2px 0 4px}
+  .next p{margin:0 0 6px;font-size:13.5px;color:var(--ink-2)}
+  .next .how{margin:8px 0 0;background:#F7F9FD;border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--ink-2);line-height:1.6;font-family:var(--mono);white-space:pre-wrap;word-break:break-word}
+  .next .mins{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--ink-2);text-decoration:none;margin-right:14px}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  /* ---------- 결과 직결 CTA ---------- */
+  .rescta{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;background:var(--gold-soft,#FBF1DA);border:1px solid rgba(217,164,65,.42);border-left:3px solid var(--gold,#D9A441);border-radius:13px}
+  .rescta .txt{flex:1 1 320px;min-width:0;margin:0;font-size:13px;line-height:1.6;color:var(--ink-2,#3C465C)}
+  .rescta .txt b{color:var(--navy,#1A2A4A);font-weight:800}
+  .rescta .acts{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+  .rescta a{display:inline-block;background:var(--navy,#1A2A4A);color:#fff;text-decoration:none;font-size:13px;font-weight:800;padding:10px 15px;border-radius:11px;line-height:1.35}
+  .rescta a:hover{filter:brightness(1.1)}
+  .rescta a.line{background:#fff;color:var(--navy,#1A2A4A);border:1px solid #D9C89E;font-weight:700}
+  .rescta a em{font-style:normal;color:#F3CD86}
+  @media(max-width:560px){.rescta .acts{width:100%}.rescta a{flex:1 1 auto;text-align:center}}
+</style>
+</head>
+<body>
+<!-- 상호 홍보 배너: Agent Guardian 무료 자가진단 (문의 집계용 UTM) -->
+<aside class="agbar" aria-label="Agent Guardian 무료 자가진단 안내">
+  <style>
+    .agbar{background:#0b1220;border-bottom:1px solid rgba(45,212,191,.38);color:#eef2f8}
+    .agbar-in{max-width:1120px;margin:0 auto;padding:9px 20px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:13px;line-height:1.5}
+    .agbar-tag{display:inline-flex;align-items:center;gap:7px;font-weight:800;letter-spacing:.06em;font-size:11px;color:#2dd4bf;border:1px solid rgba(45,212,191,.45);border-radius:999px;padding:3px 9px;white-space:nowrap;text-transform:uppercase}
+    .agbar-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#2dd4bf}
+    .agbar p{margin:0;flex:1 1 240px;min-width:0;color:#b9c5d6;font-size:13px}
+    .agbar p b{color:#fff;font-weight:700}
+    .agbar-go{flex:0 0 auto;margin-left:auto;text-decoration:none;font-weight:800;color:#04211c;background:#2dd4bf;border-radius:999px;padding:6px 14px;font-size:12.5px;white-space:nowrap}
+    .agbar-go:hover{background:#5fe3d1}
+    @media(max-width:640px){.agbar-in{padding:8px 16px}.agbar-go{margin-left:0}}
+  </style>
+  <div class="agbar-in">
+    <span class="agbar-tag">Agent Guardian</span>
+    <p><b>AI 에이전트가 밤새 뭘 했는지</b>, 10문항으로 무료 점검 — 권한·승인·로그·비용. 답변은 브라우저에서만 계산하고 서버에 저장하지 않습니다.</p>
+    <a class="agbar-go" href="https://usnam1280.github.io/agent-guardian/?utm_source=workbench&utm_medium=banner&utm_campaign=agent_guardian_mvp&utm_content=geo" target="_blank" rel="noopener">무료 진단 →</a>
+  </div>
+</aside>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="brand" href="../"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</a>
+      <div class="navlinks">
+        <a class="navlink" href="../">1호 · 세금 환급 계산기</a>
+        <a class="navlink" href="../ir/">2호 · IR 런웨이 계산기</a>
+        <a class="navlink" href="../fee/">3호 · 수수료 실수령 계산기</a>
+        <a class="navlink" href="../prompt/">4호 · AI 프롬프트 생성기</a>
+        <a class="navlink" href="../quote/">7호 · 견적 마진 역산 →</a>
+        <a class="navlink" href="../en/">EN Toolkits · 영문</a>
+        <span class="free-badge"><i></i>무료 도구 08 · 가입 없이</span>
+      </div>
+    </div>
+    <h1>AI 검색이 우리 회사를<br><b>읽을 수 있게</b>, 8문항 1분.</h1>
+    <p class="lede">ChatGPT·Perplexity·Google AI는 검색과 크롤링으로 페이지의 글을 읽고 답을 만듭니다. 우리 사이트가 그 구조를 갖췄는지 8문항으로 확인하고, 가장 먼저 고칠 3가지를 받아 보세요.</p>
+    <div class="hero-meta">
+      <span>8문항 × 예 · 부분 적용 · 아니요</span>
+      <span>100점 만점 · 등급 즉시</span>
+      <span>답변 서버 전송 0건</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="check-title">
+    <div class="steps">
+      <span class="step"><b>1</b> 8문항에 예·부분 적용·아니요 클릭</span>
+      <span class="step"><b>2</b> 점수·등급 확인</span>
+      <span class="step"><b>3</b> 가장 먼저 고칠 3가지</span>
+    </div>
+    <h2 id="check-title" style="margin:0 0 4px">AI 검색(GEO) 1분 자가점검 — 8문항</h2>
+    <p class="note">각 문항에서 우리 사이트의 지금 상태에 가장 가까운 것을 고르세요. 답은 브라우저 안에서만 계산되고 저장되지 않습니다.</p>
+    <div class="qwrap" id="qwrap"></div>
+
+    <div class="report" id="report">
+      <div class="scoreline">
+        <span class="k">GEO 준비도</span>
+        <span class="v" id="score">—<small> / 100</small></span>
+        <span class="band" id="band">문항에 답하면 점수가 나옵니다</span>
+        <button class="btn small line" id="reset" type="button" style="margin-left:auto">다시 하기</button>
+      </div>
+      <p class="note" id="score-note">8문항에 모두 답하면 점수·등급과 가장 먼저 고칠 3가지를 보여 드립니다.</p>
+      <div class="bars" id="bars"></div>
+      <div class="nextcards" id="nextcards"></div>
+
+      <!-- 결과 화면 CTA: 라이브 200 확인 링크만 사용. #938030은 심사 대기(404)라 아래 주석만 둡니다. -->
+      <div class="rescta" id="rescta">
+        <p class="txt"><b>점수만 보고 끝내지 마세요</b> — 이 8문항은 AI 검색엔진이 페이지를 읽는 구조만 봅니다. 실제로 ChatGPT·Perplexity·Google AI 답변에서 우리 회사가 인용되는지는 질의로 실측합니다.</p>
+        <div class="acts">
+          <!-- SWAP TO #938030 WHEN APPROVED: https://kmong.com/gig/938030 -->
+          <a href="https://kmong.com/gig/916700" target="_blank" rel="noopener">전문가 GEO 가시성 감사 받기 — 크몽 99,000원~ <em>→</em></a>
+          <a class="line" href="https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0" target="_blank" rel="noopener">매주 월요일 AI 검색 점수 받아보기 — $19/월 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <h2>왜 이 8문항인가요 — AI 검색엔진이 페이지를 읽는 5가지 구조</h2>
+  <p class="note" style="margin-bottom:4px">AI 검색(ChatGPT, Perplexity, Google AI Overviews 등)은 검색 결과와 직접 크롤링한 페이지 본문을 근거로 답을 씁니다. 아래 5가지는 그때 실제로 확인되는, 사람이 직접 점검할 수 있는 항목입니다. 노출 순위나 매출을 보장하는 지표가 아닙니다.</p>
+  <div class="rules">
+    <div class="rule"><span class="rn">1</span><div><b>접근(크롤러 허용 · llms.txt)</b><p>robots.txt에서 AI 검색 크롤러를 막아 두면 페이지를 읽지 못합니다. llms.txt는 사이트 소개와 핵심 페이지 목록을 AI용으로 한 장에 정리한 파일입니다.</p></div></div>
+    <div class="rule"><span class="rn">2</span><div><b>첫 화면의 한 줄 정체성</b><p>회사명·업종·핵심 서비스가 첫 화면에 한 줄로 보여야 AI가 "이 사이트가 무엇을 하는 곳인지" 요약할 수 있습니다.</p></div></div>
+    <div class="rule"><span class="rn">3</span><div><b>구체적 근거</b><p>가격·기간·사례·건수 같은 확인 가능한 숫자와 사실이 있는 페이지가 인용되기 쉽습니다. 근거 없는 최상급 표현은 인용 근거로 쓰기 어렵습니다.</p></div></div>
+    <div class="rule"><span class="rn">4</span><div><b>최신성</b><p>AI는 페이지에 적힌 날짜·가격·서비스 안내를 그대로 읽습니다. 오래된 연도나 종료된 서비스가 남아 있으면 틀린 정보로 요약될 수 있습니다.</p></div></div>
+    <div class="rule"><span class="rn">5</span><div><b>기계가 읽는 구조와 행동 경로</b><p>Schema.org JSON-LD(회사·상품·FAQ), 질문형 소제목과 첫 문단의 답, 그리고 문의·예약으로 가는 링크 하나. 이 세 가지가 AI가 인용하고 사용자를 보내는 길을 만듭니다.</p></div></div>
+  </div>
+
+  <h2>점수 등급은 이렇게 나뉩니다</h2>
+  <details open>
+    <summary>위험(0~39점) · 보통(40~69점) · 양호(70~100점)</summary>
+    <p>문항마다 <strong>예 2점 · 부분 적용 1점 · 아니요 0점</strong>으로 총 16점 만점을 계산해 100점으로 환산합니다. 점수 자체보다 <strong>가장 낮게 나온 항목 3개</strong>를 먼저 고치는 것이 빠릅니다. 항목별 예상 소요 시간은 편집·업로드 기준의 대략치입니다.</p>
+    <ul>
+      <li><strong>위험</strong> — AI 검색엔진이 우리 회사 페이지를 읽거나 인용하기 어려운 상태입니다. 접근(robots.txt)과 첫 화면 1줄 소개부터 고치세요.</li>
+      <li><strong>보통</strong> — 기본은 있지만 구조화 데이터·근거·최신성 중 빠진 곳이 있습니다. 먼저 고칠 3가지부터 순서대로 처리하세요.</li>
+      <li><strong>양호</strong> — AI가 읽고 인용하기 좋은 구조를 갖추고 있습니다. 이제는 실제로 어떤 질문에서 인용되는지 주기적으로 실측할 단계입니다.</li>
+    </ul>
+  </details>
+
+  <h2>자주 묻는 질문</h2>
+  <details>
+    <summary>AI 검색에서 순위가 올라가거나 매출이 늘어나나요?</summary>
+    <p>약속하지 않습니다. 이 자가점검은 AI 검색엔진이 페이지를 읽고 인용하기 쉬운 <strong>구조</strong>(크롤러 허용, 문서 구조, 구조화 데이터, 최신 정보, 문의 경로)를 확인하는 도구입니다. 검색 결과 노출이나 순위는 각 검색엔진의 판단이며, 어떤 도구도 이를 보장할 수 없습니다.</p>
+  </details>
+  <details>
+    <summary>점수는 어떻게 계산하나요?</summary>
+    <p>8문항 × 각 0~2점(아니요 0 · 부분 적용 1 · 예 2) = 최대 16점을 100점 만점으로 환산합니다. 0~39점은 위험, 40~69점은 보통, 70~100점은 양호입니다. 8문항을 모두 답하면 가장 먼저 고칠 3가지를 순서대로 보여 드립니다.</p>
+  </details>
+  <details>
+    <summary>정말 1분이면 끝나나요?</summary>
+    <p>예. 예·부분 적용·아니요 중 하나를 클릭하는 8문항이고, 결과는 그 자리에서 바로 계산됩니다. 고민되는 문항은 '부분 적용'으로 답하고 나중에 다시 점검해도 됩니다. '다시 하기' 버튼으로 언제든 초기화할 수 있습니다.</p>
+  </details>
+  <details>
+    <summary>입력한 내용은 어디로 가나요?</summary>
+    <p>어디에도 가지 않습니다. 이 페이지는 서버·DB·API 키·쿠키·트래커를 쓰지 않는 단일 HTML 파일이고, 답은 브라우저 안에서 점수를 계산하는 데만 쓰입니다. 새로고침하면 사라집니다.</p>
+  </details>
+  <details>
+    <summary>전문가 감사와 주간 모니터링은 무엇이 다른가요?</summary>
+    <p><strong>전문가 GEO 가시성 감사(크몽 99,000원~)</strong>는 질의 20개 × AI 채널 3곳을 실측해 우리 회사가 어떤 질문에서 나오고 빠지는지 리포트로 정리하는 일회성 감사입니다. <strong>Weekly AI Search (GEO) Visibility Monitor($19/월)</strong>는 매주 월요일 본인 도메인 1개와 경쟁사 2개를 llms.txt·robots.txt·sitemap·Schema.org JSON-LD·크롤러 접근 등 18개 항목으로 실측해 5쪽 PDF 리포트를 보내 드리는 구독입니다. 언제든 해지할 수 있습니다.</p>
+  </details>
+
+  <section aria-labelledby="next-title" style="margin-top:34px;background:radial-gradient(760px 360px at 88% -20%,rgba(217,164,65,.20),transparent 62%),linear-gradient(160deg,var(--navy,#1A2A4A) 0%,var(--navy-2,#12203A) 100%);border-radius:22px;padding:clamp(20px,2.8vw,28px) clamp(18px,2.6vw,26px) clamp(18px,2.6vw,26px);color:#fff;box-shadow:var(--shadow)">
+    <span style="display:block;font-size:10.5px;font-weight:900;letter-spacing:.12em;color:#F3CD86;text-transform:uppercase">결과를 다음 단계로</span>
+    <h2 id="next-title" style="margin:6px 0 0;font-size:clamp(19px,2.6vw,23px);line-height:1.35;letter-spacing:-.03em;font-weight:900;color:#fff">고치는 것은 직접 하시고, 실측은 맡기세요</h2>
+    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.7;color:#C7D2E6;max-width:780px">위 8문항은 구조만 보는 무료 점검입니다. 실제로 ChatGPT·Perplexity·Google AI 답변에 우리 회사가 나오는지는 질의를 직접 실측해야 알 수 있습니다.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px;align-items:stretch">
+      <!-- 01 · 크몽 전문가 GEO 가시성 감사 -->
+      <article style="display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 18px 16px">
+        <span style="display:block;font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#F3CD86;text-transform:uppercase">1순위 · 국내 · 크몽</span>
+        <h3 style="margin:5px 0 0;font-size:16.5px;line-height:1.4;letter-spacing:-.02em;font-weight:900;color:#fff">AI 검색 GEO 가시성 감사</h3>
+        <p style="margin:7px 0 0;font-size:13px;line-height:1.68;color:#C7D2E6">질의 20개 × AI 채널 3곳을 실측해 <strong style="color:#fff;font-weight:700">어떤 질문에서 우리 회사가 나오고 빠지는지</strong> 리포트로 정리합니다. 이 자가점검에서 낮게 나온 항목을 실제 인용 결과로 확인해 보세요.</p>
+        <ul style="list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;line-height:1.9;color:#DCE5F3">
+          <li>✓ 질의 20개 × AI 채널 3곳 실측</li>
+          <li>✓ 어떤 질문에서 나오고 빠지는지 정리</li>
+          <li>✓ 크몽 안전결제로 주문·진행</li>
+        </ul>
+        <div style="margin-top:auto;padding-top:14px">
+          <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+            <strong style="font-size:20px;font-weight:900;letter-spacing:-.02em;color:#fff">99,000원~</strong>
+          </div>
+          <a href="https://kmong.com/gig/916700" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;background:#D9A441;color:#2B1D02;border-radius:12px;padding:12px 16px;font-size:13.5px;font-weight:900;text-decoration:none">전문가 GEO 가시성 감사 받기 <span style="color:#6B4A08">→</span></a>
+          <p style="margin:8px 0 0;font-size:11px;line-height:1.6;color:#9FB0CC">AI 답변 안에서의 순위나 매출은 약속하지 않습니다. 실측 결과와 확인 가능한 사실만 리포트에 담습니다.</p>
+        </div>
+      </article>
+
+      <!-- 02 · GEO 주간 모니터링 구독 -->
+      <article style="display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 18px 16px">
+        <span style="display:block;font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#F3CD86;text-transform:uppercase">2순위 · 매주 자동 · 정기 구독</span>
+        <h3 style="margin:5px 0 0;font-size:16.5px;line-height:1.4;letter-spacing:-.02em;font-weight:900;color:#fff">Weekly AI Search (GEO) Visibility Monitor</h3>
+        <p style="margin:7px 0 0;font-size:13px;line-height:1.68;color:#C7D2E6">매주 월요일, 본인 도메인 1개와 경쟁사 2개를 <strong style="color:#fff;font-weight:700">llms.txt·robots.txt·sitemap·Schema.org JSON-LD·크롤러 접근</strong> 등 18개 항목으로 실측해 5쪽 PDF 리포트로 보내 드립니다.</p>
+        <ul style="list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;line-height:1.9;color:#DCE5F3">
+          <li>✓ 본인 도메인 1개 + 경쟁사 2개 비교</li>
+          <li>✓ 18개 항목 점수 · 지난주 대비 변동</li>
+          <li>✓ 이번 주 실행 액션 3가지</li>
+        </ul>
+        <div style="margin-top:auto;padding-top:14px">
+          <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+            <strong style="font-size:20px;font-weight:900;letter-spacing:-.02em;color:#fff">$19</strong>
+            <span style="font-size:12.5px;color:#C7D2E6">/ 월 · ₩26,900</span>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:12px;padding:12px 16px;font-size:13.5px;font-weight:900;text-decoration:none">매주 월요일 AI 검색 점수 받아보기 <span style="color:#F3CD86">→</span></a>
+          <p style="margin:8px 0 0;font-size:11px;line-height:1.6;color:#9FB0CC">언제든 해지할 수 있습니다. AI 답변 안에서의 순위는 약속하지 않습니다 — 크롤러 접근·문서 구조·인용 가능한 텍스트를 실측합니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <h2>같이 쓰면 좋은 무료 도구</h2>
+  <details>
+    <summary>실무 도구함의 다른 무료 도구 보기</summary>
+    <ul>
+      <li><a href="../">1호 · 3.3% 세금 환급 계산기 &amp; 예비창업패키지 자가진단</a></li>
+      <li><a href="../ir/">2호 · IR 런웨이·투자유치 역산 계산기</a></li>
+      <li><a href="../fee/">3호 · 플랫폼 수수료 실수령 계산기</a></li>
+      <li><a href="../prompt/">4호 · 실무 AI 프롬프트 1분 생성기 &amp; 자동화 준비도 진단</a></li>
+      <li><a href="../quote/">7호 · 외주 견적 마진 역산 계산기 &amp; 미수금 리스크 체크</a></li>
+      <li><a href="../en/">EN Toolkits — 영문 도구·자료</a></li>
+      <li><a href="https://usnam1280.github.io/agent-guardian/">Agent Guardian — AI 에이전트 무료 자가진단 (10문항)</a></li>
+    </ul>
+  </details>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../">1호 세금 계산기</a>
+    <a href="../ir/">2호 IR 계산기</a>
+    <a href="../fee/">3호 수수료 계산기</a>
+    <a href="../prompt/">4호 프롬프트 생성기</a>
+    <a href="../quote/">7호 견적 계산기</a>
+    <a href="./">8호 AI 검색(GEO) 자가점검</a>
+    <a href="../en/">EN Toolkits (English)</a>
+    <p class="fineprint" style="margin:10px 0 0">
+      이 도구는 AI 검색엔진이 페이지를 읽고 인용하기 쉬운 구조인지 스스로 점검하는 참고 도구입니다. 검색 결과 노출·순위·매출을 보장하지 않으며, 결과는 8문항 응답을 바탕으로 한 자체 지표입니다. 답변은 브라우저 안에서만 계산되고 수집·저장·전송하지 않습니다.
+    </p>
+  </div>
+</footer>
+
+<noscript><p style="padding:20px;text-align:center">이 도구는 자바스크립트로 점수를 계산합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  /* 8문항 — AI 검색엔진이 페이지를 읽을 때 보는 구조.
+     priority가 작을수록 같은 점수일 때 먼저 고칠 항목으로 올라갑니다. */
+  var QS = [
+    { id:'crawl', dim:'크롤러 허용', priority:1, w:2,
+      q:'robots.txt에서 AI 검색 크롤러(GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot)를 막지 않고 있나요?',
+      hint:'막아 두면 AI가 페이지를 읽지 못합니다. robots.txt가 아예 없어도 "막지는 않은" 상태로 봅니다.',
+      act:'robots.txt에 AI 검색 크롤러 허용 규칙을 추가하세요.',
+      how:'User-agent: *\nAllow: /\n\n# AI 검색·답변 크롤러 (예시)\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /',
+      mins:'예상 5분' },
+    { id:'llms', dim:'llms.txt', priority:2, w:2,
+      q:'사이트에 llms.txt가 있나요? (회사 소개와 핵심 페이지 목록을 AI용으로 한 장에 정리한 파일)',
+      hint:'주소 뒤에 /llms.txt 를 붙여 열리는지 확인하세요. 사이트 구조와 대표 페이지를 AI에 한 장으로 알려 주는 파일입니다.',
+      act:'사이트 루트에 llms.txt를 만들어 회사 소개와 핵심 페이지 5~8개를 적으세요.',
+      how:'# 회사명 — 한 줄 소개\n\n> 누구에게 무엇을 해 주는 곳인지 2~3문장\n\n## 핵심 페이지\n- [서비스](https://example.com/service/): 한 줄 설명\n- [가격](https://example.com/price/): 한 줄 설명\n- [문의](https://example.com/contact/): 한 줄 설명',
+      mins:'예상 15분' },
+    { id:'first', dim:'첫 화면 1줄 소개', priority:3, w:2,
+      q:'첫 화면에 회사명·업종·핵심 서비스가 한 줄로 보이나요?',
+      hint:'로고와 예쁜 문구만 있으면 AI는 그 회사가 무엇을 하는 곳인지 알기 어렵습니다.',
+      act:'첫 화면 제목 아래에 "회사명 · 업종 · 누구에게 무엇을 해주는지"를 한 문장으로 넣으세요.',
+      how:'예) "테크힐랩스 — 소상공인·1인 사업자를 위한 AI 자동화 구축과 교육"\n제목(h1)과 소개 문단 첫 줄에 회사명·업종·서비스를 함께 적습니다.',
+      mins:'예상 10분' },
+    { id:'proof', dim:'구체적 근거', priority:4, w:2,
+      q:'가격·사례·숫자 같은 구체적 근거가 공개돼 있나요?',
+      hint:'"최고의 서비스"보다 "3주 · 2,900,000원~", "누적 12건"처럼 확인 가능한 숫자가 인용됩니다.',
+      act:'가격(시작가·범위), 실제 사례, 기간·건수 같은 숫자를 페이지에 공개하세요.',
+      how:'예) 가격: 990,000원~ / 기간: 3주 / 포함: 설계·구축·교육 1회\n확인할 수 없는 수치는 쓰지 말고, 예시라면 "예시"라고 표시하세요.',
+      mins:'예상 30분' },
+    { id:'fresh', dim:'최신 정보', priority:5, w:2,
+      q:'모든 페이지에 최근 정보만 남아 있나요? (오래된 연도·종료된 서비스·지난 가격이 방치돼 있지 않음)',
+      hint:'AI는 페이지에 적힌 날짜와 가격을 그대로 인용합니다. 틀린 정보는 그대로 인용될 수 있습니다.',
+      act:'지난 연도만 적힌 공지·종료한 서비스·바뀐 가격을 정리하고, 페이지 하단에 최근 업데이트 날짜를 적으세요.',
+      how:'예) "최종 업데이트: 2026-12-18"\n종료한 서비스는 삭제하거나 제목에 "[종료]"를 붙이고 안내를 남깁니다.',
+      mins:'예상 20분' },
+    { id:'jsonld', dim:'JSON-LD 구조화 데이터', priority:6, w:2,
+      q:'Schema.org JSON-LD로 회사·서비스 정보를 구조화해 두었나요? (Organization·Product·FAQPage 등)',
+      hint:'회사명·대표 URL·요금제·자주 묻는 질문을 기계가 읽을 수 있는 형식으로 표시합니다.',
+      act:'Organization(회사명·url)과 FAQPage(자주 묻는 질문)를 JSON-LD로 넣으세요.',
+      how:'\u003cscript type="application/ld+json">\n{"@context":"https://schema.org","@type":"Organization",\n "name":"회사명","url":"https://example.com/",\n "description":"한 줄 소개"}\n\u003c/script>\n※ Organization의 url은 대표 도메인 주소와 정확히 같아야 합니다.',
+      mins:'예상 20분' },
+    { id:'path', dim:'문의·예약 경로 1개', priority:7, w:2,
+      q:'문의·예약으로 가는 링크가 한 곳으로 정리돼 있나요?',
+      hint:'전화·메일·폼·카톡·SNS가 페이지마다 따로면 AI가 "어디로 안내할지" 헷갈립니다.',
+      act:'문의·예약 링크를 한 곳(폼·카카오·크몽 중 1개)으로 정하고, 모든 페이지 같은 위치에 같은 버튼을 두세요.',
+      how:'예) 모든 페이지 우측 상단과 하단에 같은 문의 버튼 1개\n→ https://example.com/contact/ (또는 크몽·카카오 채널 1곳)',
+      mins:'예상 10분' },
+    { id:'answer', dim:'인용 가능한 본문', priority:8, w:2,
+      q:'핵심 페이지마다 질문에 대한 답이 첫 문단에 한두 문장으로 정리돼 있나요?',
+      hint:'AI는 긴 글을 요약해 인용합니다. 결론이 뒤에 묻혀 있으면 인용되기 어렵습니다.',
+      act:'각 핵심 페이지 첫 문단을 "질문 → 한 문장 답"으로 쓰고, 소제목은 고객이 실제로 묻는 질문 형태로 바꾸세요.',
+      how:'예) "Q. 소상공인도 AI 검색에 나올 수 있나요?"\n→ "A. 네. robots.txt에서 AI 크롤러를 열고… (2문장 이내)"\n표·목록·숫자도 AI가 그대로 인용하기 좋은 형태입니다.',
+      mins:'예상 20분' }
+  ];
+
+  var LEVELS = [
+    { v:0, label:'아니요' },
+    { v:1, label:'부분 적용' },
+    { v:2, label:'예' }
+  ];
+
+  var BANDS = [
+    { max:39,  cls:'s0', name:'위험', msg:'AI 검색엔진이 우리 회사 페이지를 읽거나 인용하기 어려운 상태입니다.' },
+    { max:69,  cls:'s1', name:'보통', msg:'기본은 있지만 빠진 구조가 있습니다. 먼저 고칠 3가지부터 순서대로 처리하세요.' },
+    { max:100, cls:'s2', name:'양호', msg:'AI가 읽고 인용하기 좋은 구조를 갖추고 있습니다. 이제 실제 인용을 주기적으로 실측할 단계입니다.' }
+  ];
+
+  var answers = {};
+
+  function buildQuestions(){
+    var wrap = $('qwrap');
+    var html = '';
+    QS.forEach(function(q, i){
+      html += '<div class="q" data-q="' + q.id + '">' +
+        '<div class="qhead"><span class="qno">' + (i+1) + '</span>' +
+        '<div class="qtxt"><span class="dim">' + esc(q.dim) + '</span>' +
+        '<strong>' + esc(q.q) + '</strong><span class="hint">' + esc(q.hint) + '</span></div></div>' +
+        '<div class="seg" role="group" aria-label="' + esc(q.dim) + ' 응답">';
+      LEVELS.forEach(function(lv){
+        html += '<button type="button" data-qid="' + q.id + '" data-v="' + lv.v + '" aria-pressed="false">' + lv.label + '</button>';
+      });
+      html += '</div></div>';
+    });
+    wrap.innerHTML = html;
+    wrap.querySelectorAll('.seg button').forEach(function(b){
+      b.addEventListener('click', function(){
+        answers[b.dataset.qid] = +b.dataset.v;
+        wrap.querySelectorAll('.seg button[data-qid="' + b.dataset.qid + '"]').forEach(function(x){
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        wrap.querySelector('.q[data-q="' + b.dataset.qid + '"]').classList.add('done');
+        renderReport();
+      });
+    });
+  }
+
+  function renderReport(){
+    var ids = Object.keys(answers);
+    var n = ids.length;
+    var sum = 0;
+    ids.forEach(function(k){ sum += answers[k]; });
+    var scoreEl = $('score'), bandEl = $('band'), noteEl = $('score-note');
+    var barsEl = $('bars'), nextEl = $('nextcards');
+
+    if(n === 0){
+      scoreEl.innerHTML = '—<small> / 100</small>';
+      bandEl.textContent = '문항에 답하면 점수가 나옵니다';
+      bandEl.className = 'band';
+      noteEl.textContent = '8문항에 모두 답하면 점수·등급과 가장 먼저 고칠 3가지를 보여 드립니다.';
+      barsEl.innerHTML = '';
+      nextEl.innerHTML = '';
+      return;
+    }
+
+    var score = Math.round(sum / (QS.length * 2) * 100);
+    if(n < QS.length){
+      scoreEl.innerHTML = '—<small> / 100</small>';
+      bandEl.textContent = '진행 중 · ' + n + '/8 응답';
+      bandEl.className = 'band';
+      noteEl.textContent = n + '/8 응답했습니다. 8문항을 모두 답하면 점수·등급과 가장 먼저 고칠 3가지를 보여 드립니다.';
+    } else {
+      scoreEl.innerHTML = score + '<small> / 100</small>';
+      var band = BANDS.filter(function(b){ return score <= b.max; })[0] || BANDS[BANDS.length-1];
+      bandEl.textContent = band.name + ' · 8문항 기준';
+      bandEl.className = 'band ' + band.cls;
+      noteEl.textContent = band.msg;
+    }
+
+    barsEl.innerHTML = QS.map(function(q){
+      var v = (q.id in answers) ? answers[q.id] : null;
+      var pct = v === null ? 0 : (v / 2 * 100);
+      return '<div class="bar' + (v !== null && v === 0 ? ' low' : '') + '">' +
+        '<div class="nm"><span>' + esc(q.dim) + '</span></div>' +
+        '<div class="track"><div class="fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="val">' + (v === null ? '—' : v + '/2') + '</div>' +
+        '</div>';
+    }).join('');
+
+    if(n < QS.length){
+      nextEl.innerHTML = '<div class="next"><span class="t">남은 문항 ' + (QS.length - n) + '개</span>' +
+        '<b>조금만 더 답하면 먼저 고칠 3가지를 알려 드립니다</b>' +
+        '<p>아직 답하지 않은 문항이 있습니다. 8문항을 모두 답하면 가장 먼저 고칠 3가지와 고치는 방법을 함께 보여 드립니다.</p></div>';
+      return;
+    }
+
+    var answered = QS.filter(function(q){ return q.id in answers; });
+    answered.sort(function(a, b){
+      if(answers[a.id] !== answers[b.id]) return answers[a.id] - answers[b.id];
+      return a.priority - b.priority;
+    });
+    var fixes = answered.filter(function(q){ return answers[q.id] < 2; }).slice(0, 3);
+
+    if(fixes.length === 0){
+      nextEl.innerHTML = '<div class="next"><span class="t">이번 주 할 일</span>' +
+        '<b>8항목이 모두 갖춰져 있습니다 — 이제 실측할 차례입니다</b>' +
+        '<p>구조는 준비됐습니다. ChatGPT·Perplexity·Google AI에 고객이 묻는 질문 3개를 직접 넣어 보고, 우리 회사가 나오는지 기록해 두세요. 매주 같은 질문으로 비교하면 변동을 볼 수 있습니다.</p></div>';
+    } else {
+      nextEl.innerHTML = fixes.map(function(q, i){
+        return '<div class="next"><span class="t">먼저 고칠 ' + (i+1) + '순위 · ' + esc(q.dim) + '</span>' +
+          '<b>' + esc(q.act) + '</b>' +
+          '<p>' + esc(q.hint) + '</p>' +
+          '<div class="how">' + esc(q.how) + '</div>' +
+          '<span class="mins">' + esc(q.mins) + '</span></div>';
+      }).join('');
+    }
+  }
+
+  $('reset').addEventListener('click', function(){
+    answers = {};
+    $('qwrap').querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+    $('qwrap').querySelectorAll('.q').forEach(function(el){ el.classList.remove('done'); });
+    renderReport();
+    $('qwrap').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  buildQuestions();
+  renderReport();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"AI 검색(GEO) 1분 자가점검",
+      "url":"https://usnam1280.github.io/workbench-tools/geo/",
+      "applicationCategory":"BusinessApplication",
+      "operatingSystem":"Any",
+      "browserRequirements":"Requires JavaScript",
+      "description":"8문항 1분 무료 AI 검색(GEO) 자가점검: robots.txt 크롤러 허용, llms.txt, 첫 화면 1줄 소개, 구체적 근거, 최신 정보, Schema.org JSON-LD, 문의 경로 단일화, 인용 가능한 본문을 100점 만점으로 확인하고 가장 먼저 고칠 3가지를 제시합니다.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+      "isAccessibleForFree":true,
+      "publisher":{"@type":"Organization","name":"WorkBench Tools","url":"https://usnam1280.github.io/workbench-tools/"}
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"AI 검색에서 순위가 올라가거나 매출이 늘어나나요?","acceptedAnswer":{"@type":"Answer","text":"약속하지 않습니다. 이 자가점검은 AI 검색엔진이 페이지를 읽고 인용하기 쉬운 구조(크롤러 허용, 문서 구조, 구조화 데이터, 최신 정보, 문의 경로)를 확인하는 도구입니다. 검색 결과 노출이나 순위는 각 검색엔진의 판단이며, 어떤 도구도 이를 보장할 수 없습니다."}},
+        {"@type":"Question","name":"점수는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"8문항 × 각 0~2점(아니요 0, 부분 적용 1, 예 2) = 최대 16점을 100점 만점으로 환산합니다. 0~39점은 위험, 40~69점은 보통, 70~100점은 양호입니다."}},
+        {"@type":"Question","name":"정말 1분이면 끝나나요?","acceptedAnswer":{"@type":"Answer","text":"예. 예·부분 적용·아니요 중 하나를 클릭하는 8문항이고, 결과는 그 자리에서 바로 계산됩니다. '다시 하기' 버튼으로 언제든 초기화할 수 있습니다."}},
+        {"@type":"Question","name":"입력한 내용은 어디로 가나요?","acceptedAnswer":{"@type":"Answer","text":"어디에도 가지 않습니다. 이 페이지는 서버·DB·API 키·쿠키·트래커를 쓰지 않는 단일 HTML 파일이고, 답은 브라우저 안에서 점수를 계산하는 데만 쓰입니다."}},
+        {"@type":"Question","name":"전문가 감사와 주간 모니터링은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"전문가 GEO 가시성 감사(크몽 99,000원~)는 질의 20개 × AI 채널 3곳을 실측해 리포트로 정리하는 일회성 감사입니다. Weekly AI Search (GEO) Visibility Monitor($19/월)는 매주 월요일 본인 도메인 1개와 경쟁사 2개를 18개 항목으로 실측해 5쪽 PDF 리포트를 보내 드리는 구독입니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
