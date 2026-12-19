@@ -932,7 +932,7 @@
    - [배포 전 수정] LINKS 의 빈 값을 실제 주소로 채우면 CTA·푸터가 그 주소로 연결됩니다.
    ===================================================================== */
 const LINKS = {
-  kmong4:  "",   // 크몽 4호(IR 예상질문 30선 + 1페이지 요약, #906162) 승인 후 상품 URL
+  kmong4:  "https://kmong.com/gig/906162",   // 크몽 4호(IR 예상질문 30선 + 1페이지 요약) — 2026-12-19 판매중 확인, 10,000원
   store4:  "",   // 스마트스토어 4호
   cafe:    "https://cafe.naver.com/techheallabs",
   blog:    "https://blog.naver.com/techheallabs",
@@ -1011,7 +1011,7 @@ function applyLinks(){
     a.href = url || LINKS.cafe;
     a.target = '_blank';
     a.rel = 'noopener';
-    if (!url){
+    if (!url && key.indexOf('kmong') === 0){
       anyFallback = true;
       a.dataset.fallback = '1';
     }

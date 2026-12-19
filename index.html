@@ -884,8 +884,8 @@
    - [배포 전 수정] LINKS 의 빈 값을 실제 주소로 채우면 CTA·푸터가 그 주소로 연결됩니다.
    ===================================================================== */
 const LINKS = {
-  kmong3:  "",   // 크몽 3호(세금·고정비 원장) 승인 후 상품 URL
-  kmong2:  "",   // 크몽 2호(사업계획서 설계도) 승인 후 상품 URL
+  kmong3:  "https://kmong.com/gig/905836",   // 크몽 3호(세금·고정비 원장) — 2026-12-19 판매중 확인, 12,000원
+  kmong2:  "https://kmong.com/gig/905775",   // 크몽 2호(사업계획서 설계도) — 2026-12-19 판매중 확인, 10,000원
   store3:  "",   // 스마트스토어 3호
   store2:  "",   // 스마트스토어 2호
   cafe:    "https://cafe.naver.com/techheallabs",
@@ -986,7 +986,7 @@ function applyLinks(){
     a.href = url || LINKS.cafe;
     a.target = '_blank';
     a.rel = 'noopener';
-    if (!url){
+    if (!url && key.indexOf('kmong') === 0){
       anyFallback = true;
       a.dataset.fallback = '1';
     }
