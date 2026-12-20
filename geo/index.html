@@ -149,6 +149,18 @@
   .sample-list b{display:block;font-size:13.5px;color:var(--ink);letter-spacing:-.01em}
   .sample-list span{display:block;margin-top:2px;font-size:12.5px;color:var(--ink-2)}
   .sample-disc{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;line-height:1.6;color:var(--muted)}
+  /* ---------- 3층 라벨: 접근(Fetch) · 구조(Parse) · 신뢰(Cite) ---------- */
+  .sample-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  @media(max-width:820px){.sample-layers{grid-template-columns:1fr}}
+  .layer{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+  .layer b{display:block;margin-top:5px;font-size:12.5px;line-height:1.45;color:var(--ink);letter-spacing:-.01em}
+  .layer span:last-child{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+  .layer em,.sample-list em{font-style:normal;font-weight:700;color:var(--navy-3)}
+  .lchip{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:2px 8px;line-height:1.4;white-space:nowrap}
+  .lc-fetch{background:#E3F1EA;color:#1D5C43}
+  .lc-parse{background:#E7EDF8;color:#1F3A6E}
+  .lc-cite{background:#FBF0D9;color:#7A5210}
+  .sample-list .lchip{margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -222,7 +234,12 @@
       <section class="sample" id="sample-preview" aria-labelledby="sample-title">
         <span class="sample-tag">가상 사례 · 실측 아님</span>
         <h3 id="sample-title">유료 진단 리포트 샘플 미리보기 (앞 1장 요약)</h3>
-        <p class="sample-sub">무료 자가점검은 페이지 구조만 보는 8문항입니다. 유료 진단 리포트는 AI 검색 질의 측정과 기술 점검을 합쳐 <b>앞 1장을 이렇게 요약</b>하고, 뒤에 질의별 측정 결과와 경쟁사 비교·우선순위 표가 이어집니다. 아래는 가상의 카페·B2B 서비스 사례입니다.</p>
+        <p class="sample-sub">무료 자가점검은 페이지 구조만 보는 8문항입니다. 유료 진단 리포트는 AI 검색 질의 측정과 기술 점검을 합쳐 <b>앞 1장을 이렇게 요약</b>하고, 뒤에 질의별 측정 결과와 경쟁사 비교·우선순위 표가 이어집니다. 결과는 <b>접근(Fetch) · 구조(Parse) · 신뢰(Cite)</b> 3층으로 나눠, 오늘 바로 고칠 수 있는 <b>단기 수정</b>과 시간이 필요한 <b>중기 과제</b>를 구분해 드립니다. 아래는 가상의 카페·B2B 서비스 사례입니다.</p>
+        <div class="sample-layers" aria-label="진단 3층 구분">
+          <div class="layer"><span class="lchip lc-fetch">접근(Fetch) · 단기</span><b>AI 크롤러가 페이지를 가져갈 수 있는가</b><span>robots.txt·llms.txt · <em>단기 수정(분)</em></span></div>
+          <div class="layer"><span class="lchip lc-parse">구조(Parse) · 단기</span><b>HTML·JSON-LD로 사실이 읽히는가</b><span>본문·구조화 데이터 · <em>단기 수정(분)</em></span></div>
+          <div class="layer"><span class="lchip lc-cite">신뢰(Cite) · 중기</span><b>외부에서 같은 정보로 인용되는가</b><span>지도·디렉터리·리뷰·언급 · <em>중기 과제(수주~수개월)</em></span></div>
+        </div>
         <div class="sample-grid">
           <div class="sample-box">
             <span class="sample-k">1 · 준비도 점수 (가상 카페·B2B 사례 기준)</span>
@@ -232,32 +249,32 @@
             <p>실제 점수는 사이트 상태에 따라 달라집니다.</p>
           </div>
           <div class="sample-box">
-            <span class="sample-k">2 · 상위 발견 3개</span>
+            <span class="sample-k">2 · 상위 발견 3개 (3층 각 1개)</span>
             <ol class="sample-list">
-              <li><b>robots.txt AI 크롤러 허용 여부</b><span>AI 검색 크롤러(GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot)를 허용하는 규칙이 정리돼 있지 않았습니다.</span></li>
-              <li><b>JSON-LD Service/FAQ 누락</b><span>Schema.org의 Service와 FAQPage 구조화 데이터가 없어, 서비스 정보와 자주 묻는 질문이 기계에 전달되지 않았습니다.</span></li>
-              <li><b>대표 서비스·가격 평문 미노출</b><span>대표 서비스와 가격이 이미지·다른 페이지에만 있어, 첫 화면 본문에서 바로 인용할 문장이 없었습니다.</span></li>
+              <li><span class="lchip lc-fetch">접근(Fetch)</span><b>robots.txt AI 크롤러 허용 여부</b><span>AI 검색 크롤러(GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot)를 허용하는 규칙이 정리돼 있지 않았습니다. <em>단기 · 약 5분</em></span></li>
+              <li><span class="lchip lc-parse">구조(Parse)</span><b>JSON-LD Service/FAQ 누락</b><span>Schema.org의 Service와 FAQPage 구조화 데이터가 없어, 서비스 정보와 자주 묻는 질문이 기계에 전달되지 않았습니다. <em>단기 · 약 20분</em></span></li>
+              <li><span class="lchip lc-cite">신뢰(Cite)</span><b>외부 인용·언급 부족</b><span>업체 이름·주소·서비스가 외부 지도·디렉터리·리뷰에서 같은 정보로 언급되는 곳이 적었습니다. <em>중기 · 수주~수개월</em></span></li>
             </ol>
           </div>
           <div class="sample-box">
-            <span class="sample-k">3 · 다음 행동 3개</span>
+            <span class="sample-k">3 · 다음 행동 3개 (3층 각 1개)</span>
             <ol class="sample-list">
-              <li><b>AI 크롤러 허용 규칙 추가</b><span>robots.txt에 AI 검색 크롤러 Allow 규칙을 추가합니다. (약 5분)</span></li>
-              <li><b>05a/05b JSON-LD 분리 적용</b><span>Product(05a)와 Service(05b) 스키마를 나눠 해당 페이지에 넣고, FAQPage를 함께 연결합니다. (약 20분)</span></li>
-              <li><b>자주 묻는 질문 5개 평문 배치</b><span>고객이 실제로 묻는 질문 5개와 답을 본문에 글로 쓰고, 같은 내용을 FAQPage로 연결합니다. (약 20분)</span></li>
+              <li><span class="lchip lc-fetch">접근(Fetch)</span><b>AI 크롤러 허용 규칙 추가</b><span>robots.txt에 AI 검색 크롤러 Allow 규칙을 추가합니다. <em>단기 · 약 5분</em></span></li>
+              <li><span class="lchip lc-parse">구조(Parse)</span><b>상품·서비스 JSON-LD 분리 적용</b><span>Product(상품)와 Service(서비스) 스키마를 나눠 해당 페이지에 넣고, 자주 묻는 질문 5개를 본문에 글로 쓴 뒤 FAQPage로 함께 연결합니다. <em>단기 · 약 20분</em></span></li>
+              <li><span class="lchip lc-cite">신뢰(Cite)</span><b>외부 인용·언급 쌓기</b><span>지도·업종 디렉터리·리뷰에 같은 상호·주소·서비스명으로 등록하고, 인용할 수 있는 대표 문장과 근거(가격·기간·사례)를 보강한 뒤 다시 측정합니다. <em>중기 · 수주~수개월</em></span></li>
             </ol>
           </div>
         </div>
-        <p class="sample-disc">※ 위 예시는 이해를 돕기 위한 가상 사례(실측 아님)이며, AI 검색 노출이나 매출을 보장하지 않습니다.</p>
+        <p class="sample-disc">※ 위 예시는 이해를 돕기 위한 가상 사례(실측 아님)이며, AI 검색 노출이나 매출을 보장하지 않습니다. 접근(Fetch)·구조(Parse)는 페이지를 바로 고쳐 단기간에 끝낼 수 있지만, 신뢰(Cite·외부 인용)는 시간이 걸리는 중기 과제입니다.</p>
       </section>
 
       <!-- 결과 화면 CTA: 라이브 200 확인 링크만 사용. #938030은 심사 대기(404)라 아래 주석만 둡니다. -->
       <div class="rescta" id="rescta">
-        <p class="txt"><b>점수만 보고 끝내지 마세요</b> — 이 8문항은 AI 검색엔진이 페이지를 읽는 구조만 봅니다. 실제로 ChatGPT·Perplexity·Google AI 답변에서 우리 회사가 인용되는지는 질의로 실측하고, 직접 고치실 분은 아래 PDF+템플릿 8종 킷을 쓰시면 됩니다.</p>
+        <p class="txt"><b>점수만 보고 끝내지 마세요</b> — 이 8문항은 AI 검색엔진이 페이지를 읽는 <b>접근(Fetch)·구조(Parse)</b>만 봅니다. 실제로 ChatGPT·Perplexity·Google AI 답변에서 우리 회사가 인용되는지(<b>신뢰(Cite)</b>)는 질의로 실측하고, 사이트를 고친 뒤 배포·수정으로 AI 크롤러·JSON-LD가 깨지지 않았는지는 주간 점검으로 확인하세요. 직접 고치실 분은 아래 PDF+템플릿 8종 킷을 쓰시면 됩니다.</p>
         <div class="acts">
           <!-- SWAP TO #938030 WHEN APPROVED: https://kmong.com/gig/938030 -->
           <a href="https://kmong.com/gig/916700" target="_blank" rel="noopener">전문가 GEO 가시성 감사 받기 — 크몽 99,000원~ <em>→</em></a>
-          <a class="line" href="https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0" target="_blank" rel="noopener">매주 월요일 AI 검색 점수 받아보기 — $19/월 →</a>
+          <a class="line" href="https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0" target="_blank" rel="noopener">배포·사이트 수정 후 AI 크롤러·JSON-LD 깨짐 주간 점검 — $19/월 →</a>
           <a class="line" href="https://buy.polar.sh/polar_cl_nTDG2IvDRQVvnbWGJfkqgVOcFYC0TYlkLbOZV1WqQRQ" target="_blank" rel="noopener">직접 고칠 PDF+템플릿 8종 킷 — $29 / ₩39,000 →</a>
         </div>
       </div>
@@ -304,7 +321,11 @@
   </details>
   <details>
     <summary>전문가 감사와 주간 모니터링은 무엇이 다른가요?</summary>
-    <p><strong>전문가 GEO 가시성 감사(크몽 99,000원~)</strong>는 질의 20개 × AI 채널 3곳을 실측해 우리 회사가 어떤 질문에서 나오고 빠지는지 리포트로 정리하는 일회성 감사입니다. <strong>Weekly AI Search (GEO) Visibility Monitor($19/월)</strong>는 매주 월요일 본인 도메인 1개와 경쟁사 2개를 llms.txt·robots.txt·sitemap·Schema.org JSON-LD·크롤러 접근 등 18개 항목으로 실측해 5쪽 PDF 리포트를 보내 드리는 구독입니다. 언제든 해지할 수 있습니다.</p>
+    <p><strong>전문가 GEO 가시성 감사(크몽 99,000원~)</strong>는 질의 20개 × AI 채널 3곳을 실측해 우리 회사가 어떤 질문에서 나오고 빠지는지 리포트로 정리하는 일회성 감사입니다. <strong>Weekly AI Search (GEO) Visibility Monitor($19/월)</strong>는 배포·사이트 수정 후 AI 크롤러·JSON-LD가 조용히 깨진 곳이 없는지 매주 월요일 본인 도메인 1개와 경쟁사 2개를 llms.txt·robots.txt·sitemap·Schema.org JSON-LD·크롤러 접근 등 18개 항목으로 실측해 5쪽 PDF 리포트로 보내 드리는 구독입니다. 언제든 해지할 수 있습니다.</p>
+  </details>
+  <details>
+    <summary>접근(Fetch) · 구조(Parse) · 신뢰(Cite) 3층은 무엇인가요?</summary>
+    <p>진단 결과를 세 층으로 나눠 보여 드립니다. <strong>접근(Fetch)</strong>은 robots.txt 등에서 AI 검색 크롤러가 페이지를 가져갈 수 있는지, <strong>구조(Parse)</strong>는 HTML·JSON-LD로 회사·서비스·가격 정보가 기계가 읽을 형태로 정리돼 있는지, <strong>신뢰(Cite)</strong>는 외부 지도·디렉터리·리뷰·기사에서 같은 이름과 정보로 언급·인용되는지입니다. 접근·구조는 오늘 바로 고칠 수 있는 단기 수정이고, 신뢰는 외부 인용이 쌓일 때까지 수주에서 수개월이 걸리는 중기 과제입니다.</p>
   </details>
   <details>
     <summary>직접 고치고 싶으면 어떤 자료가 있나요?</summary>
@@ -340,19 +361,19 @@
       <article style="display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 18px 16px">
         <span style="display:block;font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#F3CD86;text-transform:uppercase">2순위 · 매주 자동 · 정기 구독</span>
         <h3 style="margin:5px 0 0;font-size:16.5px;line-height:1.4;letter-spacing:-.02em;font-weight:900;color:#fff">Weekly AI Search (GEO) Visibility Monitor</h3>
-        <p style="margin:7px 0 0;font-size:13px;line-height:1.68;color:#C7D2E6">매주 월요일, 본인 도메인 1개와 경쟁사 2개를 <strong style="color:#fff;font-weight:700">llms.txt·robots.txt·sitemap·Schema.org JSON-LD·크롤러 접근</strong> 등 18개 항목으로 실측해 5쪽 PDF 리포트로 보내 드립니다.</p>
+        <p style="margin:7px 0 0;font-size:13px;line-height:1.68;color:#C7D2E6"><strong style="color:#fff;font-weight:700">배포·사이트 수정 후 AI 크롤러·JSON-LD 깨짐 주간 점검</strong> — 매주 월요일, 본인 도메인 1개와 경쟁사 2개를 <strong style="color:#fff;font-weight:700">llms.txt·robots.txt·sitemap·Schema.org JSON-LD·크롤러 접근</strong> 등 18개 항목으로 실측해 5쪽 PDF 리포트로 보내 드립니다.</p>
         <ul style="list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;line-height:1.9;color:#DCE5F3">
           <li>✓ 본인 도메인 1개 + 경쟁사 2개 비교</li>
-          <li>✓ 18개 항목 점수 · 지난주 대비 변동</li>
-          <li>✓ 이번 주 실행 액션 3가지</li>
+          <li>✓ 배포·수정 후 AI 크롤러·JSON-LD 깨짐 주간 점검</li>
+          <li>✓ 18개 항목 점수 · 지난주 대비 변동 · 실행 액션 3가지</li>
         </ul>
         <div style="margin-top:auto;padding-top:14px">
           <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
             <strong style="font-size:20px;font-weight:900;letter-spacing:-.02em;color:#fff">$19</strong>
             <span style="font-size:12.5px;color:#C7D2E6">/ 월 · ₩26,900</span>
           </div>
-          <a href="https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:12px;padding:12px 16px;font-size:13.5px;font-weight:900;text-decoration:none">매주 월요일 AI 검색 점수 받아보기 <span style="color:#F3CD86">→</span></a>
-          <p style="margin:8px 0 0;font-size:11px;line-height:1.6;color:#9FB0CC">언제든 해지할 수 있습니다. AI 답변 안에서의 순위는 약속하지 않습니다 — 크롤러 접근·문서 구조·인용 가능한 텍스트를 실측합니다.</p>
+          <a href="https://buy.polar.sh/polar_cl_b8NCl7IIkt5LneHuxUIS8PnHJwf54Ri3cmHLX4cxpM0" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:12px;padding:12px 16px;font-size:13.5px;font-weight:900;text-decoration:none">배포 후 깨짐 없나 주간 점검 <span style="color:#F3CD86">→</span></a>
+          <p style="margin:8px 0 0;font-size:11px;line-height:1.6;color:#9FB0CC">언제든 해지할 수 있습니다. 배포·사이트 수정 후 AI 크롤러·JSON-LD가 조용히 깨진 곳이 없는지 매주 확인합니다. AI 답변 안에서의 순위는 약속하지 않습니다.</p>
         </div>
       </article>
 
@@ -617,7 +638,8 @@
         {"@type":"Question","name":"점수는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"8문항 × 각 0~2점(아니요 0, 부분 적용 1, 예 2) = 최대 16점을 100점 만점으로 환산합니다. 0~39점은 위험, 40~69점은 보통, 70~100점은 양호입니다."}},
         {"@type":"Question","name":"정말 1분이면 끝나나요?","acceptedAnswer":{"@type":"Answer","text":"예. 예·부분 적용·아니요 중 하나를 클릭하는 8문항이고, 결과는 그 자리에서 바로 계산됩니다. '다시 하기' 버튼으로 언제든 초기화할 수 있습니다."}},
         {"@type":"Question","name":"입력한 내용은 어디로 가나요?","acceptedAnswer":{"@type":"Answer","text":"어디에도 가지 않습니다. 이 페이지는 서버·DB·API 키·쿠키·트래커를 쓰지 않는 단일 HTML 파일이고, 답은 브라우저 안에서 점수를 계산하는 데만 쓰입니다."}},
-        {"@type":"Question","name":"전문가 감사와 주간 모니터링은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"전문가 GEO 가시성 감사(크몽 99,000원~)는 질의 20개 × AI 채널 3곳을 실측해 리포트로 정리하는 일회성 감사입니다. Weekly AI Search (GEO) Visibility Monitor($19/월)는 매주 월요일 본인 도메인 1개와 경쟁사 2개를 18개 항목으로 실측해 5쪽 PDF 리포트를 보내 드리는 구독입니다."}},
+        {"@type":"Question","name":"전문가 감사와 주간 모니터링은 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"전문가 GEO 가시성 감사(크몽 99,000원~)는 질의 20개 × AI 채널 3곳을 실측해 리포트로 정리하는 일회성 감사입니다. Weekly AI Search (GEO) Visibility Monitor($19/월)는 배포·사이트 수정 후 AI 크롤러·JSON-LD가 깨진 곳이 없는지 매주 월요일 본인 도메인 1개와 경쟁사 2개를 18개 항목으로 실측해 5쪽 PDF 리포트를 보내 드리는 구독입니다."}},
+        {"@type":"Question","name":"접근(Fetch) · 구조(Parse) · 신뢰(Cite) 3층은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"진단 결과를 세 층으로 나눠 보여 드립니다. 접근(Fetch)은 robots.txt 등에서 AI 검색 크롤러가 페이지를 가져갈 수 있는지, 구조(Parse)는 HTML·JSON-LD로 회사·서비스·가격 정보가 기계가 읽을 형태로 정리돼 있는지, 신뢰(Cite)는 외부 지도·디렉터리·리뷰·기사에서 같은 이름과 정보로 언급·인용되는지입니다. 접근·구조는 오늘 바로 고칠 수 있는 단기 수정이고, 신뢰는 수주에서 수개월이 걸리는 중기 과제입니다."}},
         {"@type":"Question","name":"직접 고치고 싶으면 어떤 자료가 있나요?","acceptedAnswer":{"@type":"Answer","text":"GEO 대응 히어로 팩(₩39,000 / $29)은 이 8문항에서 낮게 나온 항목을 직접 고치실 때 쓰는 A4 25쪽 PDF와 템플릿 8종(llms.txt 3종, Organization·Product·Service·FAQPage JSON-LD 4종, robots.txt) ZIP입니다. [ ] 자리만 바꿔 사이트에 올리면 되고, 결제 즉시 ZIP으로 받습니다."}}
       ]
     }
