@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자주 묻는 질문 10개 만들기 — 고객이 실제로 묻는 말투로 FAQ 초안 | 실무 도구함</title>
+<meta name="description" content="가게·회사 정보를 넣으면 고객이 실제로 묻는 말투의 질문 10개와 답변 첫 문장 틀을 만들어 드립니다. 공개할 때는 가장 많이 묻는 5개만 고르는 걸 추천합니다. 무료, 회원가입 없음, 입력한 정보는 이 기기 밖으로 보내지 않습니다. AI 검색 노출을 약속하지 않습니다.">
+<meta name="keywords" content="자주 묻는 질문 만들기, FAQ 생성, GEO, AI 검색 최적화, FAQPage, 소상공인 FAQ">
+<meta name="theme-color" content="#1A2A4A">
+<meta property="og:title" content="자주 묻는 질문 10개 만들기 — AI 검색이 인용하기 쉬운 FAQ 초안">
+<meta property="og:description" content="고객이 실제로 묻는 말투로 질문 10개를 만들고, 답변 첫 문장 틀까지 잡아 드립니다. 무료·가입 없음.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://usnam1280.github.io/workbench-tools/geo/faq/">
+<style>
+  :root{
+    --navy:#1A2A4A; --navy-2:#12203A; --navy-3:#243A63;
+    --gold:#D9A441; --gold-deep:#9B6E13; --gold-soft:#FBF1DA;
+    --green:#1E9E63; --green-deep:#157A4B; --green-soft:#E8F6EF;
+    --red:#C2410C; --red-soft:#FDEEE6;
+    --ink:#182033; --ink-2:#3C465C; --muted:#6B7488;
+    --line:#E3E8F1; --line-2:#EDF1F7; --bg:#F4F6FA; --card:#fff;
+    --radius:20px; --shadow:0 12px 34px rgba(19,34,62,.09); --shadow-sm:0 2px 10px rgba(19,34,62,.06);
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.hero{position:relative;color:#fff;overflow:hidden;padding:26px 0 52px;
+    background:radial-gradient(900px 420px at 82% -10%,rgba(217,164,65,.22),transparent 62%),
+               radial-gradient(720px 380px at 4% 110%,rgba(46,110,196,.35),transparent 60%),
+               linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);}
+  .brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;color:#fff}
+  .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gold);color:#1A2A4A;font-weight:800;font-size:12px;letter-spacing:.5px}
+  .navlinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .navlink{font-size:13px;color:#dfe7f5;text-decoration:none;border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px}
+  .navlink:hover{background:rgba(255,255,255,.12)}
+  .free-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#f6e6c3;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.12);padding:5px 11px;border-radius:999px}
+  .free-badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+  h1{font-size:clamp(25px,4.4vw,38px);line-height:1.28;margin:0 0 12px;letter-spacing:-.5px;font-weight:800}
+  h1 b{color:var(--gold)}
+  .lede{margin:0;color:#cfd9ea;font-size:clamp(14.5px,2vw,16.5px);max-width:680px}
+  .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:#b9c7de}
+  .hero-meta span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
+  main{padding:0 0 64px}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,30px);margin-top:-32px;position:relative;z-index:3}
+  h2{font-size:clamp(19px,2.6vw,23px);margin:44px 0 8px;letter-spacing:-.3px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--ink)}
+  p{margin:8px 0}
+  p.note{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+  .fineprint{font-size:12px;color:var(--muted);line-height:1.7}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .step{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);background:#F7F9FD;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px}
+  .step b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-size:11px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+  label{display:block;font-weight:600;margin:14px 0 6px;font-size:14.5px}
+  input,select{width:100%;padding:12px;border:1px solid #ccd2d9;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid rgba(217,164,65,.55);outline-offset:2px;border-color:var(--gold)}
+  .make{width:100%;padding:14px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:16px;font-weight:700;margin-top:18px;cursor:pointer}
+  .make:hover{background:var(--navy-3)}
+  .out{white-space:pre-wrap;background:#F7F9FD;border:1px solid var(--line-2);border-radius:12px;padding:14px;margin:10px 0;line-height:1.7;font-size:15px}
+  .small{color:var(--muted);font-size:13px;line-height:1.55}
+  .copy{background:#fff;color:var(--ink);border:1px solid #ccd2d9;margin-top:6px;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:13.5px}
+  .copy:hover{background:#F7F9FD}
+  .cta{display:block;text-align:center;width:100%;padding:14px;border-radius:12px;background:var(--gold);color:#1A2A4A;font-size:16px;font-weight:800;margin-top:18px;text-decoration:none}
+  .cta:hover{filter:brightness(.97)}
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+  .tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .tip b{display:block;font-size:14.5px;margin-bottom:4px}
+  .tip p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.6}
+  .others{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+  .others a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;font-size:14px;font-weight:700}
+  .others a:hover{border-color:var(--gold)}
+  .others span{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--ink-2);text-decoration:none;margin-right:14px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="brand" href="../../"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</a>
+      <div class="navlinks">
+        <a class="navlink" href="../">8호 · AI 검색(GEO) 자가점검</a>
+        <a class="navlink" href="../intro/">GEO 입구 도구 · 소개 문장</a>
+        <a class="navlink" href="../../">전체 도구</a>
+        <span class="free-badge"><i></i>무료 · 가입 없이</span>
+      </div>
+    </div>
+    <h1>고객이 실제로 묻는 <b>질문 10개</b>,<br>답변 틀까지.</h1>
+    <p class="lede">가게·회사 정보를 넣으면 고객이 실제로 묻는 말투로 질문 10개를 만들고, 답변 첫 문장 틀까지 잡아 드립니다. 공개할 때는 가장 많이 묻는 5개만 고르는 게 좋습니다.</p>
+    <div class="hero-meta">
+      <span>무료 · 회원가입 없음</span>
+      <span>입력한 정보 서버 전송 0건</span>
+      <span>빈칸 [ ]은 사실만 채워서</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="tool-title">
+    <div class="steps">
+      <span class="step"><b>1</b> 가게·회사 정보 입력</span>
+      <span class="step"><b>2</b> 질문·답변 틀 10개 확인</span>
+      <span class="step"><b>3</b> 많이 묻는 5개만 골라 공개</span>
+    </div>
+    <h2 id="tool-title" style="margin:0 0 4px">자주 묻는 질문 10개 만들기</h2>
+    <p class="note">무료 · 회원가입 없음 · 입력한 정보는 이 기기 밖으로 보내지 않습니다. 빈칸 [ ]은 사실만 채워 주세요. AI 검색 노출을 약속하지 않습니다.</p>
+
+    <div class="card">
+      <label for="name">가게·회사 이름 *</label><input id="name" placeholder="예: 행복치과">
+      <label for="biz">업종 *</label><select id="biz"><option>병원·의원</option><option>음식점</option><option>학원</option><option>쇼핑몰</option><option>전문서비스</option><option>기타</option></select>
+      <label for="region">지역</label><input id="region" placeholder="예: 서울 강남">
+      <label for="service">주요 서비스·상품 *</label><input id="service" placeholder="예: 임플란트·교정 진료">
+      <label for="who">누구를 돕나요?</label><input id="who" placeholder="예: 임플란트를 고민하는 분">
+      <label for="hours">영업시간 (있는 것만)</label><input id="hours" placeholder="예: 평일 오전 9시~저녁 8시">
+      <label for="contact">예약·문의 방법 (있는 것만)</label><input id="contact" placeholder="예: 전화 또는 네이버 예약">
+      <button class="make" id="make" type="button">질문 10개 만들기</button>
+    </div>
+
+    <div class="card" id="result" hidden>
+      <h3>질문·답변 틀 10개</h3>
+      <p class="small">답변은 첫 문장에 결론부터 쓰고, 그 뒤에 자세한 내용을 붙이세요. 같은 질문을 홈페이지·플레이스·프로필에 똑같이 두면 AI가 같은 업체로 이해하기 쉽습니다.</p>
+      <div class="out" id="o1"></div><button class="copy" type="button" data-t="o1">전체 복사</button>
+      <a class="cta" href="https://usnam1280.github.io/workbench-tools/geo/">내 GEO 준비도 점수 확인하기</a>
+      <p class="small">점수는 실제 AI 검색 측정값이 아닌 준비도 점수입니다.</p>
+    </div>
+  </section>
+
+  <h2>FAQ를 이렇게 쓰면 좋습니다</h2>
+  <div class="tips">
+    <div class="tip"><b>1 · 공개는 5개만</b><p>10개 후보 중 실제 손님이 가장 많이 묻는 5개만 골라 홈페이지에 올리세요. 짧고 분명한 FAQ가 읽기 쉽고 인용되기 쉽습니다.</p></div>
+    <div class="tip"><b>2 · 첫 문장에 결론</b><p>답변 첫 문장에 결론을 쓰고, 그 뒤에 조건·예외를 붙이세요. AI는 첫 문장을 그대로 인용하는 경우가 많습니다.</p></div>
+    <div class="tip"><b>3 · 빈칸은 사실만</b><p>[가격], [주소], [소요 시간] 같은 빈칸은 확인된 사실만 채우세요. 모르면 그 질문을 빼는 편이 낫습니다.</p></div>
+  </div>
+
+  <h2>같이 쓰면 좋은 무료 도구</h2>
+  <ul class="others">
+    <li><a href="../">8호 · AI 검색(GEO) 1분 자가점검<span>8문항으로 우리 사이트가 AI 검색에 인용될 구조인지 100점으로 확인합니다.</span></a></li>
+    <li><a href="../intro/">GEO 입구 도구 · AI 소개 문장 만들기<span>가게·회사 소개를 AI가 읽기 쉬운 3가지 길이로 만듭니다.</span></a></li>
+    <li><a href="../../">실무 도구함 전체 무료 도구 보기<span>세금 환급·IR 런웨이·플랫폼 수수료·프롬프트·견적 마진 계산기.</span></a></li>
+  </ul>
+
+  <p class="fineprint" style="margin-top:20px">이 도구는 입력한 정보를 바탕으로 FAQ 초안 틀을 만드는 참고 도구입니다. 답변의 사실 여부는 직접 확인해 주세요. AI 검색 노출·순위·매출을 보장하지 않으며, 입력한 정보는 서버로 전송·저장되지 않습니다.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../../">1호 세금 계산기</a>
+    <a href="../../ir/">2호 IR 계산기</a>
+    <a href="../../fee/">3호 수수료 계산기</a>
+    <a href="../../prompt/">4호 프롬프트 생성기</a>
+    <a href="../../quote/">7호 견적 계산기</a>
+    <a href="../">8호 AI 검색(GEO) 자가점검</a>
+    <a href="../../en/">EN Toolkits (English)</a>
+    <p class="fineprint" style="margin:10px 0 0">
+      실무 도구함 · WorkBench — 무료 도구 08-3 · 자주 묻는 질문 10개 만들기. 입력한 정보는 브라우저 안에서만 쓰이고 수집·저장·전송하지 않습니다.
+    </p>
+  </div>
+</footer>
+
+<noscript><p style="padding:20px;text-align:center">이 도구는 자바스크립트로 질문을 만듭니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+// PURE-START
+function hasBatchim(word){
+ const ch=word.trim().slice(-1),code=ch.charCodeAt(0);
+ if(code<0xAC00||code>0xD7A3)return false;
+ return (code-0xAC00)%28!==0;
+}
+function topic(word){return word+(hasBatchim(word)?'은':'는');}
+function objectParticle(word){return word+(hasBatchim(word)?'을':'를');}
+function withParticle(word){return word+(hasBatchim(word)?'과':'와');}
+function directionParticle(word){const code=word.trim().slice(-1).charCodeAt(0);if(code<0xAC00||code>0xD7A3)return word+'으로';const b=(code-0xAC00)%28;return word+((b===0||b===8)?'로':'으로');}
+function makeFaq({name,biz,region,service,who,hours,contact}){
+ const place=region||'[지역]';
+ const target=who||'[주요 고객]';
+ const time=hours||'[영업시간]';
+ const how=contact||'[예약·문의 방법]';
+ const qa=[
+  [`${topic(name)} 어디에 있나요?`,`${topic(name)} ${place}에 있는 ${biz}입니다. 자세한 주소는 [주소]입니다.`],
+  [`${name}에서는 무엇을 하나요?`,`${topic(name)} ${objectParticle(service)} 제공합니다. 자세한 내용은 [서비스 범위]를 확인해 주세요.`],
+  [`${topic(service)} 누구에게 맞나요?`,`${topic(service)} ${target}에게 맞습니다. 맞지 않는 경우는 [해당 없는 경우]입니다.`],
+  [`${name} 영업시간은 어떻게 되나요?`,`${name} 영업시간은 ${time}입니다. 쉬는 날은 [휴무일]입니다.`],
+  [`${service} 비용은 얼마인가요?`,`${service} 비용은 [가격 또는 가격 범위]입니다. 정확한 금액은 [확인 방법]으로 확인해 주세요.`],
+  [`${name} 예약은 어떻게 하나요?`,`${name} 예약은 ${directionParticle(how)} 할 수 있습니다. 당일 가능 여부는 [당일 가능 여부]입니다.`],
+  [`${objectParticle(service)} 받기 전에 무엇을 준비해야 하나요?`,`준비물은 [준비물]입니다. 처음 오시는 분은 [첫 방문 안내]를 먼저 확인해 주세요.`],
+  [`${objectParticle(service)} 받는 데 얼마나 걸리나요?`,`${objectParticle(service)} 받는 데 보통 [소요 시간] 걸립니다. 상황에 따라 달라지는 부분은 [달라지는 조건]입니다.`],
+  [`${topic(name)} 다른 ${withParticle(biz)} 무엇이 다른가요?`,`${name}의 차이는 [확인 가능한 차이 1가지]입니다. 근거는 [확인할 수 있는 자료·수치]입니다.`],
+  [`${name}에 문의하려면 어디로 연락하나요?`,`${name} 문의는 ${directionParticle(how)} 해 주세요. 답변 시간은 [답변 가능 시간]입니다.`]
+ ];
+ return qa.map(([q,a],i)=>`${i+1}. Q. ${q}\n   A. ${a}`).join('\n\n');
+}
+// PURE-END
+$('make').onclick=()=>{
+ const input={name:$('name').value.trim(),biz:$('biz').value,region:$('region').value.trim(),service:$('service').value.trim(),who:$('who').value.trim(),hours:$('hours').value.trim(),contact:$('contact').value.trim()};
+ if(!input.name||!input.service){alert('이름과 주요 서비스를 입력해 주세요.');return;}
+ $('o1').textContent=makeFaq(input);
+ $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'});
+};
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+ const text=$(b.dataset.t).textContent;
+ try{await navigator.clipboard.writeText(text);}
+ catch(e){
+  const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  document.execCommand('copy');ta.remove();
+ }
+ b.textContent='복사됨';setTimeout(()=>b.textContent='전체 복사',1500);
+});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"자주 묻는 질문 10개 만들기",
+  "url":"https://usnam1280.github.io/workbench-tools/geo/faq/",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "description":"가게·회사 정보를 넣으면 고객이 실제로 묻는 말투의 질문 10개와 답변 첫 문장 틀을 만드는 무료 도구입니다. 공개는 많이 묻는 5개만 고르도록 안내합니다. 입력은 브라우저 밖으로 전송되지 않습니다.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+  "isAccessibleForFree":true,
+  "publisher":{"@type":"Organization","name":"WorkBench Tools","url":"https://usnam1280.github.io/workbench-tools/"}
+}
+</script>
+</body>
+</html>

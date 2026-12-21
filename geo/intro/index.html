@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 소개 문장 만들기 — 가게·회사 소개를 AI가 인용하기 쉬운 3가지 길이로 | 실무 도구함</title>
+<meta name="description" content="가게·회사 이름, 업종, 지역, 하는 일을 넣으면 AI 검색이 인용하기 쉬운 소개 문장을 한 문장·짧은 소개·긴 소개 3가지 길이로 만들어 드립니다. 무료, 회원가입 없음, 입력한 정보는 이 기기 밖으로 보내지 않습니다. AI 검색 노출을 약속하지 않습니다.">
+<meta name="keywords" content="AI 소개 문장, GEO, AI 검색 최적화, 회사 소개 문장 만들기, 가게 소개, ChatGPT 인용">
+<meta name="theme-color" content="#1A2A4A">
+<meta property="og:title" content="AI 소개 문장 만들기 — AI가 읽기 쉬운 소개를 3가지 길이로">
+<meta property="og:description" content="가게·회사 정보를 넣으면 AI 검색이 인용하기 쉬운 소개 문장을 한 문장·짧은 소개·긴 소개로 만들어 드립니다. 무료·가입 없음.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://usnam1280.github.io/workbench-tools/geo/intro/">
+<style>
+  :root{
+    --navy:#1A2A4A; --navy-2:#12203A; --navy-3:#243A63;
+    --gold:#D9A441; --gold-deep:#9B6E13; --gold-soft:#FBF1DA;
+    --green:#1E9E63; --green-deep:#157A4B; --green-soft:#E8F6EF;
+    --red:#C2410C; --red-soft:#FDEEE6;
+    --ink:#182033; --ink-2:#3C465C; --muted:#6B7488;
+    --line:#E3E8F1; --line-2:#EDF1F7; --bg:#F4F6FA; --card:#fff;
+    --radius:20px; --shadow:0 12px 34px rgba(19,34,62,.09); --shadow-sm:0 2px 10px rgba(19,34,62,.06);
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.hero{position:relative;color:#fff;overflow:hidden;padding:26px 0 52px;
+    background:radial-gradient(900px 420px at 82% -10%,rgba(217,164,65,.22),transparent 62%),
+               radial-gradient(720px 380px at 4% 110%,rgba(46,110,196,.35),transparent 60%),
+               linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);}
+  .brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;color:#fff}
+  .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gold);color:#1A2A4A;font-weight:800;font-size:12px;letter-spacing:.5px}
+  .navlinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .navlink{font-size:13px;color:#dfe7f5;text-decoration:none;border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px}
+  .navlink:hover{background:rgba(255,255,255,.12)}
+  .free-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#f6e6c3;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.12);padding:5px 11px;border-radius:999px}
+  .free-badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+  h1{font-size:clamp(25px,4.4vw,38px);line-height:1.28;margin:0 0 12px;letter-spacing:-.5px;font-weight:800}
+  h1 b{color:var(--gold)}
+  .lede{margin:0;color:#cfd9ea;font-size:clamp(14.5px,2vw,16.5px);max-width:680px}
+  .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:#b9c7de}
+  .hero-meta span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
+  main{padding:0 0 64px}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,30px);margin-top:-32px;position:relative;z-index:3}
+  h2{font-size:clamp(19px,2.6vw,23px);margin:44px 0 8px;letter-spacing:-.3px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--ink)}
+  p{margin:8px 0}
+  p.note{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+  .fineprint{font-size:12px;color:var(--muted);line-height:1.7}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .step{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);background:#F7F9FD;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px}
+  .step b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-size:11px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+  label{display:block;font-weight:600;margin:14px 0 6px;font-size:14.5px}
+  input,select{width:100%;padding:12px;border:1px solid #ccd2d9;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid rgba(217,164,65,.55);outline-offset:2px;border-color:var(--gold)}
+  .make{width:100%;padding:14px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-size:16px;font-weight:700;margin-top:18px;cursor:pointer}
+  .make:hover{background:var(--navy-3)}
+  .out{white-space:pre-wrap;background:#F7F9FD;border:1px solid var(--line-2);border-radius:12px;padding:14px;margin:10px 0;line-height:1.65}
+  .small{color:var(--muted);font-size:13px;line-height:1.55}
+  .copy{background:#fff;color:var(--ink);border:1px solid #ccd2d9;margin-top:6px;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:13.5px}
+  .copy:hover{background:#F7F9FD}
+  .cta{display:block;text-align:center;width:100%;padding:14px;border-radius:12px;background:var(--gold);color:#1A2A4A;font-size:16px;font-weight:800;margin-top:18px;text-decoration:none}
+  .cta:hover{filter:brightness(.97)}
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+  .tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .tip b{display:block;font-size:14.5px;margin-bottom:4px}
+  .tip p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.6}
+  .others{display:flex;flex-direction:column;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+  .others a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;font-size:14px;font-weight:700}
+  .others a:hover{border-color:var(--gold)}
+  .others span{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--ink-2);text-decoration:none;margin-right:14px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="brand" href="../../"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</a>
+      <div class="navlinks">
+        <a class="navlink" href="../">8호 · AI 검색(GEO) 자가점검</a>
+        <a class="navlink" href="../faq/">GEO 입구 도구 · FAQ 10개</a>
+        <a class="navlink" href="../../">전체 도구</a>
+        <span class="free-badge"><i></i>무료 · 가입 없이</span>
+      </div>
+    </div>
+    <h1>AI가 읽기 쉬운 <b>한 줄 소개</b>,<br>3가지 길이로.</h1>
+    <p class="lede">가게·회사 정보를 넣으면 AI 검색이 인용하기 쉬운 소개 문장을 한 문장·짧은 소개·긴 소개로 만들어 드립니다. 같은 문장을 홈페이지, 플레이스, SNS 프로필에 똑같이 두면 AI가 같은 업체로 이해하기 쉽습니다.</p>
+    <div class="hero-meta">
+      <span>무료 · 회원가입 없음</span>
+      <span>입력한 정보 서버 전송 0건</span>
+      <span>만든 문장은 사실 확인 후 사용</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="tool-title">
+    <div class="steps">
+      <span class="step"><b>1</b> 가게·회사 정보 입력</span>
+      <span class="step"><b>2</b> 3가지 길이의 소개 문장 확인</span>
+      <span class="step"><b>3</b> 복사해서 홈페이지·플레이스에 같은 문장으로</span>
+    </div>
+    <h2 id="tool-title" style="margin:0 0 4px">AI 소개 문장 만들기</h2>
+    <p class="note">무료 · 회원가입 없음 · 입력한 정보는 이 기기 밖으로 보내지 않습니다. 만든 문장은 사실인지 확인한 뒤 사용하세요. AI 검색 노출을 약속하지 않습니다.</p>
+
+    <div class="card">
+      <label for="name">가게·회사 이름 *</label><input id="name" placeholder="예: 행복치과">
+      <label for="biz">업종 *</label><select id="biz"><option>병원·의원</option><option>음식점</option><option>학원</option><option>쇼핑몰</option><option>전문서비스</option><option>기타</option></select>
+      <label for="region">지역</label><input id="region" placeholder="예: 서울 강남">
+      <label for="who">누구를 돕나요?</label><input id="who" placeholder="예: 임플란트를 고민하는 분">
+      <label for="what">무엇을 하나요? *</label><input id="what" placeholder="예: 임플란트·교정 진료">
+      <label for="fact">사실 근거 1개 (있는 것만)</label><input id="fact" placeholder="예: 평일 저녁 8시까지 진료">
+      <button class="make" id="make" type="button">소개 문장 만들기</button>
+    </div>
+
+    <div class="card" id="result" hidden>
+      <h3>한 문장 (프로필·소개 첫 줄용)</h3><div class="out" id="o1"></div><button class="copy" type="button" data-t="o1">복사</button>
+      <h3>짧은 소개 (약 50자~100자)</h3><div class="out" id="o2"></div><button class="copy" type="button" data-t="o2">복사</button>
+      <h3>긴 소개 (홈페이지·플레이스용)</h3><div class="out" id="o3"></div><button class="copy" type="button" data-t="o3">복사</button>
+      <p class="small">같은 문장을 홈페이지, 플레이스, SNS 프로필에 똑같이 두면 AI가 같은 업체로 이해하기 쉽습니다.</p>
+      <a class="cta" href="https://usnam1280.github.io/workbench-tools/geo/">내 GEO 준비도 점수 확인하기</a>
+      <p class="small">점수는 실제 AI 검색 측정값이 아닌 준비도 점수입니다.</p>
+    </div>
+  </section>
+
+  <h2>만든 문장을 어디에 넣나요</h2>
+  <div class="tips">
+    <div class="tip"><b>1 · 홈페이지 첫 화면</b><p>회사명·업종·누구에게 무엇을 해주는지가 첫 화면 제목 아래 한 줄로 보이면 AI가 사이트를 요약하기 쉽습니다.</p></div>
+    <div class="tip"><b>2 · 네이버 플레이스·프로필</b><p>소개 문장을 플레이스와 SNS 프로필에 같은 표현으로 두면 서로 다른 곳이 같은 업체로 묶여 인식됩니다.</p></div>
+    <div class="tip"><b>3 · 사실 근거는 있는 것만</b><p>영업시간·가격·기간처럼 확인 가능한 사실만 넣으세요. 없는 사실을 지어내면 틀린 정보로 인용될 수 있습니다.</p></div>
+  </div>
+
+  <h2>같이 쓰면 좋은 무료 도구</h2>
+  <ul class="others">
+    <li><a href="../">8호 · AI 검색(GEO) 1분 자가점검<span>8문항으로 우리 사이트가 AI 검색에 인용될 구조인지 100점으로 확인합니다.</span></a></li>
+    <li><a href="../faq/">GEO 입구 도구 · 자주 묻는 질문 10개 만들기<span>고객이 실제로 묻는 질문 10개와 답변 첫 문장 틀을 만들고, 공개할 5개를 고릅니다.</span></a></li>
+    <li><a href="../../">실무 도구함 전체 무료 도구 보기<span>세금 환급·IR 런웨이·플랫폼 수수료·프롬프트·견적 마진 계산기.</span></a></li>
+  </ul>
+
+  <p class="fineprint" style="margin-top:20px">이 도구는 입력한 정보를 바탕으로 소개 문장의 틀을 만드는 참고 도구입니다. 문장의 사실 여부는 직접 확인해 주세요. AI 검색 노출·순위·매출을 보장하지 않으며, 입력한 정보는 서버로 전송·저장되지 않습니다.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../../">1호 세금 계산기</a>
+    <a href="../../ir/">2호 IR 계산기</a>
+    <a href="../../fee/">3호 수수료 계산기</a>
+    <a href="../../prompt/">4호 프롬프트 생성기</a>
+    <a href="../../quote/">7호 견적 계산기</a>
+    <a href="../">8호 AI 검색(GEO) 자가점검</a>
+    <a href="../../en/">EN Toolkits (English)</a>
+    <p class="fineprint" style="margin:10px 0 0">
+      실무 도구함 · WorkBench — 무료 도구 08-2 · AI 소개 문장 만들기. 입력한 정보는 브라우저 안에서만 쓰이고 수집·저장·전송하지 않습니다.
+    </p>
+  </div>
+</footer>
+
+<noscript><p style="padding:20px;text-align:center">이 도구는 자바스크립트로 문장을 만듭니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+// PURE-START
+function hasBatchim(word){
+ const ch=word.trim().slice(-1),code=ch.charCodeAt(0);
+ if(code<0xAC00||code>0xD7A3)return false;
+ return (code-0xAC00)%28!==0;
+}
+function topic(word){return word+(hasBatchim(word)?'은':'는');}
+function objectParticle(word){return word+(hasBatchim(word)?'을':'를');}
+function directionParticle(word){
+ const code=word.trim().slice(-1).charCodeAt(0);
+ if(code<0xAC00||code>0xD7A3)return word+'로';
+ const batchim=(code-0xAC00)%28;
+ return word+((batchim===0||batchim===8)?'로':'으로');
+}
+function cleanFact(fact){return fact.replace(/[.\s]+$/,'');}
+function makeSentences({name,biz,region,who,what,fact}){
+ const place=region?region+' ':'';
+ const factSentence=fact?` ${cleanFact(fact)}.`:'';
+ return [
+  `${topic(name)} ${place}${who?objectParticle(who)+' 위한 ':''}${what} ${biz}입니다.`,
+  `${topic(name)}${region?' '+region+'에서':''} ${objectParticle(what)} 제공합니다.${factSentence}`,
+  `${topic(name)} ${place}${directionParticle(biz)}, ${who?objectParticle(who)+' 대상으로 ':''}${objectParticle(what)} 제공합니다.${factSentence} 자세한 내용은 공식 채널에서 확인해 주세요.`
+ ];
+}
+// PURE-END
+$('make').onclick=()=>{
+ const input={name:$('name').value.trim(),biz:$('biz').value,region:$('region').value.trim(),who:$('who').value.trim(),what:$('what').value.trim(),fact:$('fact').value.trim()};
+ if(!input.name||!input.what){alert('이름과 하는 일을 입력해 주세요.');return;}
+ const out=makeSentences(input);
+ $('o1').textContent=out[0];$('o2').textContent=out[1];$('o3').textContent=out[2];
+ $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'});
+};
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+ const text=$(b.dataset.t).textContent;
+ try{await navigator.clipboard.writeText(text);}
+ catch(e){
+  const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  document.execCommand('copy');ta.remove();
+ }
+ b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1500);
+});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"AI 소개 문장 만들기",
+  "url":"https://usnam1280.github.io/workbench-tools/geo/intro/",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "description":"가게·회사 정보를 넣으면 AI 검색이 인용하기 쉬운 소개 문장을 한 문장·짧은 소개·긴 소개 3가지 길이로 만드는 무료 도구입니다. 입력은 브라우저 밖으로 전송되지 않습니다.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+  "isAccessibleForFree":true,
+  "publisher":{"@type":"Organization","name":"WorkBench Tools","url":"https://usnam1280.github.io/workbench-tools/"}
+}
+</script>
+</body>
+</html>
