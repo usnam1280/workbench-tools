@@ -189,7 +189,7 @@ function makeSentences({name,biz,region,who,what,fact}){
  const place=region?region+' ':'';
  const factSentence=fact?` ${cleanFact(fact)}.`:'';
  return [
-  `${topic(name)} ${place}${who?objectParticle(who)+' 위한 ':''}${what}${objectParticle(what)} 제공하는 ${biz}입니다.`,
+  `${topic(name)} ${place}${who?objectParticle(who)+' 위한 ':''}${objectParticle(what)} 제공하는 ${biz}입니다.`,
   `${topic(name)}${region?' '+region+'에서':''} ${objectParticle(what)} 제공합니다.${factSentence}`,
   `${topic(name)} ${place}${directionParticle(biz)}, ${who?objectParticle(who)+' 대상으로 ':''}${objectParticle(what)} 제공합니다.${factSentence} 자세한 내용은 공식 채널에서 확인해 주세요.`
  ];
