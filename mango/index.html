@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>검은망고 전용 혜택 — AI 에이전트 권한·유출 7일 점검 체크리스트 (무료 PDF) | 실무 도구함</title>
+<meta name="description" content="검은망고 이용자 전용 무료 혜택. AI 에이전트가 무엇에 접근하고 어디까지 내보낼 수 있는지 하루 한 칸씩 7일 동안 정리하는 권한·유출 점검 체크리스트(PDF 4쪽 + 웹 바로보기). 로그인·결제 없음. 확인일 2026-12-23.">
+<meta name="keywords" content="AI 에이전트 보안, AI 에이전트 권한 관리, 사내 AI 도입 체크리스트, AI 유출 방지, 검은망고 전용 혜택, 무료 체크리스트">
+<meta name="theme-color" content="#1A2A4A">
+<meta property="og:title" content="검은망고 전용 혜택 — AI 에이전트 권한·유출 7일 점검 체크리스트 (무료 PDF)">
+<meta property="og:description" content="AI 에이전트의 열쇠(권한)부터 7일 동안 점검하는 무료 체크리스트. PDF 4쪽 + 웹 바로보기. 로그인·결제 없음.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://usnam1280.github.io/workbench-tools/mango/">
+<style>
+  :root{
+    --navy:#1A2A4A; --navy-2:#12203A; --navy-3:#243A63;
+    --gold:#D9A441; --gold-deep:#9B6E13; --gold-soft:#FBF1DA;
+    --green:#1E9E63; --green-soft:#E8F6EF;
+    --ink:#182033; --ink-2:#3C465C; --muted:#6B7488;
+    --line:#E3E8F1; --line-2:#EDF1F7; --bg:#F4F6FA; --card:#fff;
+    --blue:#1D4ED8; --blue-soft:#F8FAFF; --blue-line:#DBEAFE;
+    --radius:20px; --shadow:0 12px 34px rgba(19,34,62,.09); --shadow-sm:0 2px 10px rgba(19,34,62,.06);
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.hero{position:relative;color:#fff;overflow:hidden;padding:26px 0 56px;
+    background:radial-gradient(900px 420px at 82% -10%,rgba(217,164,65,.22),transparent 62%),
+               radial-gradient(720px 380px at 4% 110%,rgba(46,110,196,.35),transparent 60%),
+               linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);}
+  .brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;color:#fff}
+  .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gold);color:#1A2A4A;font-weight:800;font-size:12px;letter-spacing:.5px}
+  .navlinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .navlink{font-size:13px;color:#dfe7f5;text-decoration:none;border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px}
+  .navlink:hover{background:rgba(255,255,255,.12)}
+  .free-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#f6e6c3;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.12);padding:5px 11px;border-radius:999px}
+  .free-badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+  .mango-tag{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#1A2A4A;background:var(--gold);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+  h1{font-size:clamp(25px,4.4vw,38px);line-height:1.28;margin:0 0 12px;letter-spacing:-.5px;font-weight:800}
+  h1 b{color:var(--gold)}
+  .lede{margin:0;color:#cfd9ea;font-size:clamp(14.5px,2vw,16.5px);max-width:700px}
+  .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:#b9c7de}
+  .hero-meta span{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .btn{display:inline-block;background:var(--gold);color:#1A2A4A;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:12px;font-size:14.5px;border:none;cursor:pointer;line-height:1.4}
+  .btn:hover{filter:brightness(.97)}
+  .btn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.4);font-weight:700}
+  .btn.small{padding:7px 13px;font-size:13px;border-radius:10px}
+  .btn.line{background:#fff;color:var(--navy);border:1px solid #C9D3E4;font-weight:700}
+  main{padding:0 0 64px}
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,30px);margin-top:-34px;position:relative;z-index:3}
+  h2{font-size:clamp(19px,2.6vw,23px);margin:44px 0 8px;letter-spacing:-.3px}
+  h3{font-size:17px;margin:22px 0 8px}
+  p{margin:8px 0}
+  p.note{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+  .fineprint{font-size:12px;color:var(--muted);line-height:1.7}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .step{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);background:#F7F9FD;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px}
+  .step b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-size:11px}
+  figure.shot{margin:16px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  figure.shot img{display:block;width:100%;height:auto}
+  figure.shot figcaption{padding:9px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line-2);background:#FAFBFE}
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:14px 0 6px}
+  .day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+  .day .chip{font-size:12px;font-weight:800;color:var(--blue)}
+  .day h4{margin:2px 0 4px;font-size:15.5px}
+  .day p{margin:0 0 6px;font-size:14px;color:var(--ink-2)}
+  .day .keep{font-size:12.5px;font-weight:700;color:var(--blue);margin:0}
+  .tablewrap{overflow-x:auto;margin:12px 0 6px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table.matrix{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
+  table.matrix th{text-align:left;font-size:12px;color:var(--muted);padding:9px 12px;border-bottom:1px solid #D1D5DB;background:#FAFBFE;white-space:nowrap}
+  table.matrix td{padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  table.matrix tr:last-child td{border-bottom:none}
+  table.matrix td.k{font-weight:800;white-space:nowrap}
+  table.matrix td.k small{display:block;font-weight:400;color:#9AA3B5;font-size:11px}
+  table.matrix td b{display:block}
+  table.matrix td span.sub{color:var(--muted);font-size:12px}
+  .em{color:var(--blue);font-weight:800}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card h4{margin:0 0 4px;font-size:14.5px}
+  .card p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .tool-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+  .tool-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+  .tool-list .t{font-weight:700}
+  .tool-list .d{font-size:12.5px;color:var(--muted);display:block}
+  .tool-list a.go{white-space:nowrap;text-decoration:none;font-weight:800;color:var(--blue);border:1px solid var(--blue-line);background:var(--blue-soft);padding:7px 13px;border-radius:10px;font-size:13px}
+  .paid li{border-color:var(--line);background:#fff}
+  .price{font-weight:800;color:var(--ink);font-size:13px;white-space:nowrap}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+  details summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--muted);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details p{font-size:14px;color:var(--ink-2);margin:8px 0 0}
+  .cta{margin-top:34px;background:linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:var(--radius);padding:clamp(20px,3vw,30px)}
+  .cta h3{color:#fff;margin:0 0 8px;font-size:19px}
+  .cta p{color:#cfd9ea;margin:0 0 16px;font-size:14.5px}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap}
+  .cta .btn.ghost{color:#fff}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--ink-2);text-decoration:none;margin-right:14px;white-space:nowrap}
+  footer a:hover{text-decoration:underline}
+  .divider{height:1px;background:var(--line);margin:26px 0}
+  .hit{scroll-margin-top:16px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "이 혜택은 정말 무료인가요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "네. 검은망고 이용자분께 드리는 무료 체크리스트입니다. 로그인·이메일 입력·결제 없이 PDF를 내려받거나 이 페이지에서 바로 볼 수 있습니다."}},
+    {"@type": "Question", "name": "PDF 말고 웹에서도 볼 수 있나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "네. 이 페이지에 7일 점검 체크리스트와 권한 매트릭스 전체가 들어 있습니다. PDF는 A4 4쪽으로, 인쇄하거나 사내에 공유하기 좋게 정리한 것입니다."}},
+    {"@type": "Question", "name": "개인정보를 입력해야 하나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이름·이메일·회사명을 묻지 않습니다. 함께 연결된 무료 12문항 갭체크도 입력값을 서버로 보내지 않고 브라우저 안에서만 계산합니다."}},
+    {"@type": "Question", "name": "어떤 AI 에이전트에 써야 하나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "메일·문서·캘린더에 연결해 쓰는 AI 에이전트나 챗봇·자동화 도구 1개를 떠올리면 됩니다. 에이전트 1개 × 권한 4칸(읽기·초안·쓰기·보내기·삭제)으로 적는 실무 점검표입니다."}},
+    {"@type": "Question", "name": "사고 예방을 보장하나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 체크리스트는 에이전트 1개를 기준으로 점검하는 실무 순서이며, 사고 예방을 보장하지 않습니다. 점검 결과와 고칠 순서를 문서로 남기는 데 목적이 있습니다."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="brand" href="../"><span class="brand-mark">WB</span>실무 도구함 · WorkBench</a>
+      <div class="navlinks">
+        <a class="navlink" href="../">무료 도구 허브</a>
+        <a class="navlink" href="../geo/">AI 검색(GEO) 자가점검</a>
+        <a class="navlink" href="https://usnam1280.github.io/agent-guardian/">Agent Guardian</a>
+        <a class="navlink" href="https://check.techheal.app">무료 12문항 갭체크</a>
+        <span class="free-badge"><i></i>검은망고 전용 혜택 · 무료</span>
+      </div>
+    </div>
+    <div class="mango-tag">🥭 검은망고 이용자 전용 혜택</div>
+    <h1>AI 에이전트의 <b>열쇠(권한)</b>부터<br>7일 동안 점검하는 체크리스트</h1>
+    <p class="lede">AI 에이전트가 어디까지 읽고, 어디까지 내보낼 수 있는지 하루 한 칸씩 7일 동안 정리합니다. 검은망고에서 오신 분께 <strong>무료 PDF(4쪽)</strong>와 이 페이지의 웹 바로보기를 그대로 드립니다. 로그인·이메일 입력·결제 없음.</p>
+    <div class="hero-meta">
+      <span>무료 PDF · A4 4쪽</span>
+      <span>웹 바로보기</span>
+      <span>확인일 2026-12-23</span>
+      <span>입력값 서버 전송 0건</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="./mango_ai_agent_7day_checklist.pdf" download>📄 PDF 다운로드 (A4 4쪽)</a>
+      <a class="btn ghost" href="https://check.techheal.app" target="_blank" rel="noopener">무료 12문항 갭체크 시작 →</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="start-title">
+    <div class="steps">
+      <span class="step"><b>1</b> 1일차 — 에이전트 목록 한 장</span>
+      <span class="step"><b>2</b> 3일차 — 권한 매트릭스</span>
+      <span class="step"><b>3</b> 7일차 — 한 장으로 남기기</span>
+    </div>
+    <h2 id="start-title" style="margin:0 0 4px">AI 에이전트 권한·유출 사고 막는 7일 점검 체크리스트</h2>
+    <p class="note">※ 사고 예방을 보장하는 글이 아닙니다. 에이전트 1개를 기준으로 점검하는 실무 순서입니다. 확인일 2026-12-23 · 무료 제공 · 개인·사내 업무에 자유롭게 사용할 수 있습니다.</p>
+
+    <figure class="shot">
+      <img src="./info_01_7day_check.png" alt="AI 에이전트 권한·유출 사고 막는 7일 점검 체크리스트 인포그래픽 — 1일차 에이전트 목록 한 장부터 7일차 다시 점검하고 문서 한 장까지" loading="lazy" width="1600" height="900">
+      <figcaption>7일 점검 체크리스트 한눈에 — 하루 한 칸씩, 마지막 날에는 권한 범위·승인자·기록 위치를 한 장으로 남깁니다.</figcaption>
+    </figure>
+  </section>
+
+  <h2 id="why" class="hit">왜 권한부터 볼까요?</h2>
+  <p>AI 에이전트는 사람이 로그인한 계정의 권한을 그대로 물려받아 일합니다. 그래서 열쇠가 몇 개이고, 어느 문까지 열리는지가 사고의 범위를 정합니다.</p>
+  <p>무료 12문항 갭체크(<a href="https://check.techheal.app" target="_blank" rel="noopener"><strong>check.techheal.app</strong></a>, 약 2분)도 같은 다섯 가지를 묻습니다 — 읽는 권한 · 보내는 권한 · 바꾸는 권한 · 데이터가 새는 경로 · 승인·기록·멈춤 규칙. 아래 7일 체크리스트는 그 다섯 가지를 하루씩 나눠 직접 표로 적는 순서입니다.</p>
+
+  <h2 id="checklist" class="hit">7일 점검 체크리스트 — 하루 한 칸씩</h2>
+  <div class="days">
+    <div class="day">
+      <div class="chip">1일차</div>
+      <h4>에이전트 목록 한 장</h4>
+      <p>이름, 하는 일 한 줄, 연결된 계정과 도구, 담당자를 적습니다. 고객에게 내놓는 기능과 내부에서만 쓰는 도구를 나눠 적으면 더 좋습니다.</p>
+      <p class="keep">끝나면 남기는 것 — 에이전트 목록 1장</p>
+    </div>
+    <div class="day">
+      <div class="chip">2일차</div>
+      <h4>읽는 권한부터 줄이기</h4>
+      <p>메일 전체, 드라이브 전체, 고객 문서 원본까지 열려 있지 않은지 확인합니다. 꼭 필요한 폴더와 라벨만 읽게 범위를 좁힙니다.</p>
+      <p class="keep">끝나면 남기는 것 — 읽기 범위 체크표</p>
+    </div>
+    <div class="day">
+      <div class="chip">3일차</div>
+      <h4>권한을 네 칸으로 나누기</h4>
+      <p>읽기 / 초안·쓰기 / 보내기·실행 / 삭제·관리. 에이전트 1개 × 4칸에 ○ 허용, △ 조건부, × 금지로 표시하고 담당자 이름을 옆에 적습니다.</p>
+      <p class="keep">끝나면 남기는 것 — 권한 매트릭스 1장</p>
+    </div>
+    <div class="day">
+      <div class="chip">4일차</div>
+      <h4>데이터가 새는 경로 찾기</h4>
+      <p>프롬프트와 첨부에 들어가는 민감정보, 외부로 나가는 메일·메신저·외부 API, 로그에 그대로 남는 값까지 봅니다. 고객 이름·연락처·계약서·정산서, 비밀번호·API 키는 제외 목록에 먼저 올립니다.</p>
+      <p class="keep">끝나면 남기는 것 — 민감정보 제외 목록</p>
+    </div>
+    <div class="day">
+      <div class="chip">5일차</div>
+      <h4>승인 게이트 걸기</h4>
+      <p>외부 발송, 결제, 삭제는 사람 승인이 끝난 뒤에만 실행되게 합니다. 초안까지는 자동으로 두고, 내보내는 순간만 사람이 멈추게 하는 방식이 현실적입니다.</p>
+      <p class="keep">끝나면 남기는 것 — 승인 규칙 3줄</p>
+    </div>
+    <div class="day">
+      <div class="chip">6일차</div>
+      <h4>기록·멈춤·비용 상한</h4>
+      <p>AI가 한 일의 기록이 도구별로 흩어져 있으면 한곳에 모읍니다. 멈추는 방법을 담당자 1명만 알고 있으면 2명 이상으로 늘리고 문서 한 장으로 남깁니다. 반복 실패와 비용 폭주에 상한과 알림도 걸어 둡니다.</p>
+      <p class="keep">끝나면 남기는 것 — 로그·중단 절차 1장</p>
+    </div>
+    <div class="day">
+      <div class="chip">7일차</div>
+      <h4>다시 점검하고 문서 한 장</h4>
+      <p>비어 있는 칸 3가지와 먼저 고칠 순서를 적습니다. 권한 범위, 승인자, 기록 위치, 재점검일을 한 장으로 남기면 끝입니다. 다음 달 같은 표로 한 번 더 확인합니다.</p>
+      <p class="keep">끝나면 남기는 것 — 점검표 1장 · 재점검일</p>
+    </div>
+  </div>
+
+  <h2 id="matrix" class="hit">AI 에이전트 권한 매트릭스 — 열쇠는 네 칸으로 나눠 적습니다</h2>
+  <p>같은 ‘연결’이어도 읽기 · 초안·쓰기 · 보내기·실행 · 삭제·관리는 다른 문입니다. 칸마다 허용 여부와 승인자를 적으세요. 에이전트 1개 × 4칸에 ○ 허용 · △ 조건부 · × 금지로 표시하고, 칸 옆에 담당자 이름을 적으면 빈 칸 3개가 먼저 고칠 항목이 됩니다.</p>
+
+  <figure class="shot">
+    <img src="./info_02_permission_matrix.png" alt="AI 에이전트 권한 매트릭스 인포그래픽 — 읽기·초안·쓰기·보내기·실행·삭제·관리 4칸과 열리는 문, 권장 기본값, 사람 승인, 남기는 기록" loading="lazy" width="1600" height="900">
+    <figcaption>권한 매트릭스 — 같은 ‘연결’이어도 읽기·초안·쓰기·보내기·실행·삭제·관리는 다른 문입니다.</figcaption>
+  </figure>
+
+  <div class="tablewrap">
+    <table class="matrix">
+      <thead>
+        <tr><th>권한</th><th>열리는 문</th><th>권장 기본값</th><th>사람 승인</th><th>남기는 기록</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="k">읽기<small>READ</small></td>
+          <td>메일 · 문서 · 드라이브 읽기</td>
+          <td><b>필요한 폴더와 라벨만</b><span class="sub">받은편지함 · 드라이브 전체를 열지 않기</span></td>
+          <td>불필요<span class="sub"><br>대량 내보내기는 별도 확인</span></td>
+          <td>읽은 범위와 시각</td>
+        </tr>
+        <tr>
+          <td class="k">초안·쓰기<small>DRAFT</small></td>
+          <td>문서 수정, 새 파일 만들기</td>
+          <td><b>초안까지만</b><span class="sub">원본 덮어쓰기는 사람이 확인</span></td>
+          <td>불필요</td>
+          <td>수정한 문서와 버전</td>
+        </tr>
+        <tr>
+          <td class="k">보내기·실행<small>SEND</small></td>
+          <td>외부 메일 · 메시지, 결제, 예약</td>
+          <td><b>승인한 것만 실행</b><span class="sub">초안은 자동으로, 내보내는 순간만 사람이</span></td>
+          <td><span class="em">필수</span><span class="sub"><br>보내기 전 멈춤 지점</span></td>
+          <td>승인자 · 시각 · 내용</td>
+        </tr>
+        <tr>
+          <td class="k">삭제·관리<small>ADMIN</small></td>
+          <td>파일 삭제, 권한 변경, 도구 추가</td>
+          <td><b>기본 차단</b><span class="sub">필요할 때만 열고, 끝나면 다시 닫기</span></td>
+          <td><span class="em">2인 확인</span><span class="sub"><br>담당자 + 대표</span></td>
+          <td>누가 · 무엇을 · 왜</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="myths" class="hit">자주 걸리는 오해 3가지</h2>
+  <div class="cards">
+    <div class="card"><h4>“읽기만 허용했으니 유출은 없다”</h4><p>읽은 내용은 요약·초안·로그에 남습니다. 읽는 범위가 곧 새는 범위입니다.</p></div>
+    <div class="card"><h4>“챗봇은 내부용이라 괜찮다”</h4><p>직원들이 각자 AI 도구를 쓰는데 공통 기준이 없으면, 도구별이 아니라 회사 기준 한 장이 필요합니다.</p></div>
+    <div class="card"><h4>“리포트 한 장 받으면 끝난다”</h4><p>점검은 한 번으로 끝나지 않습니다. 권한과 연결은 조금씩 바뀌기 때문에 재점검일을 정해 두는 것이 중요합니다.</p></div>
+  </div>
+  <p class="note">가상의 회사 예시로 보면 — ‘문서 수정은 가능하고 삭제는 차단됨(일부 정리)’, ‘기록이 도구별로 흩어짐(한곳으로)’, ‘담당자 1명만 멈추는 방법을 앎(공유 필요)’처럼 한 장에 정리합니다.</p>
+
+  <h2 id="free" class="hit">무료로 먼저 확인해 보세요</h2>
+  <ul class="tool-list">
+    <li>
+      <span><span class="t">무료 12문항 갭체크 — AI 에이전트 권한·유출 7일 점검</span><span class="d">약 2분 · 입력값 서버 전송 없음 · 가입 없음</span></span>
+      <a class="go" href="https://check.techheal.app" target="_blank" rel="noopener">시작 →</a>
+    </li>
+    <li>
+      <span><span class="t">Agent Guardian 10문항 무료 자가진단 — 권한·승인·로그·비용</span><span class="d">답변은 브라우저 안에서만 계산</span></span>
+      <a class="go" href="https://usnam1280.github.io/agent-guardian/" target="_blank" rel="noopener">진단 →</a>
+    </li>
+    <li>
+      <span><span class="t">AI 검색(GEO) 1분 자가점검 — 8문항</span><span class="d">ChatGPT·Perplexity가 내 사이트를 어떻게 읽는지 무료 점검</span></span>
+      <a class="go" href="../geo/">열기 →</a>
+    </li>
+    <li>
+      <span><span class="t">실무 도구함 — 무료 웹도구 허브</span><span class="d">세금 환급·IR 런웨이·수수료·견적·프롬프트 등 가입 없는 계산기</span></span>
+      <a class="go" href="../">도구 모음 →</a>
+    </li>
+  </ul>
+
+  <h2 id="paid" class="hit">혼자서 빈 곳이 잘 안 보이면 — 진단 리포트 (크몽 테크힐랩스)</h2>
+  <ul class="tool-list paid">
+    <li>
+      <span><span class="t">Agent Guardian AI 에이전트 진단 리포트 <span class="price">49,000원~ · #942412</span></span><span class="d">무료 자가진단 10문항을 시작점으로, 보내 주신 마스킹된 로그·권한 목록을 검토해 우선 조치 3개·30일 로드맵을 PDF로 정리</span></span>
+      <a class="go" href="https://kmong.com/gig/942412" target="_blank" rel="noopener">크몽에서 보기 →</a>
+    </li>
+    <li>
+      <span><span class="t">AI 검색에서 우리 회사가 어떻게 보이는지 진단 리포트 <span class="price">49,000원 · #955199</span></span><span class="d">업종 질의 15개 × AI 3곳에서 우리 회사·경쟁사 2곳의 언급 현황과 우선 조치 3개</span></span>
+      <a class="go" href="https://kmong.com/gig/955199" target="_blank" rel="noopener">크몽에서 보기 →</a>
+    </li>
+    <li>
+      <span><span class="t">AI 기본법 사전 점검 및 증적 준비 리포트 <span class="price">99,000원 · #958555</span></span><span class="d">AI 기능 목록 정리, 제31조 투명성 확보 의무 해당 여부 검토 초안, 고영향 AI 기초 점검, 90일 로드맵</span></span>
+      <a class="go" href="https://kmong.com/gig/958555" target="_blank" rel="noopener">크몽에서 보기 →</a>
+    </li>
+  </ul>
+  <p class="note">※ 위 리포트는 법률 자문이 아닙니다. 최종 판단은 변호사 등 전문가 검토를 권장합니다.</p>
+
+  <h2 id="faq" class="hit">자주 묻는 질문</h2>
+  <details>
+    <summary>이 혜택은 정말 무료인가요?</summary>
+    <p>네. 검은망고 이용자분께 드리는 무료 체크리스트입니다. 로그인·이메일 입력·결제 없이 PDF를 내려받거나 이 페이지에서 바로 볼 수 있습니다.</p>
+  </details>
+  <details>
+    <summary>PDF 말고 웹에서도 볼 수 있나요?</summary>
+    <p>네. 이 페이지에 7일 점검 체크리스트와 권한 매트릭스 전체가 들어 있습니다. PDF는 A4 4쪽으로, 인쇄하거나 사내에 공유하기 좋게 정리한 것입니다.</p>
+  </details>
+  <details>
+    <summary>개인정보를 입력해야 하나요?</summary>
+    <p>아니요. 이름·이메일·회사명을 묻지 않습니다. 함께 연결된 무료 12문항 갭체크도 입력값을 서버로 보내지 않고 브라우저 안에서만 계산합니다.</p>
+  </details>
+  <details>
+    <summary>어떤 AI 에이전트에 써야 하나요?</summary>
+    <p>메일·문서·캘린더에 연결해 쓰는 AI 에이전트나 챗봇·자동화 도구 1개를 떠올리면 됩니다. 에이전트 1개 × 권한 4칸(읽기·초안·쓰기·보내기·삭제)으로 적는 실무 점검표입니다.</p>
+  </details>
+  <details>
+    <summary>사고 예방을 보장하나요?</summary>
+    <p>아니요. 이 체크리스트는 에이전트 1개를 기준으로 점검하는 실무 순서이며, 사고 예방을 보장하지 않습니다. 점검 결과와 고칠 순서를 문서로 남기는 데 목적이 있습니다.</p>
+  </details>
+
+  <div class="cta">
+    <h3>오늘 할 일은 하나입니다 — 지금 쓰는 AI 에이전트 목록부터 한 장에 적어 보세요.</h3>
+    <p>7일이 지나면 권한 범위·승인자·기록 위치가 한 장에 남습니다. 먼저 무료 12문항으로 어디가 비어 있는지 확인해 봐도 좋습니다.</p>
+    <div class="btnrow">
+      <a class="btn" href="./mango_ai_agent_7day_checklist.pdf" download>📄 PDF 다운로드 (A4 4쪽)</a>
+      <a class="btn ghost" href="https://check.techheal.app" target="_blank" rel="noopener">무료 12문항 갭체크 →</a>
+      <a class="btn ghost" href="https://usnam1280.github.io/agent-guardian/" target="_blank" rel="noopener">Agent Guardian 자가진단 →</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../">무료 도구 허브</a>
+    <a href="../geo/">AI 검색(GEO) 자가점검</a>
+    <a href="https://usnam1280.github.io/agent-guardian/">Agent Guardian</a>
+    <a href="https://check.techheal.app">무료 12문항 갭체크</a>
+    <p class="fineprint" style="margin:10px 0 0">
+      검은망고 이용자 전용 무료 혜택 · 실무 도구함(WorkBench Tools) · 확인일 2026-12-23.<br>
+      이 체크리스트는 에이전트 1개를 기준으로 점검하는 실무 안내이며, 사고 예방을 보장하지 않습니다. 점검 결과와 고칠 순서를 문서로 안내합니다.<br>
+      무료 제공 · 개인·사내 업무에 자유롭게 사용할 수 있습니다. 재판매·재배포는 하지 말아 주세요.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
